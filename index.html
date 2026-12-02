@@ -237,7 +237,7 @@ a(lab('아이방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 42',20,200,R2T
 const Kg=new THREE.Group();ROOT.add(Kg);const k=o=>Kg.add(o);
 const WDZ=RZ2,DW=130/3;
 k(box(0,WDZ,60,130,CH,0xF4F1EA));for(let i=1;i<3;i++)k(box(60,WDZ+i*DW-0.3,0.5,0.6,236,0xB9B5AE,2));
-for(let i=0;i<3;i++){k(box(60.3,WDZ+i*DW+DW-8,0.8,1,14,0x8c8883,100));const s=new THREE.Mesh(new THREE.CircleGeometry(DW,24,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x6b8fa3,transparent:true,opacity:0.16,side:THREE.DoubleSide}));s.rotation.x=-Math.PI/2;s.position.set(60,0.4,WDZ+i*DW);k(s)}
+[[WDZ,1],[WDZ+DW,1],[WDZ+3*DW,0]].forEach(([hz,lo])=>{k(box(60.3,lo?hz+DW-8:hz-DW+7,0.8,1,14,0x8c8883,100));const s=new THREE.Mesh(new THREE.CircleGeometry(DW,24,lo?Math.PI*1.5:0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x6b8fa3,transparent:true,opacity:0.16,side:THREE.DoubleSide}));s.rotation.x=-Math.PI/2;s.position.set(60,0.4,hz);k(s);k(box(60,lo?hz:hz-2,DW,2,236,0xF4F1EA,2,0.3,1))});
 k(lab('붙박이장 130×60 · 3도어',30,250,WDZ+65,0.85));k(lab('문까지 35',-20,60,WDZ+148,0.6));
 const DX=142;
 k(box(DX,R2T-70,160,70,3,0xF4F1EA,70));[[DX+3,R2T-67],[DX+155,R2T-67],[DX+3,R2T-5],[DX+155,R2T-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
