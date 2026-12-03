@@ -58,7 +58,7 @@ sc.add(new THREE.AmbientLight(0xffffff,0.74));const dl=new THREE.DirectionalLigh
 const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-200,300,-400);sc.add(dl2);
 const MX=590;const ROOT=new THREE.Group();ROOT.scale.x=-1;ROOT.position.x=MX;sc.add(ROOT);
 const CH=240,LW=420,DUCT=LW+55,EW=DUCT+100,CD=73,IZ=CD+100,SEAM=10+37,LINE_END=DUCT,WT=8.5,CW=136.5,CWT=16.5;
-const C={film:0xCDAE84,mar:0xF3F1EC,wh:0xF5F3EE,wall:0xFAF9F5,top:0xF1EBDE,up:0xEFEEEA,gr:0xD8D5CF,pil:0xE9E1D2,ind:0xF6F5F2,lau:0xDCD8D0,h:0x9a968e,seam:0x8E7350,ws:0xC9C3B8,tb:0xF7F6F3,tl:0xE2DFD8,ch:0xBDB6AA,hd:0xF7F6F3,sb:0xF1F0EC,gap:0xB9B5AE,gry:0x6F7073};
+const C={film:0xCDAE84,mar:0xF3F1EC,wh:0xF5F3EE,wall:0xFAF9F5,top:0xF1EBDE,up:0xEFEEEA,gr:0xD3D2CE,pil:0xE9E1D2,ind:0xF6F5F2,lau:0xDCD8D0,h:0x9a968e,seam:0x8E7350,ws:0xC9C3B8,tb:0xF7F6F3,tl:0xE2DFD8,ch:0xBDB6AA,hd:0xF7F6F3,sb:0xF1F0EC,gap:0xB9B5AE,gry:0x6F7073};
 function woodTex(){const cv=document.createElement('canvas');cv.width=256;cv.height=512;const g=cv.getContext('2d');g.fillStyle='#CDAE84';g.fillRect(0,0,256,512);
 for(let i=0;i<140;i++){const x=Math.random()*256,w=0.6+Math.random()*1.8,a=0.05+Math.random()*0.12;g.strokeStyle=`rgba(${Math.random()<0.5?150:225},${Math.random()<0.5?115:195},${Math.random()<0.5?75:150},${a})`;g.lineWidth=w;g.beginPath();g.moveTo(x,0);for(let y=0;y<=512;y+=64)g.lineTo(x+Math.sin(y/90+i)*3,y);g.stroke()}
 const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
@@ -421,14 +421,14 @@ a(lab('드레스룸 324×204 (접이문 벽 철거)',-400,110,215,0.9));
  a(box(-374.5,43,59.5,63.2,196,0x8E979C,0));a(box(-373.5,106.2,57.5,0.8,194,C.tb,1,0,1));a(box(-371.5,107,1,0.4,60,0x6F7578,70,0,1));
  a(lab('에어드레서 DF10A9500CG 59.5×63.2×196',-345,212,80,0.65))}
 w2(-339.5,-218,8.5,93);w2(-339.5,-25,8.5,45);w2(-339.5,-125,8.5,100,CH-210,210);
-a(box(-338.5,-125,6,100,210,0xF2F1EE,0));a(box(-332,-118,1.5,2,22,0xC9C9C5,92,0,1));a(lab('현관문 100',-336,226,-75,0.75));
+a(box(-338.5,-125,6,100,210,0xF2F1EE,0));a(box(-332.5,-121,3.9,8.4,37,0xF4F3EF,85));a(box(-328.6,-119.3,2.5,5,22,0xE4E2DC,92));a(box(-342.5,-121.2,4,8.8,40,0x1E1F21,84));a(box(-345,-119.6,2.5,5.6,24,0x2A2B2E,90));a(box(-342.7,-120.2,0.2,6.8,9,0x3D4147,113,0,1));a(lab('현관문 100 (내측 필름 PS035)',-336,226,-75,0.75));a(lab('현관문 도어락 밀레 ME-P73F (밖 블랙 · 안 화이트)',-326,150,-117,0.55));
 w2(-339.5,-218,XR+339.5,8.5);
 {const HW=XR-XH,c4=HW/4,WDN=C.film;
- a(box(XH,-210,HW,39,95,C.gr,0));a(box(XH,-210,HW,39,103,C.gr,127));
- a(box(XH,-210,HW,39,2,WDN,95));a(box(XH,-210,HW,39,2,WDN,125));a(box(XH,-210,HW,6,28,WDN,97));a(box(XH,-204,2,33,28,WDN,97));a(box(XH+HW-2,-204,2,33,28,WDN,97));
- a(box(XH+2,-174.5,HW-4,1.5,0.6,LED,124.2,0,1));
- for(let i=1;i<4;i++){a(box(XH+c4*i-0.4,-171,0.8,0.4,93,C.ws,1,0,1));a(box(XH+c4*i-0.4,-171,0.8,0.4,101,C.ws,128,0,1))}
- a(lab('신발장 4칸 + 가로 니치 184×39',XH+92,245,-190,0.7));a(lab('니치 높이 95~125',XH+92,111,-164,0.55));
+ a(box(XH,-210,HW,39,95,C.gr,0));a(box(XH,-210,HW,39,101,C.gr,129));
+ a(box(XH,-210,HW,39,2,WDN,95));a(box(XH,-210,HW,39,2,WDN,127));a(box(XH,-210,HW,6,30,WDN,97));a(box(XH,-204,2,33,30,WDN,97));a(box(XH+HW-2,-204,2,33,30,WDN,97));
+ a(box(XH+2,-174.5,HW-4,1.5,0.6,LED,126.2,0,1));
+ for(let i=1;i<4;i++){a(box(XH+c4*i-0.4,-171,0.8,0.4,93,C.ws,1,0,1));a(box(XH+c4*i-0.4,-171,0.8,0.4,99,C.ws,130,0,1))}
+ a(lab('신발장 4칸 + 가로 니치 184×39',XH+92,245,-190,0.7));a(lab('니치 박스 높이 30 (97~127) · 5면 우드',XH+92,112,-164,0.55));
  a(box(XH,-19,HW,39,200,C.gr,30));
  for(let i=1;i<4;i++)a(box(XH+c4*i-0.4,-19.4,0.8,0.4,198,C.ws,31,0,1));
  a(box(XH+2,-17,HW-4,35,0.6,LED,29.3,0,1));a(box(XH,-26,HW,46,0.3,LED,0.2,0.35,1));
@@ -585,7 +585,7 @@ function draw(){piv.position.set(ctr.x,ctr.y,ctr.z);const k=Math.max(0.25,rad/90
 const HID={};
 {const row=document.getElementById('lgr');CATS.forEach(([id,name,col])=>{const b=document.createElement('span');b.className='lg';b.textContent=name;b.style.color=col;b.style.borderColor=col;
  b.onclick=()=>{HID[id]=!HID[id];b.classList.toggle('off',HID[id]);LABS.forEach(s=>{if(s.userData.cat==id)s.visible=!HID[id]});draw()};row.appendChild(b)})}
-function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 영림 PS156 · 상판 LX 하이막스 오로라 리넨플로라 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
+function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
 function show(i){cur=i;O.forEach((g,j)=>g.visible=j==i);for(let j=0;j<N;j++)document.getElementById('b'+j).classList.toggle('on',j==i);cap();draw()}
 for(let j=0;j<N;j++)document.getElementById('b'+j).onclick=()=>show(j);
 const VW={va:[MX-20,PY,110,2350,0.55,0.95],vl:[MX-120,PY,640,900,0.25,0.85],vm:[MX-240,PY,180,900,0.5,0.7],vs:[MX-505,PY,300,440,Math.PI-0.45,0.85],vr:[MX-225,PY,RZ0+150,720,2.4,0.9],vk:[MX-225,PY,RZ2+150,720,2.4,0.9],vc:[MX+136,PY,-93,290,-0.37,0.3],
