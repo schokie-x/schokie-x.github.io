@@ -181,7 +181,7 @@ a(lab('거실 창 360',108,235,LVZ+8,0.9));
 a(lab('거실 약 490×480 (발코니 확장 포함)',150,165,470,1.0));
 a(box(0,-WT,EW,WT,CH,C.wall));a(box(-CWT,-WT,CWT,WT,CH,C.wall,0,0.9));
 a(box(-146.5,CEND-10,10,-168-(CEND-10),CH,C.wall,0,0.9));a(box(-146.5,-18,10,LVZ+16+18,CH,C.wall,0,0.9));
-function fdoor(z0,w,t,left,fire,inw){a(box(-148,z0-4,13,w+8,214,0xF4F3EF,0,0,1));
+function fdoor(z0,w,t,left,fire,inw){a(box(-148,z0-4,13,4,214,0xF4F3EF,0,0,1));a(box(-148,z0+w,13,4,214,0xF4F3EF,0,0,1));a(box(-148,z0,13,w,4,0xF4F3EF,210,0,1));
  const hz=left?z0+8:z0+w-10;
  a(box(-147.5,z0,12,w,210,C.film));a(box(-134.5,hz,1,1.5,30,C.h,95));a(box(-149,hz,1.5,1.5,30,C.h,95,0,1));
  if(fire){a(box(-148.2,z0,0.7,w,210,0x8A8F96,0,0,1));a(box(-135.2,z0+w-26,3,22,4,0x6F7073,200,0,1))}
