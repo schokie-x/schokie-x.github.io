@@ -41,13 +41,13 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <button id="zr" class="ob" aria-label="줌 초기화" style="width:38px;height:38px;font-size:13px;line-height:1;padding:0">1:1</button>
 </div>
 <div style="position:absolute;left:10px;top:10px;display:flex;gap:6px">
-<button id="mr" class="ob" style="height:34px;font-size:13px;padding:0 12px">회전</button>
-<button id="mp" class="ob" style="height:34px;font-size:13px;padding:0 12px">이동</button>
-<button id="pu" class="ob" aria-label="회전축 올리기" style="height:34px;font-size:13px;padding:0 10px">축 ▲</button>
-<button id="pdn" class="ob" aria-label="회전축 내리기" style="height:34px;font-size:13px;padding:0 10px">축 ▼</button>
+<button id="mr" class="ob" style="height:34px;font-size:13px;padding:0 12px" title="단축키 R">회전 (R)</button>
+<button id="mp" class="ob" style="height:34px;font-size:13px;padding:0 12px" title="단축키 M · 스페이스바를 누른 채 드래그">이동 (M)</button>
+<button id="pu" class="ob" aria-label="회전축 올리기" style="height:34px;font-size:13px;padding:0 10px" title="단축키 ↑">축 ▲ (↑)</button>
+<button id="pdn" class="ob" aria-label="회전축 내리기" style="height:34px;font-size:13px;padding:0 10px" title="단축키 ↓">축 ▼ (↓)</button>
 </div>
 </div>
-<div class="note">빨간 점이 회전축이에요. 보고 싶은 가구·벽·바닥을 더블클릭(더블탭)하면 그 지점으로 축이 옮겨져요 · "축 ▲ / ▼"로 높이만 20씩 조절 · "이동" 누르고 드래그, 마우스 오른쪽 버튼 드래그, 두 손가락 드래그로 수평 이동 · 바닥의 파란 부채꼴은 문이 열리는 범위예요</div>
+<div class="note">빨간 점이 회전축이에요. 보고 싶은 가구·벽·바닥을 더블클릭(더블탭)하면 그 지점으로 축이 옮겨져요 · "축 ▲ / ▼"로 높이만 20씩 조절 · "이동" 누르고 드래그, 마우스 오른쪽 버튼 드래그, 두 손가락 드래그로 수평 이동 · PC 단축키: 스페이스바 누른 채 드래그 = 이동, R 회전, M 이동, ↑/↓ 축 높이, +/− 확대·축소, 0 줌 초기화 · 바닥의 파란 부채꼴은 문이 열리는 범위예요</div>
 <div id="cap"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -614,16 +614,25 @@ el.addEventListener('contextmenu',e=>e.preventDefault());
 el.addEventListener('dblclick',e=>pivotAt(e.clientX,e.clientY));
 const P=new Map();let pd=0,pcx=0,pcy=0,lastTap=0,ltx=0,lty=0,drag=null;
 el.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);
- drag=(e.button==2||e.shiftKey||mode=='pan')?'pan':'rot';
+ drag=(e.button==2||e.shiftKey||mode=='pan'||spaceDown)?'pan':'rot';
  if(e.pointerType=='touch'&&P.size==1){const n=Date.now();if(n-lastTap<320&&Math.hypot(e.clientX-ltx,e.clientY-lty)<24){pivotAt(e.clientX,e.clientY);lastTap=0}else{lastTap=n;ltx=e.clientX;lty=e.clientY}}
  if(P.size==2){const v=[...P.values()];pd=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);pcx=(v[0][0]+v[1][0])/2;pcy=(v[0][1]+v[1][1])/2}});
 function up(e){P.delete(e.pointerId);pd=0}
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);
  if(P.size==1){const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);
-  if(drag=='pan')pan(dx,dy);else{az-=dx*0.008;ev=Math.min(1.45,Math.max(-0.3,ev+dy*0.006));draw()}}
+  if(drag=='pan'||spaceDown)pan(dx,dy);else{az-=dx*0.008;ev=Math.min(1.45,Math.max(-0.3,ev+dy*0.006));draw()}}
  else{P.set(e.pointerId,[e.clientX,e.clientY]);const v=[...P.values()],nd=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]),cx=(v[0][0]+v[1][0])/2,cy=(v[0][1]+v[1][1])/2;
   pan(cx-pcx,cy-pcy);pcx=cx;pcy=cy;if(pd>0&&nd>0)zoom(pd/nd);pd=nd}});
+let spaceDown=false;
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code;
+ if(c==='Space'){spaceDown=true;el.style.cursor='grab';e.preventDefault();return}
+ if(c==='KeyR')setMode('rot');else if(c==='KeyM')setMode('pan');
+ else if(c==='ArrowUp'){lift(20);e.preventDefault()}else if(c==='ArrowDown'){lift(-20);e.preventDefault()}
+ else if(c==='Equal'||c==='NumpadAdd')zoom(0.8);else if(c==='Minus'||c==='NumpadSubtract')zoom(1.25);
+ else if(c==='Digit0'||c==='Numpad0'){rad=rad0;cap();draw()}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;el.style.cursor='';e.preventDefault()}});
+window.addEventListener('blur',()=>{spaceDown=false;el.style.cursor=''});
 function fit(){W=el.clientWidth;H=el.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();draw()}
 window.addEventListener('resize',fit);
 setMode('rot');show(4);view('va');fit();
