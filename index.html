@@ -335,7 +335,7 @@ function wtx(zf,x0,x1,inw){const zp=inw>0?zf:zf-0.4,zl=inw>0?zf+0.4:zf-0.6;a(box
  XL.forEach(x=>{if(x>x0+1&&x<x1-1)a(box(x-0.15,zl,0.3,0.2,CH,TJ,0,0,1))});WJ.forEach(y=>a(box(x0,zl,x1-x0,0.2,0.3,TJ,y-0.15,0,1)))}
 function wtz(xf,z0,z1,inw,zl,y0){y0=y0||0;const xp=inw>0?xf:xf-0.4,xl=inw>0?xf+0.4:xf-0.6;a(box(xp,z0,0.4,z1-z0,CH-y0,TF,y0,0,1));
  zl.forEach(z=>{if(z>z0+1&&z<z1-1)a(box(xl,z-0.15,0.2,0.3,CH-y0,TJ,y0,0,1))});WJ.forEach(y=>{if(y>y0)a(box(xl,z0,0.2,z1-z0,0.3,TJ,y-0.15,0,1))})}
-function tri(x,z,leg,y){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(leg,0);s.lineTo(0,leg);s.lineTo(0,0);
+function tri(x,z,leg,y,sx){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(leg*(sx||1),0);s.lineTo(0,leg);s.lineTo(0,0);
  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:2,bevelEnabled:false}),new THREE.MeshLambertMaterial({color:0xF4F1EA,side:THREE.DoubleSide}));m.rotation.x=Math.PI/2;m.position.set(x,y,z);
  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x8a7660})));return m}
 function toilet(xw,zc,dir,hung){const L=30,x0=dir>0?xw:xw-L,y0=hung?12:0,h=hung?28:40,cx=xw+dir*L;
@@ -398,6 +398,7 @@ a(lab('안방욕실 문 80 (안으로 열림)',-312,222,325,0.7));
 w2(XB,133.5,160,8.5);
 wtx(367.5,XB,XR,-1);wtx(142,XB,XR,1);wtz(XB,142,285,1,ZA);wtz(XB,285,365,1,ZA,205);wtz(XR,142,367.5,-1,ZA);
 tub(XB+5,144,1);a(lab('욕조 150×70',XB+80,78,179,0.7));
+a(tri(XR-0.5,142.5,26,97,-1));a(tri(XR-0.5,142.5,26,127,-1));a(lab('코너선반 2단 (삼각)',XR-16,142,158,0.55));
 a(box(XB+5,214,150,0.8,55,TF,0));XL.forEach(x=>a(box(x-0.15,214.8,0.3,0.2,55,TJ,0,0,1)));a(lab('에이프런 타일 마감',XB+80,30,222,0.6));
 a(box(XR-20,216,20,151.5,110,TF,0,0,1));
 [307.5,247.5].forEach(z=>{a(box(XR-20.2,z-0.15,0.2,0.3,110,TJ,0,0,1));a(box(XR-20,z-0.15,20,0.3,0.2,TJ,110,0,1))});
