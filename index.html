@@ -346,10 +346,10 @@ function toilet(xw,zc,dir,hung){const L=30,x0=dir>0?xw:xw-L,y0=hung?12:0,h=hung?
  if(hung){a(box(dir>0?xw:xw-0.7,zc-12,0.7,24,15,CHR,86,0,1));a(box(dir>0?xw+0.7:xw-1,zc-10.5,0.3,10,12,0xDADDE0,87.5,0,1));a(box(dir>0?xw+0.7:xw-1,zc+0.5,0.3,10,12,0xDADDE0,87.5,0,1))}
  else{const tx=dir>0?xw:xw-18;a(box(tx,zc-19,18,38,34,FX,h+2));a(box(dir>0?xw:xw-18.6,zc-19.6,18.6,39.2,2.2,WHT,h+36,0,1));a(cyl(1.7,1.2,CHR,tx+9,h+38.8,zc))}}
 function vanity(xw,zc,dir,xwall,zt,mz,mw,kd){const hp=kd=='half',Dp=hp?45.5:40,Wd=hp?54.5:50,yb=hp?70:69,x0=dir>0?xw:xw-Dp,CRM=0xEFE9DC;
- a(box(x0,zc-Wd/2,Dp,Wd,82-yb,FX,yb));a(box(dir>0?xw:xw-Dp-1,zc-Wd/2-1,Dp+1,Wd+2,1.2,WHT,82));
- if(hp){a(box(dir>0?xw:xw-30,zc-11,30,22,yb-43,FX,43));
-  a(ell(16.5,20.5,0.6,0xF1F4F5,xw+dir*27,83.2,zc));a(ell(14,18,0.7,0xD5E0E5,xw+dir*27,83.5,zc));a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*27,84,zc))}
- else{a(cyl(1.6,yb-48,CHR,xw+dir*7,(yb+48)/2,zc));a(box(dir>0?xw:xw-9,zc-1.6,9,3.2,3.2,CHR,48,0,1));
+ if(hp){const P=(x,z,w,d,h,r,c,y)=>{const m=rprism(x,z,w,d,h,r,c);m.position.y=y;a(m)};
+  P(x0,zc-Wd/2,Dp,Wd,22,15,FX,62);P(dir>0?xw:xw-42,zc-24,42,48,19,14,FX,43);
+  P(dir>0?xw+8:xw-Dp+5,zc-Wd/2+5,Dp-13,Wd-10,0.5,9,0xDCE6EA,84);a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*26,84.6,zc))}
+ else{a(box(x0,zc-Wd/2,Dp,Wd,82-yb,FX,yb));a(box(dir>0?xw:xw-Dp-1,zc-Wd/2-1,Dp+1,Wd+2,1.2,WHT,82));a(cyl(1.6,yb-48,CHR,xw+dir*7,(yb+48)/2,zc));a(box(dir>0?xw:xw-9,zc-1.6,9,3.2,3.2,CHR,48,0,1));
   a(box(dir>0?xw+7:xw-Dp+4,zc-Wd/2+4,Dp-11,Wd-8,0.5,0xD5E0E5,83.2,0,1));a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*22,83.8,zc))}
  a(cyl(1.5,14,CHR,xw+dir*4,90,zc));a(box(dir>0?xw+3:xw-15,zc-1.1,12,2.2,1.8,CHR,95.5,0,1));a(box(dir>0?xw+2:xw-4.5,zc+3,2.5,5,1.2,CHR,96.5,0,1));
  const zd=Math.abs(xw-xwall),md=18,mf=dir>0?xwall+md:xwall-md-0.6,nd=2,dwm=mw/nd;
@@ -447,7 +447,7 @@ a(box(XB+10,-457,0.2,151.5,0.3,TJ,59.85,0,1));a(box(XB+10,-457,0.2,151.5,0.3,TJ,
 a(lab('젠다이 폭 10 · 높이 100 (샤워실 앞까지)',XB+5,118,-375,0.6));
 a(box(XB,-465,22,8,CH,TF,0));WJ.forEach(y=>a(box(XB,-465.2,22.2,8.4,0.3,TJ,y-0.15,0,1)));a(lab('튀어나온 벽 22×8',XB+11,228,-461,0.55));
 toilet(XB+10,-338,1,false);a(box(-146.5,-398,10,85,1.5,0xF2F1EC,0));a(lab('욕실 문지방 인조대리석 (YLM-008)',-142,12,-355,0.5));a(box(XR-3,-456,2.5,50,2,0xB9B4A8,120,0,1));a(box(XR-32,-309.2,3,3,3,0xB9B4A8,165,0,1));a(lab('수건걸이 · 옷걸이 (비반트 니켈)',XR-10,140,-430,0.5));a(box(XB+53.5,-306.6,21,0.6,26.2,0xB9B4A8,60,0,1));a(box(XB+56,-306.8,16,0.2,19.5,0x55524C,63.3,0,1));a(box(XB+56,-307.4,16,0.7,0.6,0xB9B4A8,76.5,0,1));a(troll(XB+64,69.5,-306.6));a(box(XB+56,-307.4,16,0.4,4.5,0xB9B4A8,72,0,1));a(lab('매립 휴지걸이 N-1208TNI 21×26.2 (위 트레이 · 아래 휴지)',XB+64,100,-314,0.5));a(lab('양변기',XB+45,92,-338,0.6));
-vanity(XB+10,-415,1,XB,100,-445,120,'half');a(lab('세면대 CCASF515 (반다리 54.5×45.5×41)',XB+40,108,-430,0.6));
+vanity(XB+10,-415,1,XB,100,-445,120,'half');a(lab('세면대 CCASF515 (반다리 일체형 · 둥근 앞면 54.5×45.5×41)',XB+40,108,-430,0.6));
 a(box(XB+22,-461,XR-XB-22,1.5,200,0x7F858A,0,0.4));a(box(XB+22,-461.5,XR-XB-22,2.5,2,SF,0,0,1));a(box(XB+22,-461.5,XR-XB-22,2.5,2,SF,198,0,1));
 a(box(XB+84,-462,1.2,3,196,SF,2,0,1));a(box(XB+90,-463.5,1.5,1.5,30,CHR,90,0,1));
 a(cyl(1.2,110,CHR,XB+4,150,-512));a(box(XB+2,-526,20,26,2,CHR,206,0,1));a(box(XB+1,-518,6,12,5,CHR,98,0,1));a(cyl(2,5,CHR,XB+9,100.5,-516,true));
