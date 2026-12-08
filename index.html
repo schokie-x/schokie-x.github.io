@@ -34,7 +34,6 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vb">발코니</button><button class="vw" id="vn">안방</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
-<div class="row" id="lgr"><span class="rl">라벨</span></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
 <div class="row" id="drr"><span class="rl" style="width:auto;margin-right:4px">드레스룸</span><button class="vw" id="dr1">1안 (현재)</button><button class="vw" id="dr2">2안 ㄱ자</button><button class="vw" id="dr3">3안 양쪽</button></div>
 </div>
@@ -52,8 +51,8 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <button id="pdn" class="ob" aria-label="회전축 내리기" style="height:34px;font-size:13px;padding:0 10px" title="단축키 ↓">축 ▼ (↓)</button>
 </div>
 </div>
-<div class="note">빨간 점이 회전축이에요. 보고 싶은 가구·벽·바닥을 더블클릭(더블탭)하면 그 지점으로 축이 옮겨져요 · "축 ▲ / ▼"로 높이만 20씩 조절 · "이동" 누르고 드래그, 마우스 오른쪽 버튼 드래그, 두 손가락 드래그로 수평 이동 · PC 단축키: 스페이스바 누른 채 드래그 = 이동, R 회전, M 이동, ↑/↓ 축 높이, +/− 확대·축소, 0 줌 초기화, N 낮/밤 · 바닥의 파란 부채꼴은 문이 열리는 범위예요</div>
-<div id="cap"></div>
+<div class="row" id="lgr"><span class="rl">라벨</span></div>
+<div id="cap" style="display:none"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const el=document.getElementById('v');let W=el.clientWidth,H=el.clientHeight;
