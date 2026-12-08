@@ -35,7 +35,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vb">발코니</button><button class="vw" id="vn">안방</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="lgr"><span class="rl">라벨</span></div>
-<div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮</button><button class="vw" id="ln">밤 (N)</button></div>
+<div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
 </div>
 <div id="stage">
 <div id="v"></div>
@@ -437,7 +437,7 @@ w2(-339.5,-218,XR+339.5,8.5);
 {const HW=XR-XH,c4=HW/4,WDN=C.film;
  a(box(XH,-210,HW,39,95,C.gr,0));a(box(XH,-210,HW,39,101,C.gr,129));
  a(box(XH,-210,HW,39,2,WDN,95));a(box(XH,-210,HW,39,2,WDN,127));a(box(XH,-210,HW,6,30,WDN,97));a(box(XH,-204,2,33,30,WDN,97));a(box(XH+HW-2,-204,2,33,30,WDN,97));
- a(box(XH+2,-174.5,HW-4,1.5,0.6,LED,126.2,0,1));
+ a(box(XH+2,-176,HW-4,3,1,LED,126,0,1));
  for(let i=1;i<4;i++){a(box(XH+c4*i-0.4,-171,0.8,0.4,93,C.ws,1,0,1));a(box(XH+c4*i-0.4,-171,0.8,0.4,99,C.ws,130,0,1))}
  a(lab('신발장 4칸 + 가로 니치 184×39',XH+92,245,-190,0.7));a(lab('니치 박스 높이 30 (97~127) · 5면 우드',XH+92,112,-164,0.55));
  a(box(XH,-19,HW,39,200,C.gr,30));
@@ -487,7 +487,7 @@ function fan(x,z,dia,t){const G=new THREE.Group(),wm=new THREE.MeshLambertMateri
  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(dia/2-9,1,13),bm);b.position.set(dia/4+4.5,CH-18,0);const p=new THREE.Group();p.rotation.y=i*Math.PI*2/3+0.4;p.add(b);G.add(p)}
  G.position.set(x,0,z);a(G);a(lab(t,x,CH-42,z,0.6))}
 function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),RMM);m.position.set(x,CH-1.5,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));a(m);glowP(x,z,pr,(py||0)+0.9,0.5,'rm');if(t)a(lab(t,x,CH+14,z,0.6))}
-[[395,685],[395,586],[395,466],[260,835],[-8,815],[-92,722],[-92,704],[-92,686],[-92,527],[-92,509],[-92,491]].forEach(p=>dlight(p[0],p[1]));
+[[395,685],[395,586],[395,466],[260,835],[-8,815],[-112,722],[-112,704],[-112,686],[-112,527],[-112,509],[-112,491]].forEach(p=>dlight(p[0],p[1]));
 [276,143,-78,-247,-433,-601].forEach(z=>dlight(-68,z,0,62));
 [146,212,275,344].forEach(x=>dlight(x,211,90.5,46));
 [452,419,350,272,246].forEach(x=>dlight(x,58,90.5,38));
@@ -498,14 +498,17 @@ function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,
 [-180,-218,-256].forEach(x=>dlight(x,-95,0,56));
 [-344,-410,-500].forEach(z=>dlight(-226,z,0,60));
 a(lab('다운라이트 2인치 ×11 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×11 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×6 (복도)',-68,CH+14,-78,0.6));
-fan(185,602,132,'실링팬 로슬러 노블리프 52인치');fan(-330,566,107,'실링팬 로슬러 프라임3 R 42인치');
+fan(185,625,132,'실링팬 로슬러 노블리프 52인치');fan(-330,566,107,'실링팬 로슬러 프라임3 R 42인치');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
 rlight(185,368,35,10,'',44,75);rlight(255,368,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
-{const x0=40,x1=330,z0=480,z1=725,FC=0xCFCAC0,LC=0xFFD66B;
+{const x0=40,x1=330,z0=480,z1=770,FC=0xCFCAC0,LC=0xFFD66B;
  a(box(x0,z0,x1-x0,1,1,FC,CH-1,0,1));a(box(x0,z1-1,x1-x0,1,1,FC,CH-1,0,1));a(box(x0,z0,1,z1-z0,1,FC,CH-1,0,1));a(box(x1-1,z0,1,z1-z0,1,FC,CH-1,0,1));
  a(box(x0+3,z0+3,x1-x0-6,2,1.2,LC,CH-2.5,0,1));a(box(x0+3,z1-5,x1-x0-6,2,1.2,LC,CH-2.5,0,1));a(box(x0+3,z0+3,2,z1-z0-6,1.2,LC,CH-2.5,0,1));a(box(x1-5,z0+3,2,z1-z0-6,1.2,LC,CH-2.5,0,1));
  glowR(x0-50,z0-50,x1-x0+100,z1-z0+100,0.85,0.55,'ind');glowR(x0-10,z0-10,x1-x0+20,z1-z0+20,CH-1,0.4,'ind');
  a(lab('거실 우물천장 간접조명 (T5 · 4면)',185,CH+14,z0+20,0.6))}
+{const HW=XR-XH;const nb=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,30),gmat(LT,0.95));nb.position.set(XH+HW/2,112,-203.6);nb.visible=false;LG.ind.push(nb);a(nb);
+  const ns=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,33),gmat(LT,0.6));ns.rotation.x=-Math.PI/2;ns.position.set(XH+HW/2,97.4,-187.5);ns.visible=false;LG.ind.push(ns);a(ns);
+  glowR(XH-10,-171,HW+20,45,0.9,0.3,'ind')}
 function curtain(x0,z0,len,alongZ,inw,t){const LC=0xFFD66B;
  if(alongZ){a(box(x0-1.5,z0,3,len,1.2,LC,CH-2,0,1));wash(x0+inw*1.5,z0,len,true,150,0.6,'ind');glowR(inw>0?x0:x0-90,z0-20,90,len+40,0.85,0.45,'ind')}
  else{a(box(x0,z0-1.5,len,3,1.2,LC,CH-2,0,1));wash(x0,z0+inw*1.5,len,false,150,0.6,'ind');glowR(x0-20,inw>0?z0:z0-90,len+40,90,0.85,0.45,'ind')}
@@ -709,7 +712,8 @@ el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.ge
 let spaceDown=false;
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code;
  if(c==='Space'){spaceDown=true;el.style.cursor='grab';e.preventDefault();return}
- if(c==='KeyN'){NIGHT=!NIGHT;applyLight();return}
+ if(c==='KeyN'){NIGHT=true;applyLight();return}
+ if(c==='KeyD'){NIGHT=false;applyLight();return}
  if(c==='KeyR')setMode('rot');else if(c==='KeyM')setMode('pan');
  else if(c==='ArrowUp'){lift(20);e.preventDefault()}else if(c==='ArrowDown'){lift(-20);e.preventDefault()}
  else if(c==='Equal'||c==='NumpadAdd')zoom(0.8);else if(c==='Minus'||c==='NumpadSubtract')zoom(1.25);
