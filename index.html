@@ -505,12 +505,13 @@ function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,
 [146,212,275,344].forEach(x=>dlight(x,211,90.5,46));
 [452,419,350,272,246].forEach(x=>dlight(x,58,90.5,38));
 [105,150].forEach(z=>dlight(552,z,90.5,34));
+[30,100].forEach(x=>dlight(x,105,0,60));
 [[-165,637],[-165,567],[-480,420]].forEach(p=>dlight(p[0],p[1]));
 [314,219,118].forEach(z=>dlight(-400,z,0,64));
 [330,262,180].forEach(z=>dlight(-226,z,0,60));
 [-180,-218,-256].forEach(x=>dlight(x,-95,0,56));
 [-344,-410,-500].forEach(z=>dlight(-226,z,0,60));
-a(lab('다운라이트 2인치 ×11 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×11 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×6 (복도)',-68,CH+14,-78,0.6));
+a(lab('다운라이트 2인치 ×11 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×13 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×6 (복도)',-68,CH+14,-78,0.6));
 fan(135,625,132,'실링팬 로슬러 노블리프 52인치');fan(-330,566,107,'실링팬 로슬러 프라임3 R 42인치');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
 rlight(185,368,35,10,'',44,75);rlight(255,368,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
@@ -683,7 +684,7 @@ function draw(){piv.position.set(ctr.x,ctr.y,ctr.z);const k=Math.max(0.25,rad/90
 const HID={};
 {const row=document.getElementById('lgr');CATS.forEach(([id,name,col])=>{const b=document.createElement('span');b.className='lg';b.textContent=name;b.style.color=col;b.style.borderColor=col;
  b.onclick=()=>{HID[id]=!HID[id];b.classList.toggle('off',HID[id]);LABS.forEach(s=>{if(s.userData.cat==id)s.visible=!HID[id]});draw()};row.appendChild(b)})}
-function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 43개 · 3500K 기준 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
+function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 45개 · 3500K 기준 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
 function show(i){cur=i;O.forEach((g,j)=>g.visible=j==i);for(let j=0;j<N;j++)document.getElementById('b'+j).classList.toggle('on',j==i);cap();draw()}
 for(let j=0;j<N;j++)document.getElementById('b'+j).onclick=()=>show(j);
 const VW={va:[MX-20,PY,110,2350,0.55,0.95],vl:[MX-120,PY,640,900,0.25,0.85],vm:[MX-240,PY,180,900,0.5,0.7],vs:[MX-505,PY,300,440,Math.PI-0.45,0.85],vr:[MX-225,PY,RZ0+150,720,2.4,0.9],vk:[MX-225,PY,RZ2+150,720,2.4,0.9],vc:[MX+136,PY,-93,290,-0.37,0.3],
