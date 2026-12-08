@@ -487,7 +487,7 @@ function fan(x,z,dia,t){const G=new THREE.Group(),wm=new THREE.MeshLambertMateri
  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(dia/2-9,1,13),bm);b.position.set(dia/4+4.5,CH-18,0);const p=new THREE.Group();p.rotation.y=i*Math.PI*2/3+0.4;p.add(b);G.add(p)}
  G.position.set(x,0,z);a(G);a(lab(t,x,CH-42,z,0.6))}
 function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),RMM);m.position.set(x,CH-1.5,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));a(m);glowP(x,z,pr,(py||0)+0.9,0.5,'rm');if(t)a(lab(t,x,CH+14,z,0.6))}
-[[395,685],[395,586],[395,466],[260,835],[-8,815],[-112,722],[-112,704],[-112,686],[-112,527],[-112,509],[-112,491]].forEach(p=>dlight(p[0],p[1]));
+[[395,685],[395,586],[395,466],[260,835],[-8,815],[-92,740],[-92,722],[-92,704],[-92,545],[-92,527],[-92,509]].forEach(p=>dlight(p[0],p[1]));
 [276,143,-78,-247,-433,-601].forEach(z=>dlight(-68,z,0,62));
 [146,212,275,344].forEach(x=>dlight(x,211,90.5,46));
 [452,419,350,272,246].forEach(x=>dlight(x,58,90.5,38));
@@ -498,14 +498,14 @@ function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,
 [-180,-218,-256].forEach(x=>dlight(x,-95,0,56));
 [-344,-410,-500].forEach(z=>dlight(-226,z,0,60));
 a(lab('다운라이트 2인치 ×11 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×11 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×6 (복도)',-68,CH+14,-78,0.6));
-fan(185,625,132,'실링팬 로슬러 노블리프 52인치');fan(-330,566,107,'실링팬 로슬러 프라임3 R 42인치');
+fan(135,625,132,'실링팬 로슬러 노블리프 52인치');fan(-330,566,107,'실링팬 로슬러 프라임3 R 42인치');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
 rlight(185,368,35,10,'',44,75);rlight(255,368,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
-{const x0=40,x1=330,z0=480,z1=770,FC=0xCFCAC0,LC=0xFFD66B;
+{const x0=-10,x1=280,z0=480,z1=770,FC=0xCFCAC0,LC=0xFFD66B;
  a(box(x0,z0,x1-x0,1,1,FC,CH-1,0,1));a(box(x0,z1-1,x1-x0,1,1,FC,CH-1,0,1));a(box(x0,z0,1,z1-z0,1,FC,CH-1,0,1));a(box(x1-1,z0,1,z1-z0,1,FC,CH-1,0,1));
  a(box(x0+3,z0+3,x1-x0-6,2,1.2,LC,CH-2.5,0,1));a(box(x0+3,z1-5,x1-x0-6,2,1.2,LC,CH-2.5,0,1));a(box(x0+3,z0+3,2,z1-z0-6,1.2,LC,CH-2.5,0,1));a(box(x1-5,z0+3,2,z1-z0-6,1.2,LC,CH-2.5,0,1));
  glowR(x0-50,z0-50,x1-x0+100,z1-z0+100,0.85,0.55,'ind');glowR(x0-10,z0-10,x1-x0+20,z1-z0+20,CH-1,0.4,'ind');
- a(lab('거실 우물천장 간접조명 (T5 · 4면)',185,CH+14,z0+20,0.6))}
+ a(lab('거실 우물천장 간접조명 (T5 · 4면)',135,CH+14,z0+20,0.6))}
 {const HW=XR-XH;const nb=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,30),gmat(LT,0.95));nb.position.set(XH+HW/2,112,-203.6);nb.visible=false;LG.ind.push(nb);a(nb);
   const ns=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,33),gmat(LT,0.6));ns.rotation.x=-Math.PI/2;ns.position.set(XH+HW/2,97.4,-187.5);ns.visible=false;LG.ind.push(ns);a(ns);
   glowR(XH-10,-171,HW+20,45,0.9,0.3,'ind')}
