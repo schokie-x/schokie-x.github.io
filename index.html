@@ -36,6 +36,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="lgr"><span class="rl">라벨</span></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
+<div class="row" id="drr"><span class="rl" style="width:auto;margin-right:4px">드레스룸</span><button class="vw" id="dr1">1안 (현재)</button><button class="vw" id="dr2">2안 ㄱ자</button><button class="vw" id="dr3">3안 양쪽</button></div>
 </div>
 <div id="stage">
 <div id="v"></div>
@@ -422,6 +423,8 @@ w2(-339.5,20,XR+339.5,23);
 w2(XF,34.5,-339.5-XF,8.5);w2(XF,43,17.5,324.5);
 a(box(-459,274.5,144,1,0.5,0xC0583A,0.3,0,1));a(lab('철거: 접이문 벽 자리',-390,30,275,0.7));
 a(lab('드레스룸 324×204 (접이문 벽 철거)',-400,110,215,0.9));
+const DRG=[0,1,2,3].map(()=>{const g=new THREE.Group();a(g);return g});let DRV=1;
+function setDR(v){DRV=v;DRG[0].visible=v==1;DRG[1].visible=v!=1;DRG[2].visible=v==2;DRG[3].visible=v==3;for(let i=1;i<4;i++)document.getElementById('dr'+i).classList.toggle('on',i==v);draw()}
 {const CX=-519,CP=60,n=6,dw=324.5/n;
  a(box(CX,43,CP,324.5,230,C.wh,0));
  for(let i=1;i<n;i++)a(box(CX+CP,43+dw*i-0.4,0.4,0.8,226,C.ws,2,0,1));
@@ -429,8 +432,19 @@ a(lab('드레스룸 324×204 (접이문 벽 철거)',-400,110,215,0.9));
  for(let i=0;i<n;i++)a(box(CX+CP+0.2,43+dw*i+(i%2?4:dw-6),0.8,1.5,16,0x8c8883,100,0,1));
  a(lab('붙박이장 324×60',CX+30,250,205,0.85));
  a(lab('반 장 2단',CX+CP+4,150,43+dw,0.6));a(lab('키큰장 · 내부 서랍 2단',CX+CP+4,150,43+dw*3,0.6));a(lab('이불장 4단',CX+CP+4,150,43+dw*5,0.6));
- a(box(-374.5,43,59.5,63.2,196,0x8E979C,0));a(box(-373.5,106.2,57.5,0.8,194,C.tb,1,0,1));a(box(-371.5,107,1,0.4,60,0x6F7578,70,0,1));
- a(lab('에어드레서 DF10A9500CG 59.5×63.2×196',-345,212,80,0.65))}
+ const g1=DRG[0],ga=DRG[1],g2=DRG[2],g3=DRG[3],AD=0x8E979C,HD=0x8c8883;
+ g1.add(box(-374.5,43,59.5,63.2,196,AD,0));g1.add(box(-373.5,106.2,57.5,0.8,194,C.tb,1,0,1));g1.add(box(-371.5,107,1,0.4,60,0x6F7578,70,0,1));
+ g1.add(lab('에어드레서 DF10A9500CG 59.5×63.2×196',-345,212,80,0.65));
+ ga.add(box(XF,376,63.2,59.5,196,AD,0));ga.add(box(XF+63.2,377,0.8,57.5,194,C.tb,1,0,1));ga.add(box(XF+64,379,0.4,1,60,0x6F7578,70,0,1));
+ ga.add(lab('에어드레서 59.5×63.2×196 (문이 안방문 쪽)',XF+32,212,406,0.65));
+ {const x0=CX+CP,L=-315-x0,m=3,w=L/m;g2.add(box(x0,43,L,60,230,C.wh,0));
+  for(let i=1;i<m;i++)g2.add(box(x0+w*i-0.4,103,0.8,0.4,226,C.ws,2,0,1));
+  for(let i=0;i<m;i++)g2.add(box(x0+w*i+(i%2?4:w-6),103.2,1.5,0.8,16,HD,100,0,1));
+  g2.add(lab('ㄱ자 확장 붙박이장 144×60',x0+L/2,250,73,0.75));g2.add(lab('코너: 기존 장 첫 칸(약 54)은 확장 장에 가려짐',x0+6,190,110,0.55))}
+ {const D=45,L=200,x0=-315-D,m=4,w=L/m;g3.add(box(x0,43,D,L,230,C.wh,0));
+  for(let i=1;i<m;i++)g3.add(box(x0-0.4,43+w*i-0.4,0.4,0.8,226,C.ws,2,0,1));
+  for(let i=0;i<m;i++)g3.add(box(x0-1,43+w*i+(i%2?4:w-6),0.8,1.5,16,HD,100,0,1));
+  g3.add(lab('맞은편 붙박이장 200×45',x0+22,250,143,0.75));g3.add(lab('통로 99',(CX+CP+x0)/2,20,143,0.6))}}
 w2(-339.5,-218,8.5,58);w2(-339.5,-25,8.5,45);w2(-339.5,-160,8.5,135,CH-210,210);
 {const DK=0x4A4A4D,IN=0xD6C9B2;a(box(-338.5,-125,3,100,210,DK,0));a(box(-335.5,-125,3,100,210,IN,0));a(box(-338.5,-160,3,35,210,DK,0));a(box(-335.5,-160,3,35,210,IN,0));[15,55,95,139,187].forEach(y=>a(box(-338.8,-100,0.3,56,1.2,0xC9CCCF,y,0,1)));a(lab('보조 문짝 35 (평소 고정 · 이사 때 개방)',-346,120,-142,0.55))}a(box(-332.5,-121,3.9,8.4,37,0xF4F3EF,85));a(box(-328.6,-119.3,2.5,5,22,0xE4E2DC,92));a(box(-342.5,-121.2,4,8.8,40,0x1E1F21,84));a(box(-345,-119.6,2.5,5.6,24,0x2A2B2E,90));a(box(-342.7,-120.2,0.2,6.8,9,0x3D4147,113,0,1));a(lab('현관문 100 + 보조문 35 (밖 차콜 · 내측 PS035 오트베이지)',-336,226,-92,0.75));a(lab('현관문 도어락 밀레 ME-P73F (밖 블랙 · 안 화이트)',-326,150,-117,0.55));
 w2(-339.5,-218,XR+339.5,8.5);
@@ -722,7 +736,7 @@ window.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;el.styl
 window.addEventListener('blur',()=>{spaceDown=false;el.style.cursor=''});
 function fit(){W=el.clientWidth;H=el.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();draw()}
 window.addEventListener('resize',fit);
-setMode('rot');show(4);view('va');fit();applyLight();
+setMode('rot');show(4);view('va');fit();applyLight();[1,2,3].forEach(i=>document.getElementById('dr'+i).onclick=()=>setDR(i));setDR(1);
 </script>
 </body>
 </html>
