@@ -504,7 +504,7 @@ function fan(x,z,dia,t){const G=new THREE.Group(),wm=new THREE.MeshLambertMateri
  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(dia/2-9,1,13),bm);b.position.set(dia/4+4.5,CH-18,0);const p=new THREE.Group();p.rotation.y=i*Math.PI*2/3+0.4;p.add(b);G.add(p)}
  G.position.set(x,0,z);a(G);a(lab(t,x,CH-42,z,0.6))}
 function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),RMM);m.position.set(x,CH-1.5,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));a(m);glowP(x,z,pr,(py||0)+0.9,0.5,'rm');if(t)a(lab(t,x,CH+14,z,0.6))}
-[[395,685],[395,466],[-92,712.5],[-92,537.5]].forEach(p=>dlight(p[0],p[1]));
+[[395,685],[395,537.5],[-92,712.5],[-92,537.5]].forEach(p=>dlight(p[0],p[1]));
 [25,245].forEach(x=>[530,545,705,720].forEach(z=>dlight(x,z)));
 for(let i=0;i<5;i++)dlight(-CW/2,-601+i*(601-93)/3,0,62);
 [138,220,302].forEach(x=>dcyl(x,211,90.5,58));
