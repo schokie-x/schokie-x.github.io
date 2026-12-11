@@ -35,7 +35,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
-<div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (현재)</button><button class="vw" id="kr2">2안 침대 회전 + 피아노</button></div>
+<div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (확정)</button><button class="vw" id="kr2">2안 (기존안)</button></div>
 </div>
 <div id="stage">
 <div id="v"></div>
@@ -262,10 +262,10 @@ k(box(105,RZ2,100,45,100,0xF2EEE6,0));for(let i=1;i<5;i++)k(box(107,RZ2+44.6,96,
 const KB1=new THREE.Group();Kg.children.slice(KN0).forEach(o=>KB1.add(o));k(KB1);
 const KB2=new THREE.Group();k(KB2);KB2.visible=false;
 KB2.add(box(330,RZ2,110,200,25,0xF2EEE6,0));KB2.add(box(330,RZ2,110,200,16,0xE6E9EE,25));KB2.add(box(330,RZ2,110,4,60,0xDDD6CA,0));KB2.add(box(340,RZ2+60,90,4,2,0xF8F6F2,41));
-KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽 (2안)',385,75,RZ2+100,0.85));
+KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽',385,75,RZ2+100,0.85));
 {const pc=new THREE.Group();PG.children.forEach(o=>{if(!o.isSprite)pc.add(o.clone())});pc.rotation.y=Math.PI/2;pc.position.set(146-PZ,0,RZ2+LVX);KB2.add(pc);
  KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
-function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?70:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
+function setKR(v){KB1.visible=v==2;KB2.visible=v==1;PG.visible=v==2;SG.position.x=v==1?70:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
  k(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
  k(box(338,MZ-130,45,45,45,0xBDB6AA,0));
