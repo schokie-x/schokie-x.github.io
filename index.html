@@ -61,7 +61,7 @@ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W/H,1,9000);
 const AMB=new THREE.AmbientLight(0xffffff,0.74);sc.add(AMB);const dl=new THREE.DirectionalLight(0xffffff,0.5);dl.position.set(400,400,500);sc.add(dl);
 const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-200,300,-400);sc.add(dl2);
 const MX=590;const ROOT=new THREE.Group();ROOT.scale.x=-1;ROOT.position.x=MX;sc.add(ROOT);
-const CH=240,LW=420,DUCT=LW+55,EW=DUCT+100,CD=73,IZ=CD+100,SEAM=10+37,LINE_END=DUCT,WT=8.5,CW=136.5,CWT=16.5;
+const CH=240,LW=420,DUCT=LW+55,EW=DUCT+100,CD=73,IZ=CD+89,SEAM=10+37,LINE_END=DUCT,WT=8.5,CW=136.5,CWT=16.5;
 const C={film:0xCDAE84,mar:0xF3F1EC,wh:0xF5F3EE,wall:0xFAF9F5,top:0xF1EBDE,up:0xEFEEEA,gr:0xD3D2CE,pil:0xE9E1D2,ind:0xF6F5F2,lau:0xDCD8D0,h:0x9a968e,seam:0x8E7350,ws:0xC9C3B8,tb:0xF7F6F3,tl:0xE2DFD8,ch:0xBDB6AA,hd:0xF7F6F3,sb:0xF1F0EC,gap:0xB9B5AE,gry:0x6F7073};
 function woodTex(){const cv=document.createElement('canvas');cv.width=256;cv.height=512;const g=cv.getContext('2d');g.fillStyle='#CDAE84';g.fillRect(0,0,256,512);
 for(let i=0;i<140;i++){const x=Math.random()*256,w=0.6+Math.random()*1.8,a=0.05+Math.random()*0.12;g.strokeStyle=`rgba(${Math.random()<0.5?150:225},${Math.random()<0.5?115:195},${Math.random()<0.5?75:150},${a})`;g.lineWidth=w;g.beginPath();g.moveTo(x,0);for(let y=0;y<=512;y+=64)g.lineTo(x+Math.sin(y/90+i)*3,y);g.stroke()}
@@ -199,13 +199,13 @@ fdoor(-666,82,'다용도실 방화문 82 (안으로 열림 · 손잡이 왼쪽)'
 {const WD=C.film,WD2=C.film,MXD=-136,Z0=-170,L=154,HD=CH;
  a(box(MXD,Z0,4,4,HD,WD));a(box(MXD,Z0+L-4,4,4,HD,WD));a(box(MXD,Z0+4,4,L-8,5,WD,HD-5));a(box(MXD,Z0+4,4,L-8,6,WD,0));
  a(box(MXD+0.5,Z0+4,3,L-8,2.5,WD,45));
- for(let i=0;i<5;i++)a(box(MXD+0.5,Z0+L-4-6-i*6,3,2.5,HD-11,WD,6));
+ for(let i=0;i<5;i++)a(box(MXD+0.5,Z0+7.5+i*6,3,2.5,HD-11,WD,6));
  a(box(MXD+1.5,Z0+4,1,L-8,HD-11,0xCFE4EC,6,0.22,1));
- a(box(MXD-3,Z0+10,10,2.5,2.5,WD2,62,0,1));a(box(MXD-3,Z0+10,10,2.5,2.5,WD2,148,0,1));
- a(box(MXD-3,Z0+10,2.5,2.5,89,WD2,62,0,1));a(box(MXD+4.5,Z0+10,2.5,2.5,89,WD2,62,0,1));
- a(box(MXD+0.5,Z0-2,3,L*2+10,0.6,0x6F7073,CH-0.6,0,1));
- a(box(MXD-3,Z0-2,10,L*2+10,0.3,0xC0583A,CH,0.5,1));
- a(lab('현관 중문 · 원슬라이딩 150×240 (우드 간살 + 유리)',-128,205,-93,0.75));
+ a(box(MXD-3,Z0+L-12.5,10,2.5,2.5,WD2,62,0,1));a(box(MXD-3,Z0+L-12.5,10,2.5,2.5,WD2,148,0,1));
+ a(box(MXD-3,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));a(box(MXD+4.5,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));
+ a(box(MXD+0.5,Z0-L-8,3,L*2+10,0.6,0x6F7073,CH-0.6,0,1));
+ a(box(MXD-3,Z0-L-8,10,L*2+10,0.3,0xC0583A,CH,0.5,1));
+ a(lab('현관 중문 · 원슬라이딩 150×240 (우드 간살 + 유리 · 공용 욕실 쪽으로 열림)',-128,205,-93,0.75));
  a(lab('천장 매립 레일 약 318 (목공 때 천장 보강)',-128,252,-10,0.65));
  a(lab('열면 이쪽 벽으로 겹침 →',-128,120,60,0.6))}
 a(box(-146.5,CEND-10,22.5,10,CH,C.wall,0,0.9));a(box(-24,CEND-10,24,10,CH,C.wall,0,0.9));
@@ -509,21 +509,22 @@ function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,
 [[395,685],[395,527.5],[-92,722.5],[-92,527.5]].forEach(p=>dlight(p[0],p[1]));
 DUP=12;[-6,264].forEach(x=>[495,510,720,735].forEach(z=>dlight(x,z)));DUP=0;
 for(let i=0;i<5;i++)dlight(-CW/2,-601+i*(601-93)/3,0,62);
-[138,220,302].forEach(x=>dcyl(x,218,90.5,58));
+[138,220,302].forEach(x=>dcyl(x,207,90.5,58));
 [452,419,350,272,246].forEach(x=>dlight(x,58,90.5,38));
 [16.25,83.75].forEach(x=>dlight(x,105,0,60));
+[105,150].forEach(z=>dlight(552,z,90.5,34));
 DUP=12;[-421,-231].forEach(x=>[481,621].forEach(z=>dlight(x,z,0,70)));DUP=0;
-[314,219,118].forEach(z=>dlight(-387,z,0,64));
+[314,219,118].forEach(z=>dlight(-416.75,z,0,64));[314,219].forEach(z=>dlight(-345,z,0,50));
 [330,262,180].forEach(z=>dlight(-226,z,0,60));
-[-180,-218,-256].forEach(x=>dlight(x,-93,0,56));
+[-193,-243].forEach(x=>dlight(x,-93,0,56));
 [-344,-410].forEach(z=>dlight(-226,z,0,60));[-190,-262].forEach(x=>dlight(x,-500,0,50));
-a(lab('다운라이트 2인치 ×12 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×7 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×5 (복도)',-68,CH+14,-93,0.6));a(lab('3인치 매입실린더 다운라이트 ×3 (아일랜드 · 반매입)',220,CH+14,218,0.6));a(lab('다운라이트 2인치 ×4 (안방 우물 안)',-231,CH+26,551,0.6));
+a(lab('다운라이트 2인치 ×12 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×9 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×5 (복도)',-68,CH+14,-93,0.6));a(lab('3인치 매입실린더 다운라이트 ×3 (아일랜드 · 반매입)',220,CH+14,207,0.6));a(lab('다운라이트 2인치 ×4 (안방 우물 안)',-231,CH+26,551,0.6));
 const wring=(a0,b0,a1,b1,y0,h,c)=>{a(box(a0,b0,a1-a0,1,h,c,y0,0,1));a(box(a0,b1-1,a1-a0,1,h,c,y0,0,1));a(box(a0,b0,1,b1-b0,h,c,y0,0,1));a(box(a1-1,b0,1,b1-b0,h,c,y0,0,1))};
 {const x0=-456,x1=-196,z0=446,z1=656,FC=0xCFCAC0;wring(x0,z0,x1,z1,CH,12,FC);a(lab('안방 우물천장 약 260×210 · 1단 (기존 유지 · 간접조명 없음 · 사진 추정)',-326,CH+26,z0+16,0.6))}
 DUP=12;fan(129,615,132,'실링팬 로슬러 노블리프 52인치');fan(-326,551,107,'실링팬 로슬러 프라임3 R 42인치');DUP=0;
 ac(44,812,170,42,'천장형 에어컨 (기존 · 거실)');ac(-381,662,110,38,'천장형 에어컨 (기존 · 안방)');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
-rlight(205,368,35,10,'',44,75);rlight(275,368,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
+rlight(205,357,35,10,'',44,75);rlight(275,357,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
 {const x0=-46,x1=304,z0=445,z1=785,S=15,UP=12,FC=0xCFCAC0,LC=0xFFD66B,y1=CH+UP/2;
  wring(x0,z0,x1,z1,CH,UP/2,FC);wring(x0+S,z0+S,x1-S,z1-S,y1,UP/2,FC);
  a(box(x0,z0,x1-x0,S,0.6,FC,y1,0,1));a(box(x0,z1-S,x1-x0,S,0.6,FC,y1,0,1));a(box(x0,z0+S,S,z1-z0-2*S,0.6,FC,y1,0,1));a(box(x1-S,z0+S,S,z1-z0-2*S,0.6,FC,y1,0,1));
@@ -676,7 +677,7 @@ isl(O[0],240,90,[60,60,60,60],50);winCab(O[0],true,50,false);
 tallQ(O[1],210.5,60);bar(O[1],270.5,90);O[1].add(box(X0,360.5,D,10,CH,K));vtable(O[1]);winCab(O[1],true,50,true);
 opt4(O[2]);
 isl(O[3],300,100,C5,60,false,null,330.5,S5);winCab(O[3],true,50,true);
-isl(O[4],280,90,C6,60,true,null,330.5,S6T);winCab(O[4],true,50,true);
+isl(O[4],280,90,C6,60,true,null,319.5,S6T);winCab(O[4],true,50,true);
 isl(O[5],280,76,C6,60,true,'T',null,S6);winCab(O[5],true,50,true);
 opt8(O[6]);
 const kit='마감 목공 8.25 + 냉장고장 140 + 마감 목공 8.25 · 양념망30·인덕션60·1도어장65·식세기60·싱크장120 · 후드 하츠 테라 침니형 90 · 상부장 7짝 · 벽 800각 타일 · 상부장 아래 간접조명 · 커피 코너 137×45 · ';
@@ -694,7 +695,7 @@ function draw(){piv.position.set(ctr.x,ctr.y,ctr.z);const k=Math.max(0.25,rad/90
 const HID={};
 {const row=document.getElementById('lgr');CATS.forEach(([id,name,col])=>{const b=document.createElement('span');b.className='lg';b.textContent=name;b.style.color=col;b.style.borderColor=col;
  b.onclick=()=>{HID[id]=!HID[id];b.classList.toggle('off',HID[id]);LABS.forEach(s=>{if(s.userData.cat==id)s.visible=!HID[id]});draw()};row.appendChild(b)})}
-function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 41개 + 아일랜드 3인치 매입실린더 3개 · 3500K 기준 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
+function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 44개 + 아일랜드 3인치 매입실린더 3개 · 3500K 기준 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
 function show(i){cur=i;O.forEach((g,j)=>g.visible=j==i);for(let j=0;j<N;j++)document.getElementById('b'+j).classList.toggle('on',j==i);cap();draw()}
 for(let j=0;j<N;j++)document.getElementById('b'+j).onclick=()=>show(j);
 const VW={va:[MX-20,PY,110,2350,0.55,0.95],vl:[MX-120,PY,640,900,0.25,0.85],vm:[MX-240,PY,180,900,0.5,0.7],vs:[MX-505,PY,300,440,Math.PI-0.45,0.85],vr:[MX-225,PY,RZ0+150,720,2.4,0.9],vk:[MX-225,PY,RZ2+150,720,2.4,0.9],vc:[MX+136,PY,-93,290,-0.37,0.3],
