@@ -333,8 +333,8 @@ a(box(WWX,WBZ,68.6,LOUT-WBZ,0.6,0xC0583A,UP+0.2,0.35,1));a(lab('뒤 배관 공�
 a(box(LI,WFZ-0.3,WG,0.6,0.5,0xC0583A,UP+0.3,0,1));a(lab('앞면 = 벽에서 '+FRONT,LI+40,UP+4,WFZ-5,0.55));
 a(box(SHX,LOUT-SHD,EW-SHX,SHD,CH-UP,0xD2CEC6,UP,0.9));a(lab('선홈통 (배관)',SHX+24,130,LB-38,0.6));
 const PILM=new THREE.MeshBasicMaterial({color:0xFFE9A8,transparent:true,opacity:0.5});PILM.userData.k=1;
-a(box(0,320,60,60,CH,C.wall));a(lab('내력 기둥 60×60 (벽지 마감 · 라운드 없음)',30,205,350,0.85));
-{const GD=0xC9A26A;a(box(63,349.2,1.6,1.6,112,GD,124,0,1));a(box(60,349.4,4.6,1.2,1.2,GD,127,0,1));const dm=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,1.2,28),new THREE.MeshPhongMaterial({color:GD,shininess:60}));dm.rotation.z=Math.PI/2;dm.position.set(60.6,127.6,350);a(dm);{const pg=new THREE.Mesh(new THREE.BoxGeometry(0.3,108,10),PILM);pg.position.set(60.25,182,350);a(pg)}a(lab('기둥 벽조명 (세탁실 방향)',78,150,350,0.6))}
+a(box(-10,320,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 · 라운드 없음)',25,205,355,0.85));
+{const GD=0xC9A26A;a(box(63,354.2,1.6,1.6,112,GD,124,0,1));a(box(60,354.4,4.6,1.2,1.2,GD,127,0,1));const dm=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,1.2,28),new THREE.MeshPhongMaterial({color:GD,shininess:60}));dm.rotation.z=Math.PI/2;dm.position.set(60.6,127.6,355);a(dm);{const pg=new THREE.Mesh(new THREE.BoxGeometry(0.3,108,10),PILM);pg.position.set(60.25,182,355);a(pg)}a(lab('기둥 벽조명 (세탁실 방향)',78,150,355,0.6))}
 const XR=-146.5,XB=-306.5,XF=-536.5,XH=-331,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xA9A49A,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
 const w2=(x,z,w,d,h,y0)=>a(box(x,z,w,d,h||CH,C.wall,y0||0,WO));
 const WJ=[60,120,180],XL=[XB+60,XB+120],ZA=[307.5,247.5,187.5],ZG=[-365.5,-425.5,-485.5,-545.5];
@@ -514,7 +514,7 @@ for(let i=0;i<5;i++)dlight(-CW/2,-601+i*(601-93)/3,0,62);
 [16.25,83.75].forEach(x=>dlight(x,105,0,60));
 [119,164].forEach(z=>dlight(552,z,90.5,34));
 DUP=12;[-421,-231].forEach(x=>[481,621].forEach(z=>dlight(x,z,0,70)));DUP=0;
-[314,219,118].forEach(z=>dlight(-416.75,z,0,64));[264,219].forEach(z=>dlight(-345,z,0,50));
+[314,219,118].forEach(z=>dlight(-416.75,z,0,64));[244,199].forEach(z=>dlight(-345,z,0,50));
 [330,262,180].forEach(z=>dlight(-226,z,0,60));
 [-218,-268].forEach(x=>dlight(x,-93,0,56));
 [-344,-410].forEach(z=>dlight(-226,z,0,60));[-190,-262].forEach(x=>dlight(x,-500,0,50));
@@ -541,7 +541,7 @@ function curtain(x0,z0,len,alongZ,inw,t){const LC=0xFFD66B;
 curtain(-72,872,340,false,-1,'거실 커튼박스 간접 (T5)');curtain(432,420,240,true,-1,'거실 커튼박스 간접 (T5)');
 curtain(442,WZ0,180,true,-1,'커튼 쪽 간접 (T5)');curtain(442,WZ1,180,true,-1,'커튼 쪽 간접 (T5)');
 curtain(-351.5,748,180,false,-1,'안방 커튼박스 간접 (T5)');
-glowP(78,350,46,0.9,0.4,'pil');
+glowP(78,355,46,0.9,0.4,'pil');
 let OTHM=null,EDGM=null;
 function applyLight(){const n=NIGHT;
  if(!OTHM){OTHM=[];EDGM=[];ROOT.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&!o.material.userData.k&&OTHM.indexOf(o.material)<0){o.material.userData.o=o.material.opacity;OTHM.push(o.material)}if(o.isLineSegments&&EDGM.indexOf(o.material)<0)EDGM.push(o.material)})}
