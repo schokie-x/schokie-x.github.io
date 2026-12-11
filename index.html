@@ -361,13 +361,13 @@ function vanity(xw,zc,dir,xwall,zt,mz,mw,kd){const hp=kd=='half',Dp=hp?45.5:40,W
   a(box(dir>0?xw+7:xw-Dp+4,zc-Wd/2+4,Dp-11,Wd-8,0.5,0xD5E0E5,83.2,0,1));a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*22,83.8,zc))}
  a(cyl(1.5,14,CHR,xw+dir*4,90,zc));a(box(dir>0?xw+3:xw-15,zc-1.1,12,2.2,1.8,CHR,95.5,0,1));a(box(dir>0?xw+2:xw-4.5,zc+3,2.5,5,1.2,CHR,96.5,0,1));
  const zd=Math.abs(xw-xwall),md=18,mf=dir>0?xwall+md:xwall-md-0.6,nd=2,dwm=mw/nd;
- a(box(dir>0?xwall:xwall-md,mz,md,mw,50,CRM,125));
- for(let i=0;i<nd;i++)a(box(mf,mz+dwm*i+1,0.6,dwm-2,33,0xC9D6DC,141,0,1));
- a(box(mf,mz+1,0.6,mw-2,0.5,0xB9B5AE,140,0,1));
- a(box(dir>0?xwall+md-4:xwall-md+1,mz+2,3,mw-4,1.2,0xFFD66B,123.8,0,1));
- a(box(dir>0?xwall+0.7:xwall-1.1,mz,0.4,mw,125-zt,LED,zt,0.4,1));
+ a(box(dir>0?xwall:xwall-md,mz,md,mw,50,CRM,140));
+ for(let i=0;i<nd;i++)a(box(mf,mz+dwm*i+1,0.6,dwm-2,33,0xC9D6DC,156,0,1));
+ a(box(mf,mz+1,0.6,mw-2,0.5,0xB9B5AE,155,0,1));
+ a(box(dir>0?xwall+md-4:xwall-md+1,mz+2,3,mw-4,1.2,0xFFD66B,138.8,0,1));
+ a(box(dir>0?xwall+0.7:xwall-1.1,mz,0.4,mw,140-zt,LED,zt,0.4,1));
  a(box(dir>0?xwall:xwall-zd,mz,zd,mw,0.3,LED,zt+0.2,0.4,1));
- a(lab('플랩장 히든바스 UP-9300 '+mw+'×50×'+md+' · 히든크림 · 하단 T5',dir>0?xwall+10:xwall-10,185,mz+mw/2,0.6))}
+ a(lab('플랩장 히든바스 UP-9300 '+mw+'×50×'+md+' · 히든크림 · 하단 T5 · 바닥에서 140',dir>0?xwall+10:xwall-10,200,mz+mw/2,0.6))}
 function troll(x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.2,11,24),new THREE.MeshLambertMaterial({color:0xFAFAF7}));m.rotation.z=Math.PI/2;m.position.set(x,y,z);return m}
 function tub(x0,z0,fx){a(box(x0,z0,150,5,55,FX,0));a(box(x0,z0+65,150,5,55,FX,0));a(box(x0,z0+5,6,60,55,FX,0));a(box(x0+144,z0+5,6,60,55,FX,0));
  a(box(x0+6,z0+5,138,60,13,0xEEF2F3,0,0,1));a(box(x0+6,z0+5,138,60,0.4,0xDCE7EB,13,0,1));
