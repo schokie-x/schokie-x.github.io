@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <body>
 <h1>38D 인테리어 3D 모델 (좌우 반전 세대)</h1>
 <div>
-<div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vb">발코니</button><button class="vw" id="vn">안방</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vu">다용도실</button></div>
+<div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
 <div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (현재)</button><button class="vw" id="kr2">2안 침대 회전 + 피아노</button></div>
@@ -246,9 +246,7 @@ a(box(-CWT,DZ2,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ2,true,'아이방 문 102
 a(lab('아이방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 50',20,200,R2T-25,0.7));a(lab('벽 157',-30,120,RZ2+78,0.75));
 const Kg=new THREE.Group();ROOT.add(Kg);const k=o=>Kg.add(o);
 const WDZ=RZ2,DW=130/3;
-k(box(0,WDZ,60,130,CH,0xF4F1EA));for(let i=1;i<3;i++)k(box(60,WDZ+i*DW-0.3,0.5,0.6,236,0xB9B5AE,2));
-[[WDZ,1],[WDZ+DW,1],[WDZ+3*DW,0]].forEach(([hz,lo])=>{k(box(60.3,lo?hz+DW-8:hz-DW+7,0.8,1,14,0x8c8883,100));const s=new THREE.Mesh(new THREE.CircleGeometry(DW,24,lo?Math.PI*1.5:0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x6b8fa3,transparent:true,opacity:0.16,side:THREE.DoubleSide}));s.rotation.x=-Math.PI/2;s.position.set(60,0.4,hz);k(s);k(box(60,lo?hz:hz-2,DW,2,236,0xF4F1EA,2,0.3,1))});
-k(lab('붙박이장 130×60 · 3도어',30,250,WDZ+65,0.85));k(lab('문까지 27',-20,60,WDZ+148,0.6));
+
 const DX=142;
 k(box(DX,R2T-70,160,70,3,0xF4F1EA,70));[[DX+3,R2T-67],[DX+155,R2T-67],[DX+3,R2T-5],[DX+155,R2T-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
 k(box(DX+58,R2T-130,45,45,45,0xBDB6AA,0));
@@ -267,7 +265,7 @@ KB2.add(box(330,RZ2,110,200,25,0xF2EEE6,0));KB2.add(box(330,RZ2,110,200,16,0xE6E
 KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽 (2안)',385,75,RZ2+100,0.85));
 {const pc=new THREE.Group();PG.children.forEach(o=>{if(!o.isSprite)pc.add(o.clone())});pc.rotation.y=Math.PI/2;pc.position.set(146-PZ,0,RZ2+LVX);KB2.add(pc);
  KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
-function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?50:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
+function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?70:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
  k(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
  k(box(338,MZ-130,45,45,45,0xBDB6AA,0));
