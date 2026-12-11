@@ -35,7 +35,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vb">발코니</button><button class="vw" id="vn">안방</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
-<div class="row" id="drr"><span class="rl" style="width:auto;margin-right:4px">드레스룸</span><button class="vw" id="dr1">1안 (현재)</button><button class="vw" id="dr2">2안 ㄱ자</button><button class="vw" id="dr3">3안 양쪽</button></div>
+<div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (현재)</button><button class="vw" id="kr2">2안 침대 회전 + 피아노</button></div>
 </div>
 <div id="stage">
 <div id="v"></div>
@@ -151,6 +151,7 @@ a(lab('거실 창 240 (넓은 창 + 좁은 창 · 턱 20 · 사진 추정)',BAYX
 a(box(LVX,BAYZ,BAYX+10-LVX,16,CH,C.wall,0,0.45));
 a(box(LVX,BAYZ+16,16,LVZ+16-(BAYZ+16),CH,C.wall,0,0.45));
 a(lab('꺾임 벽 약 145',LVX+8,250,(BAYZ+LVZ)/2,0.8));
+const PN0=B.children.length;
 const PX=LVX-49,PZ=LVZ-2-143,PWH=0xFAFAF7;
 const pw=(x,z,w,d,h,y0,c)=>a(box(x,z,w,d,h,c||PWH,y0));
 pw(PX+17,PZ,32,4,87,0);pw(PX+17,PZ+139,32,4,87,0);
@@ -169,7 +170,8 @@ pw(PX+22,PZ+4,24,135,7,0);
 const SX=PX-48,SZ=PZ+42.5;
 pw(SX,SZ,30,58,6,42,0xFDFDFB);pw(SX+1.5,SZ+1.5,27,55,4,38);
 [[SX+1.5,SZ+1.5],[SX+24.5,SZ+1.5],[SX+1.5,SZ+52.5],[SX+24.5,SZ+52.5]].forEach(([x,z])=>pw(x,z,4,4,38,0));
-a(lab('디지털피아노(화이트) 143×49×87',PX+10,128,PZ+71,0.9));
+a(lab('디지털피아노(화이트) 143×49×87',PX+10,128,PZ+71,0.9));a(lab('피아노 의자까지 간격 33',230,10,790,0.6));
+const PG=new THREE.Group();B.children.slice(PN0).forEach(o=>PG.add(o));a(PG);const SN0=B.children.length;
 {const SB=0xDDD7CB,SC=0xD2CBBE,ST=0x27324A,LG=0x4A4844,XB0=213,Z0=509,ZC=Z0+190,XE=XB0-240,T=36;
  a(box(XB0-118,Z0+2,116,186,4,ST,12));a(box(XB0-120,Z0,120,190,20,SB,16));
  a(box(XE+2,ZC+2,236,126,4,ST,12));a(box(XE,ZC,240,130,20,SB,16));
@@ -181,7 +183,8 @@ a(lab('디지털피아노(화이트) 143×49×87',PX+10,128,PZ+71,0.9));
  a(rbox(XE+72,T+17,ZC+116,88,34,14,SC,0.2,0));a(rbox(XE+72,T+41,ZC+123,88,24,11,SB,0.42,0));
  a(rbox(XB0-62,T+6,Z0+13,96,11,26,SC,-0.14,0));a(rbox(XE+13,T+6,ZC+62,26,11,96,SC,0,0.14));
  a(lab('소파 ㄱ자 320×240 · 숙위홈 헬렌 (크림 + 네이비)',XB0-90,125,Z0+150,0.9));
- a(lab('끝 창까지 간격 51',XE+120,10,854,0.65));a(lab('피아노 의자까지 간격 33',230,10,790,0.6))}
+ a(lab('끝 창까지 간격 51',XE+120,10,854,0.65))}
+const SG=new THREE.Group();B.children.slice(SN0).forEach(o=>SG.add(o));a(SG);
 a(box(-146.5,LVZ,74.5,16,CH,C.wall,0,0.3));a(box(268,LVZ,LVX+16-268,16,CH,C.wall,0,0.3));a(box(-72,LVZ,340,16,CH-225,C.wall,225,0.3));a(box(-72,LVZ,340,16,20,C.wall,0,0.3));
 a(box(-72,LVZ+5,340,5,205,0x8fc3dc,20,0.3));[-72,13,178,268].forEach(x=>a(box(x-0.5,LVZ+4,1,7,205,0xB8BEC4,20)));a(box(-72,LVZ+4,340,7,1,0xB8BEC4,122,0,1));
 a(lab('거실 창 340 (3분할 · 턱 20 · 사진 추정)',98,235,LVZ+8,0.9));
@@ -253,10 +256,18 @@ k(lab('책상 160×70',DX+80,110,R2T-35,0.85));
 const BZ=R2T-30;
 [302,352].forEach(bx=>{k(box(bx,BZ,50,30,180,0xF4F1EA));for(let i=1;i<5;i++)k(box(bx+2,BZ-0.5,46,0.6,0.6,0xB9B5AE,i*34));k(box(bx+1.5,BZ-0.4,1.2,0.5,180,0xB9B5AE,0,0,1));k(box(bx+47.3,BZ-0.4,1.2,0.5,180,0xB9B5AE,0,0,1))});
 k(lab('책장 50×30 ×2',352,195,BZ+15,0.8));
+const KN0=Kg.children.length;
 const BX=440-200;
 k(box(BX,RZ2,200,110,25,0xF2EEE6,0));k(box(BX,RZ2,200,110,16,0xE6E9EE,25));k(box(BX+196,RZ2,4,110,60,0xDDD6CA,0));k(box(BX+136,RZ2+10,4,90,2,0xF8F6F2,41));
 k(lab('슈퍼싱글 110×200 · 헤드 창 쪽',BX+100,75,RZ2+55,0.85));
 k(box(105,RZ2,100,45,100,0xF2EEE6,0));for(let i=1;i<5;i++)k(box(107,RZ2+44.6,96,0.6,0.6,0xB9B5AE,i*20));k(lab('5단 서랍 100×45',155,120,RZ2+22,0.8));
+const KB1=new THREE.Group();Kg.children.slice(KN0).forEach(o=>KB1.add(o));k(KB1);
+const KB2=new THREE.Group();k(KB2);KB2.visible=false;
+KB2.add(box(330,RZ2,110,200,25,0xF2EEE6,0));KB2.add(box(330,RZ2,110,200,16,0xE6E9EE,25));KB2.add(box(330,RZ2,110,4,60,0xDDD6CA,0));KB2.add(box(340,RZ2+60,90,4,2,0xF8F6F2,41));
+KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽 (2안)',385,75,RZ2+100,0.85));
+{const pc=new THREE.Group();PG.children.forEach(o=>{if(!o.isSprite)pc.add(o.clone())});pc.rotation.y=Math.PI/2;pc.position.set(146-PZ,0,RZ2+LVX);KB2.add(pc);
+ KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
+function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?30:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
  k(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
  k(box(338,MZ-130,45,45,45,0xBDB6AA,0));
@@ -425,7 +436,7 @@ w2(XF,34.5,-339.5-XF,8.5);w2(XF,43,17.5,324.5);
 a(box(-459,274.5,144,1,0.5,0xC0583A,0.3,0,1));a(lab('철거: 접이문 벽 자리',-390,30,275,0.7));
 a(lab('드레스룸 324×204 (접이문 벽 철거)',-400,110,215,0.9));
 const DRG=[0,1,2,3].map(()=>{const g=new THREE.Group();a(g);return g});let DRV=1;
-function setDR(v){DRV=v;DRG[0].visible=v==1;DRG[1].visible=v!=1;DRG[2].visible=v==2;DRG[3].visible=v==3;for(let i=1;i<4;i++)document.getElementById('dr'+i).classList.toggle('on',i==v);draw()}
+function setDR(v){DRV=v;DRG[0].visible=v==1;DRG[1].visible=v!=1;DRG[2].visible=v==2;DRG[3].visible=v==3;draw()}
 {const CX=-519,CP=60,n=6,dw=324.5/n;
  a(box(CX,43,CP,324.5,230,C.wh,0));
  for(let i=1;i<n;i++)a(box(CX+CP,43+dw*i-0.4,0.4,0.8,226,C.ws,2,0,1));
@@ -749,7 +760,7 @@ window.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;el.styl
 window.addEventListener('blur',()=>{spaceDown=false;el.style.cursor=''});
 function fit(){W=el.clientWidth;H=el.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();draw()}
 window.addEventListener('resize',fit);
-setMode('rot');show(4);view('va');fit();applyLight();[1,2,3].forEach(i=>document.getElementById('dr'+i).onclick=()=>setDR(i));setDR(1);
+setMode('rot');show(4);view('va');fit();applyLight();setDR(1);[1,2].forEach(i=>document.getElementById('kr'+i).onclick=()=>setKR(i));setKR(1);
 </script>
 </body>
 </html>
