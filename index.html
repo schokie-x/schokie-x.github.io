@@ -267,7 +267,7 @@ KB2.add(box(330,RZ2,110,200,25,0xF2EEE6,0));KB2.add(box(330,RZ2,110,200,16,0xE6E
 KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽 (2안)',385,75,RZ2+100,0.85));
 {const pc=new THREE.Group();PG.children.forEach(o=>{if(!o.isSprite)pc.add(o.clone())});pc.rotation.y=Math.PI/2;pc.position.set(146-PZ,0,RZ2+LVX);KB2.add(pc);
  KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
-function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?30:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
+function setKR(v){KB1.visible=v==1;KB2.visible=v==2;PG.visible=v==1;SG.position.x=v==2?50:0;for(let i=1;i<3;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
  k(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
  k(box(338,MZ-130,45,45,45,0xBDB6AA,0));
