@@ -381,11 +381,11 @@ a(box(-380,886,210,5,120,GL2,90,0.4));a(box(-275.5,885,1,7,120,SF,90));
 a(box(XF+15,878.5,100,1.5,150,SF,40,0,1));a(lab('실외기실 루버',XF+65,205,878,0.6));
 a(lab('발코니 창 210',-275,225,888,0.75));
 w2(XF-8.5,34.5,8.5,845.5);
-w2(XF,756,-386-XF,8.5);w2(-206,756,XR+206,8.5);w2(-386,756,180,8.5,CH-210,210);
-a(box(-386,758,180,4,210,GL2,0,0.35));a(box(-296.5,757,1,6,210,SF,0));a(box(-386.5,757,1,6,210,SF,0));a(box(-206.5,757,1,6,210,SF,0));
-a(lab('발코니 창문 180',-296,225,760,0.75));
+w2(XF,756,-351.5-XF,8.5);w2(-171.5,756,XR+171.5,8.5);w2(-351.5,756,180,8.5,CH-210,210);
+a(box(-351.5,758,180,4,210,GL2,0,0.35));a(box(-262,757,1,6,210,SF,0));a(box(-352,757,1,6,210,SF,0));a(box(-172,757,1,6,210,SF,0));
+a(lab('발코니 문 180 (오른쪽 벽 25)',-262,225,760,0.75));
 w2(-406.5,764.5,8.5,25.5);w2(-406.5,860,8.5,20);w2(-406.5,790,8.5,70,CH-200,200);
-a(box(-404,790,3,70,200,0xE9E4DA,0,0.6));a(lab('실외기실 문 70',-402,215,825,0.6));
+a(box(-404,790,3,70,200,0xD8D5CE,0));a(box(-401,850,1.5,1.5,14,C.h,95,0,1));a(arcF(-406.5,790,70,Math.PI));a(box(-476.5,790,70,3,200,0xD8D5CE,0,0.3,1));a(lab('실외기실 문 70 (방화문 · 안으로 열림 · 손잡이 오른쪽)',-402,215,825,0.6));
 a(lab('발코니 115×252',-272,110,822,0.85));a(lab('실외기실 115×130',-471,110,822,0.75));
 w2(-315,367.5,XR+315,8.5);w2(XF,367.5,-405-XF,8.5);
 a(lab('안방 380×390',-230,150,430,1.0));
@@ -507,7 +507,7 @@ function fan(x,z,dia,t){const G=new THREE.Group(),wm=new THREE.MeshLambertMateri
 function ac(x,z,w,d,t){a(box(x,z,w,d,3,0xF6F5F1,CH-3));a(box(x+w*0.12,z+d*0.2,w*0.62,d*0.6,0.4,0xC9CCCF,CH-3.4,0,1));a(box(x+w*0.78,z+d*0.2,w*0.14,d*0.6,0.4,0xE2E1DC,CH-3.4,0,1));a(lab(t,x+w/2,CH-20,z+d/2,0.55))}
 function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),RMM);m.position.set(x,CH-1.5,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));a(m);glowP(x,z,pr,(py||0)+0.9,0.5,'rm');if(t)a(lab(t,x,CH+14,z,0.6))}
 [[395,685],[395,527.5],[-92,722.5],[-92,527.5]].forEach(p=>dlight(p[0],p[1]));
-DUP=12;[-26,264].forEach(x=>[495,510,720,735].forEach(z=>dlight(x,z)));DUP=0;
+DUP=12;[-6,264].forEach(x=>[495,510,720,735].forEach(z=>dlight(x,z)));DUP=0;
 for(let i=0;i<5;i++)dlight(-CW/2,-601+i*(601-93)/3,0,62);
 [138,220,302].forEach(x=>dcyl(x,218,90.5,58));
 [452,419,350,272,246].forEach(x=>dlight(x,58,90.5,38));
@@ -520,16 +520,16 @@ DUP=12;[-421,-231].forEach(x=>[481,621].forEach(z=>dlight(x,z,0,70)));DUP=0;
 a(lab('다운라이트 2인치 ×12 (거실)',395,CH+14,586,0.6));a(lab('다운라이트 2인치 ×7 (주방)',350,CH+14,58,0.6));a(lab('다운라이트 2인치 ×5 (복도)',-68,CH+14,-93,0.6));a(lab('3인치 매입실린더 다운라이트 ×3 (아일랜드 · 반매입)',220,CH+14,218,0.6));a(lab('다운라이트 2인치 ×4 (안방 우물 안)',-231,CH+26,551,0.6));
 const wring=(a0,b0,a1,b1,y0,h,c)=>{a(box(a0,b0,a1-a0,1,h,c,y0,0,1));a(box(a0,b1-1,a1-a0,1,h,c,y0,0,1));a(box(a0,b0,1,b1-b0,h,c,y0,0,1));a(box(a1-1,b0,1,b1-b0,h,c,y0,0,1))};
 {const x0=-456,x1=-196,z0=446,z1=656,FC=0xCFCAC0;wring(x0,z0,x1,z1,CH,12,FC);a(lab('안방 우물천장 약 260×210 · 1단 (기존 유지 · 간접조명 없음 · 사진 추정)',-326,CH+26,z0+16,0.6))}
-DUP=12;fan(119,615,132,'실링팬 로슬러 노블리프 52인치');fan(-326,551,107,'실링팬 로슬러 프라임3 R 42인치');DUP=0;
-ac(84,812,130,42,'천장형 에어컨 (기존 · 거실)');ac(-351,700,110,38,'천장형 에어컨 (기존 · 안방)');
+DUP=12;fan(129,615,132,'실링팬 로슬러 노블리프 52인치');fan(-326,551,107,'실링팬 로슬러 프라임3 R 42인치');DUP=0;
+ac(44,812,170,42,'천장형 에어컨 (기존 · 거실)');ac(-381,662,110,38,'천장형 에어컨 (기존 · 안방)');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
 rlight(205,368,35,10,'',44,75);rlight(275,368,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
-{const x0=-66,x1=304,z0=445,z1=785,S=15,UP=12,FC=0xCFCAC0,LC=0xFFD66B,y1=CH+UP/2;
+{const x0=-46,x1=304,z0=445,z1=785,S=15,UP=12,FC=0xCFCAC0,LC=0xFFD66B,y1=CH+UP/2;
  wring(x0,z0,x1,z1,CH,UP/2,FC);wring(x0+S,z0+S,x1-S,z1-S,y1,UP/2,FC);
  a(box(x0,z0,x1-x0,S,0.6,FC,y1,0,1));a(box(x0,z1-S,x1-x0,S,0.6,FC,y1,0,1));a(box(x0,z0+S,S,z1-z0-2*S,0.6,FC,y1,0,1));a(box(x1-S,z0+S,S,z1-z0-2*S,0.6,FC,y1,0,1));
  a(box(x0+4,z0+4,x1-x0-8,2,1.2,LC,y1+0.6,0,1));a(box(x0+4,z1-6,x1-x0-8,2,1.2,LC,y1+0.6,0,1));a(box(x0+4,z0+4,2,z1-z0-8,1.2,LC,y1+0.6,0,1));a(box(x1-6,z0+4,2,z1-z0-8,1.2,LC,y1+0.6,0,1));
  glowR(x0-50,z0-50,x1-x0+100,z1-z0+100,0.85,0.55,'ind');glowR(x0-10,z0-10,x1-x0+20,z1-z0+20,CH-1,0.4,'ind');
- a(lab('거실 우물천장 약 370×340 · 2단 (사진 추정) · 간접조명 T5 4면',119,CH+26,z0+20,0.6))}
+ a(lab('거실 우물천장 약 350×340 · 2단 (사진 추정) · 간접조명 T5 4면',129,CH+26,z0+20,0.6))}
 {const HW=XR-XH;const nb=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,30),gmat(LT,0.95));nb.position.set(XH+HW/2,112,-203.6);nb.visible=false;LG.ind.push(nb);a(nb);
   const ns=new THREE.Mesh(new THREE.PlaneGeometry(HW-4,33),gmat(LT,0.6));ns.rotation.x=-Math.PI/2;ns.position.set(XH+HW/2,97.4,-187.5);ns.visible=false;LG.ind.push(ns);a(ns);
   glowR(XH-10,-171,HW+20,45,0.9,0.3,'ind')}
@@ -539,7 +539,7 @@ function curtain(x0,z0,len,alongZ,inw,t){const LC=0xFFD66B;
  if(t)a(lab(t,alongZ?x0:x0+len/2,CH+14,alongZ?z0+len/2:z0,0.6))}
 curtain(-72,872,340,false,-1,'거실 커튼박스 간접 (T5)');curtain(432,420,240,true,-1,'거실 커튼박스 간접 (T5)');
 curtain(442,WZ0,180,true,-1,'커튼 쪽 간접 (T5)');curtain(442,WZ1,180,true,-1,'커튼 쪽 간접 (T5)');
-curtain(-386,748,180,false,-1,'안방 커튼박스 간접 (T5)');
+curtain(-351.5,748,180,false,-1,'안방 커튼박스 간접 (T5)');
 glowP(78,350,46,0.9,0.4,'pil');
 let OTHM=null,EDGM=null;
 function applyLight(){const n=NIGHT;
@@ -637,7 +637,7 @@ function isl(g,IW,ID,cols,gap,noBack,tmode,TZ,special){IW=IW||240;ID=ID||90;gap=
   x+=w});
  const cx=IX+IW/2,zc=IZ+ID/2,zend=IZ+ID;
  g.add(lab('아일랜드 '+IW+'×'+ID,cx,112,zc));
- g.add(lab('통로 100',cx,8,CD+50,0.9));g.add(lab('벽까지 '+gap,LW-gap/2,8,zc,0.9));
+ g.add(lab('통로 '+(IZ-67),cx,8,67+(IZ-67)/2,0.9));g.add(lab('벽까지 '+gap,LW-gap/2,8,zc,0.9));
  if(IX<140)g.add(lab('기둥까지 '+(IX-60),IX-10,40,zend+6,0.7));
  if(tmode=='T'){
   const tx=cx-TD/2,tz=zend;table(g,tx,tz,TD,TW,TBL+' (T자)');
@@ -671,7 +671,7 @@ function opt8(g){
  g.add(box(LW-CD,210.5,CD,10,CH,K));g.add(box(LW-CD,360.5,CD,10,CH,K));
  winCab(g,true,50,true);htable(g)}
 const C6=[60,60,60,60,40],S6={3:'cooker',4:'rice'},S6T={3:'cooker',4:'rice',tcx:240},C5=[70,70,60,60,40],S5={3:'cooker',4:'rice'};
-O.forEach((g,i)=>{if(i<6){lowerLine(g,LOWER_G);uppersBOX(g);const f=fridge();f.position.x=-FW;g.add(f);endFill(g)}});
+O.forEach((g,i)=>{if(i<6){const lg=new THREE.Group();lg.scale.z=67/CD;g.add(lg);lowerLine(lg,LOWER_G);uppersBOX(g);const f=fridge();f.position.x=-FW;f.scale.z=72/CD;g.add(f);endFill(g);g.add(lab('하부장 깊이 67 · 냉장고장 72 (5 돌출)',150,8,CD+12,0.6))}});
 isl(O[0],240,90,[60,60,60,60],50);winCab(O[0],true,50,false);
 tallQ(O[1],210.5,60);bar(O[1],270.5,90);O[1].add(box(X0,360.5,D,10,CH,K));vtable(O[1]);winCab(O[1],true,50,true);
 opt4(O[2]);
