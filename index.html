@@ -102,6 +102,7 @@ function lab(t,x,y,z,s){const ct=catOf(t),col=CCOL[ct];const cw=Math.ceil(MC.mea
  g.fillStyle=col;g.font='500 34px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cw/2,42);
  const tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;tx.generateMipmaps=false;
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));sp.position.set(x,y,z);const k=s||1;sp.scale.set(cw/256*44*k,14*k,1);sp.userData.cat=ct;LABS.push(sp);return sp}
+function shw(x,z,d){const c=0xB9B4A8;a(cyl(1.2,80,c,x+d*2.4,135,z));a(box(d>0?x:x-4,z-2,4,4,10,c,150,0,1));a(box(d>0?x:x-6,z+8,6,18,5,c,98,0,1))}
 function cyl(r,h,c,x,y,z,rx){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32),new THREE.MeshPhongMaterial({color:c,shininess:60,specular:0x444444}));if(rx)m.rotation.x=Math.PI/2;m.position.set(x,y,z);return m}
 function ell(ex,ez,h,c,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(1,1,h,36),new THREE.MeshPhongMaterial({color:c,shininess:80,specular:0x666666}));m.scale.set(ex,1,ez);m.position.set(x,y,z);return m}
 function qk(){const G=new THREE.Group(),q=o=>G.add(o);
@@ -214,9 +215,9 @@ a(box(-124,CEND-8,100,5,110,0x8fc3dc,100,0.45));a(box(-74.5,CEND-9,1,7,110,0xB8B
 a(lab('복도 끝 반창 100',-74,222,CEND-5,0.8));
 a(box(-CWT,CEND-10,CWT,RZ2-(CEND-10),CH,C.wall,0,0.9));
 a(lab('복도 120 = 39.3 × 3줄',-76,12,-250,0.95));a(lab('← 복도 끝',-76,30,CEND+60,0.8));
-function longWin(z0){a(box(450,z0,WT,180,CH-220,C.wall,220,0.9));
- a(box(449,z0,6,90,220,0x8fc3dc,0,0.4));a(box(448,z0+90,6,90,220,0x6fb3d6,0,0.5));
- a(box(449,z0+89.5,8,1,220,0xB8BEC4,0));a(box(449,z0-0.5,8,1,220,0xB8BEC4,0));a(box(449,z0+179.5,8,1,220,0xB8BEC4,0));
+function longWin(z0){a(box(450,z0,WT,180,CH-225,C.wall,225,0.9));a(box(450,z0,WT,180,20,C.wall,0,0.9));
+ a(box(449,z0,6,90,205,0x8fc3dc,20,0.4));a(box(448,z0+90,6,90,205,0x6fb3d6,20,0.5));
+ a(box(449,z0+89.5,8,1,205,0xB8BEC4,20));a(box(449,z0-0.5,8,1,205,0xB8BEC4,20));a(box(449,z0+179.5,8,1,205,0xB8BEC4,20));a(box(448.5,z0,9,180,1,0xB8BEC4,122,0,1));a(lab('턱 20',462,12,z0+90,0.55));
  a(lab('고정 창 90',462,230,z0+45,0.75));a(lab('열리는 창 90 (왼쪽)',462,230,z0+135,0.75))}
 const WZ0=RZ2+(309.5-180)/2,WZ1=RZ0+(309.5-180)/2;
 a(box(450,RZ2-WT,WT,WZ0-(RZ2-WT),CH,C.wall,0,0.9));
@@ -229,22 +230,22 @@ function rdoor(z0,hi,t){const w=102,xm=-CWT/2,hz=hi?z0+8:z0+w-10,hgz=hi?z0+w:z0;
  a(box(xm-2,z0+2.5,4,w-5,209,C.film));a(box(xm-3.4,hz,1.4,1.5,30,C.h,95,0,1));a(box(xm+2,hz,1.4,1.5,30,C.h,95,0,1));
  a(arcF(0,hgz,w,hi?0:Math.PI*1.5));a(box(0,hi?hgz-4:hgz,w,4,209,C.film,0,0.3,1));
  a(lab(t,-30,225,z0+51,0.72))}
-a(box(-CWT,RZ0-WT,CWT,50+WT,CH,C.wall,0,0.9));a(box(-CWT,-WT-50,50+CWT,50,CH,C.wall,0,0.95));
-const DZ0=RZ0+50;
+a(box(-CWT,RZ0-WT,CWT,5+WT,CH,C.wall,0,0.9));a(box(-CWT,-WT-50,50+CWT,50,CH,C.wall,0,0.95));
+const DZ0=RZ0+5;
 a(box(-CWT,DZ0+102,CWT,-WT-(DZ0+102),CH,C.wall,0,0.9));
 a(box(-CWT,DZ0,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ0,false,'중간방 문 102 (안으로 · 손잡이 왼쪽)');
-a(lab('중간방 450×309.5',225,120,RZ0+150,0.95));a(lab('기둥 50 (주방 쪽 모서리)',20,200,-WT-25,0.7));a(lab('벽 100',-30,120,DZ0+102+50,0.75));
+a(lab('중간방 450×309.5',225,120,RZ0+150,0.95));a(lab('기둥 50 (주방 쪽 모서리)',20,200,-WT-25,0.7));a(lab('벽 152',-30,120,DZ0+102+76,0.75));
 const R2T=RZ2+309.5;
-a(box(-CWT,R2T-42,42+CWT,42+WT,CH,C.wall,0,0.95));
-const DZ2=R2T-42-102;
+a(box(-CWT,R2T-50,50+CWT,50+WT,CH,C.wall,0,0.95));
+const DZ2=R2T-50-102;
 a(box(-CWT,RZ2,CWT,DZ2-RZ2,CH,C.wall,0,0.9));
 a(box(-CWT,DZ2,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ2,true,'아이방 문 102 (안으로 · 손잡이 오른쪽)');
-a(lab('아이방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 42',20,200,R2T-21,0.7));a(lab('벽 155',-30,120,RZ2+77,0.75));
+a(lab('아이방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 50',20,200,R2T-25,0.7));a(lab('벽 157',-30,120,RZ2+78,0.75));
 const Kg=new THREE.Group();ROOT.add(Kg);const k=o=>Kg.add(o);
 const WDZ=RZ2,DW=130/3;
 k(box(0,WDZ,60,130,CH,0xF4F1EA));for(let i=1;i<3;i++)k(box(60,WDZ+i*DW-0.3,0.5,0.6,236,0xB9B5AE,2));
 [[WDZ,1],[WDZ+DW,1],[WDZ+3*DW,0]].forEach(([hz,lo])=>{k(box(60.3,lo?hz+DW-8:hz-DW+7,0.8,1,14,0x8c8883,100));const s=new THREE.Mesh(new THREE.CircleGeometry(DW,24,lo?Math.PI*1.5:0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x6b8fa3,transparent:true,opacity:0.16,side:THREE.DoubleSide}));s.rotation.x=-Math.PI/2;s.position.set(60,0.4,hz);k(s);k(box(60,lo?hz:hz-2,DW,2,236,0xF4F1EA,2,0.3,1))});
-k(lab('붙박이장 130×60 · 3도어',30,250,WDZ+65,0.85));k(lab('문까지 35',-20,60,WDZ+148,0.6));
+k(lab('붙박이장 130×60 · 3도어',30,250,WDZ+65,0.85));k(lab('문까지 27',-20,60,WDZ+148,0.6));
 const DX=142;
 k(box(DX,R2T-70,160,70,3,0xF4F1EA,70));[[DX+3,R2T-67],[DX+155,R2T-67],[DX+3,R2T-5],[DX+155,R2T-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
 k(box(DX+58,R2T-130,45,45,45,0xBDB6AA,0));
@@ -415,7 +416,7 @@ a(box(XR-20,216,20,151.5,110,TF,0,0,1));
 [307.5,247.5].forEach(z=>{a(box(XR-20.2,z-0.15,0.2,0.3,110,TJ,0,0,1));a(box(XR-20,z-0.15,20,0.3,0.2,TJ,110,0,1))});
 a(box(XR-20.2,216,0.2,151.5,0.3,TJ,59.85,0,1));a(box(XR-20.2,216,0.2,151.5,0.3,TJ,109.8,0,1));a(box(XR-20.2,215.85,20.2,0.3,110,0x8a7660,0,0,1));
 a(lab('젠다이 폭 20 · 높이 110 (욕조 앞까지)',XR-10,128,330,0.6));
-toilet(XR-20,338,-1,true);a(box(-315,285,8.5,80,1.5,0xF2F1EC,0));a(lab('욕실 문지방 인조대리석 (YLM-008)',-312,12,325,0.5));a(cyl(1.2,80,0xB9B4A8,XB+138,135,144.2));a(box(XB+136,143.2,4,4,10,0xB9B4A8,150,0,1));a(box(XB+0.5,224,2.5,55,2,0xB9B4A8,120,0,1));a(box(XB+0.5,278,3,3,3,0xB9B4A8,165,0,1));a(lab('수건걸이 · 옷걸이 (비반트 니켈)',XB+10,140,250,0.5));a(lab('슬라이드바 (비반트 CA307)',XB+138,185,150,0.5));a(box(XR-74.5,366.4,21,0.6,26.2,0xB9B4A8,60,0,1));a(box(XR-72,366.2,16,0.2,19.5,0x55524C,63.3,0,1));a(box(XR-72,365.7,16,0.7,0.6,0xB9B4A8,76.5,0,1));a(troll(XR-64,69.5,366.6));a(box(XR-72,365.4,16,0.4,4.5,0xB9B4A8,72,0,1));a(lab('매립 휴지걸이 N-1208TNI 21×26.2 (위 트레이 · 아래 휴지)',XR-64,100,358,0.5));a(lab('벽부형 양변기',XR-50,62,338,0.6));
+toilet(XR-20,338,-1,true);a(box(-315,285,8.5,80,1.5,0xF2F1EC,0));a(lab('욕실 문지방 인조대리석 (YLM-008)',-312,12,325,0.5));shw(XR,179,-1);a(box(XB+0.5,224,2.5,55,2,0xB9B4A8,120,0,1));a(box(XB+0.5,278,3,3,3,0xB9B4A8,165,0,1));a(lab('수건걸이 · 옷걸이 (비반트 니켈)',XB+10,140,250,0.5));a(lab('샤워 수전 E7-1005NB · 슬라이드바 CA307',XR-12,185,179,0.5));a(box(XR-74.5,366.4,21,0.6,26.2,0xB9B4A8,60,0,1));a(box(XR-72,366.2,16,0.2,19.5,0x55524C,63.3,0,1));a(box(XR-72,365.7,16,0.7,0.6,0xB9B4A8,76.5,0,1));a(troll(XR-64,69.5,366.6));a(box(XR-72,365.4,16,0.4,4.5,0xB9B4A8,72,0,1));a(lab('매립 휴지걸이 N-1208TNI 21×26.2 (위 트레이 · 아래 휴지)',XR-64,100,358,0.5));a(lab('벽부형 양변기',XR-50,62,338,0.6));
 vanity(XR-20,264,-1,XR,110,234,120,'wall');a(lab('세면대 라우체 LL-812 (벽걸이 50×40×15)',XR-45,108,250,0.6));
 a(lab('안방욕실 225×160 · 벽·바닥 600각',-250,150,250,0.9));
 a(box(XB,43,160,90.5,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,88,0.7));
@@ -474,7 +475,7 @@ a(box(XB+84,-462,1.2,3,196,SF,2,0,1));a(box(XB+90,-463.5,1.5,1.5,30,CHR,90,0,1))
 a(cyl(1.2,110,CHR,XB+4,150,-512));a(box(XB+2,-526,20,26,2,CHR,206,0,1));a(box(XB+1,-518,6,12,5,CHR,98,0,1));a(cyl(2,5,CHR,XB+9,100.5,-516,true));
 a(ell(4.5,4.5,0.4,0x6F7073,XB+85,0.3,-508));
 a(tri(XB+0.5,-550.5,26,97));a(tri(XB+0.5,-550.5,26,127));a(lab('코너선반 2단 (삼각)',XB+16,142,-536,0.55));
-a(lab('샤워부스 90×160',-226,60,-506,0.7));
+a(lab('샤워부스 90×160',-226,60,-506,0.7));shw(XB,-508,1);a(lab('샤워 수전 E7-1005NB · 슬라이드바 CA307',XB+12,185,-508,0.5));
 a(lab('공용욕실 245×160 · 벽·바닥 600각',-200,160,-385,0.9));
 a(lab('다용도실 (대피공간) 104×160',-226,130,-624,0.8));
 
@@ -523,7 +524,7 @@ a(lab('다운라이트 2인치 ×12 (거실)',395,CH+14,586,0.6));a(lab('다운�
 const wring=(a0,b0,a1,b1,y0,h,c)=>{a(box(a0,b0,a1-a0,1,h,c,y0,0,1));a(box(a0,b1-1,a1-a0,1,h,c,y0,0,1));a(box(a0,b0,1,b1-b0,h,c,y0,0,1));a(box(a1-1,b0,1,b1-b0,h,c,y0,0,1))};
 {const x0=-456,x1=-196,z0=446,z1=656,FC=0xCFCAC0;wring(x0,z0,x1,z1,CH,12,FC);a(lab('안방 우물천장 약 260×210 · 1단 (기존 유지 · 간접조명 없음 · 사진 추정)',-326,CH+26,z0+16,0.6))}
 DUP=12;fan(129,615,132,'실링팬 로슬러 노블리프 52인치');fan(-326,551,107,'실링팬 로슬러 프라임3 R 42인치');DUP=0;
-ac(44,812,170,42,'천장형 에어컨 (기존 · 거실)');ac(-381,662,110,38,'천장형 에어컨 (기존 · 안방)');
+ac(44,812,170,42,'천장형 에어컨 (기존 · 거실)');ac(398,WZ0+35,38,110,'천장형 에어컨 (기존 · 아이방)');ac(398,WZ1+35,38,110,'천장형 에어컨 (기존 · 중간방)');ac(-381,662,110,38,'천장형 에어컨 (기존 · 안방)');
 rlight(225,RZ0+155,50,50,'LED 사각 직부등 (디밍)',190);rlight(225,RZ2+155,50,50,'LED 사각 직부등 (디밍)',190);
 rlight(205,352,35,10,'',44,75);rlight(275,352,35,10,'멀티매입 사각 매입등 ×2 (식탁 위)',44,75);
 {const x0=-46,x1=304,z0=445,z1=785,S=15,UP=12,FC=0xCFCAC0,LC=0xFFD66B,y1=CH+UP/2;
