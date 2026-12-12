@@ -36,6 +36,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
 <div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
 <div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (확정)</button><button class="vw" id="kr2">2안 (기존안)</button></div>
+<div class="row" style="color:#C8321E;font-weight:700">주방 상부장·하부장 문 구성은 실측 전이라 전체 미확정이에요</div>
 </div>
 <div id="stage">
 <div id="v"></div>
@@ -96,6 +97,12 @@ function catOf(t){
  if(/문|창|벽|기둥|방 |거실|복도|현관|욕실|발코니|드레스룸|다용도실|실외기실|레일/.test(t))return 'st';
  return 'kc'}
 const MC=document.createElement('canvas').getContext('2d');MC.font='500 34px sans-serif';
+function badge(t,x,y,z,s){MC.font='700 40px sans-serif';const cw=Math.ceil(MC.measureText(t).width)+64;MC.font='500 34px sans-serif';
+ const cv=document.createElement('canvas');cv.width=cw;cv.height=96;const g=cv.getContext('2d');
+ g.fillStyle='#D6281B';g.fillRect(0,0,cw,96);g.strokeStyle='#FFFFFF';g.lineWidth=6;g.strokeRect(5,5,cw-10,86);
+ g.fillStyle='#FFFFFF';g.font='700 40px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cw/2,50);
+ const tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;tx.generateMipmaps=false;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));sp.position.set(x,y,z);const k=s||1;sp.scale.set(cw/256*44*k,16.5*k,1);sp.renderOrder=5;return sp}
 function lab(t,x,y,z,s){const ct=catOf(t),col=CCOL[ct];const cw=Math.ceil(MC.measureText(t).width)+40;
  const cv=document.createElement('canvas');cv.width=cw;cv.height=80;const g=cv.getContext('2d');
  g.fillStyle='rgba(255,255,255,0.94)';g.fillRect(0,0,cw,80);g.strokeStyle=col;g.lineWidth=6;g.strokeRect(3,3,cw-6,74);
@@ -208,8 +215,8 @@ a(box(-146.5,-170,10,15,CH,C.wall,0,0.9));a(lab('가벽 15',-150,120,-162,0.55))
  a(box(MXD+1.5,Z0+4,1,L-8,HD-11,0xCFE4EC,6,0.22,1));
  a(box(MXD-3,Z0+L-12.5,10,2.5,2.5,WD2,62,0,1));a(box(MXD-3,Z0+L-12.5,10,2.5,2.5,WD2,148,0,1));
  a(box(MXD-3,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));a(box(MXD+4.5,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));
- a(box(MXD+0.5,Z0-L-8,3,L*2+10,0.6,0x6F7073,CH-0.6,0,1));
- a(box(MXD-3,Z0-L-8,10,L*2+10,0.3,0xC0583A,CH,0.5,1));
+ a(box(MXD+0.5,Z0-L+2,3,L*2-2,0.6,0x6F7073,CH-0.6,0,1));
+ a(box(MXD-3,Z0-L+2,10,L*2-2,0.3,0xC0583A,CH,0.5,1));
  a(lab('현관 중문 · 원슬라이딩 135×240 (우드 간살 + 유리 · 공용 욕실 쪽으로 열림)',-128,205,-93,0.75));
  a(lab('천장 매립 레일 약 318 (목공 때 천장 보강)',-128,252,-10,0.65));
  a(lab('열면 이쪽 벽으로 겹침 →',-128,120,60,0.6))}
@@ -685,6 +692,7 @@ function opt8(g){
  g.add(box(LW-CD,210.5,CD,10,CH,K));g.add(box(LW-CD,360.5,CD,10,CH,K));
  winCab(g,true,50,true);htable(g)}
 const C6=[60,60,60,60,40],S6={3:'cooker',4:'rice'},S6T={3:'cooker',4:'rice',tcx:240},C5=[70,70,60,60,40],S5={3:'cooker',4:'rice'};
+a(badge('주방 상·하부장 문 구성 미확정 (실측 전)',307,272,36,2.1));
 O.forEach((g,i)=>{if(i<6){const lg=new THREE.Group();lg.scale.z=67/CD;g.add(lg);lowerLine(lg,LOWER_G);uppersBOX(g);const f=fridge();f.position.x=-FW;f.scale.z=72/CD;g.add(f);endFill(g);g.add(lab('하부장 깊이 67 · 냉장고장 72 (5 돌출)',150,8,CD+12,0.6))}});
 isl(O[0],240,90,[60,60,60,60],50);winCab(O[0],true,50,false);
 tallQ(O[1],210.5,60);bar(O[1],270.5,90);O[1].add(box(X0,360.5,D,10,CH,K));vtable(O[1]);winCab(O[1],true,50,true);
