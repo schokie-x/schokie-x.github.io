@@ -34,7 +34,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">아이방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
-<div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button></div>
+<div class="row" id="ltr"><span class="rl">조명</span><button class="vw" id="ld">낮 (D)</button><button class="vw" id="ln">밤 (N)</button><span style="font-size:11px;color:#8a8478;margin-left:6px">간접(T5) 3500K · 그 외 4000K</span></div>
 <div class="row" id="krr"><span class="rl">아이방</span><button class="vw" id="kr1">1안 (확정)</button><button class="vw" id="kr2">2안 (기존안)</button></div>
 <div class="row" style="color:#C8321E;font-weight:700">주방 상부장·하부장 문 구성은 실측 전이라 전체 미확정이에요</div>
 </div>
@@ -716,7 +716,7 @@ function draw(){piv.position.set(ctr.x,ctr.y,ctr.z);const k=Math.max(0.25,rad/90
 const HID={};
 {const row=document.getElementById('lgr');CATS.forEach(([id,name,col])=>{const b=document.createElement('span');b.className='lg';b.textContent=name;b.style.color=col;b.style.borderColor=col;
  b.onclick=()=>{HID[id]=!HID[id];b.classList.toggle('off',HID[id]);LABS.forEach(s=>{if(s.userData.cat==id)s.visible=!HID[id]});draw()};row.appendChild(b)})}
-function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 44개 + 아일랜드 3인치 매입실린더 3개 · 3500K 기준 · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
+function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 44개 + 아일랜드 3인치 매입실린더 3개 · T5 3500K, 그 외 4000K · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
 function show(i){cur=i;O.forEach((g,j)=>g.visible=j==i);for(let j=0;j<N;j++)document.getElementById('b'+j).classList.toggle('on',j==i);cap();draw()}
 for(let j=0;j<N;j++)document.getElementById('b'+j).onclick=()=>show(j);
 const VW={va:[MX-20,PY,110,2350,0.55,0.95],vl:[MX-120,PY,640,900,0.25,0.85],vm:[MX-240,PY,180,900,0.5,0.7],vs:[MX-505,PY,300,440,Math.PI-0.45,0.85],vr:[MX-225,PY,RZ0+150,720,2.4,0.9],vk:[MX-225,PY,RZ2+150,720,2.4,0.9],vc:[MX+136,PY,-93,290,-0.37,0.3],
@@ -768,6 +768,7 @@ window.addEventListener('keyup',e=>{if(e.code==='Space'){spaceDown=false;el.styl
 window.addEventListener('blur',()=>{spaceDown=false;el.style.cursor=''});
 function fit(){W=el.clientWidth;H=el.clientHeight;if(!W||!H)return;R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();draw()}
 window.addEventListener('resize',fit);
+['dl','rm','pil'].forEach(g=>LG[g].forEach(m=>m.material.color.setHex(0xFFEEDB)));LG.ind.forEach(m=>m.material.color.setHex(0xFFC27A));
 setMode('rot');show(4);view('va');fit();applyLight();setDR(1);[1,2].forEach(i=>document.getElementById('kr'+i).onclick=()=>setKR(i));setKR(1);
 </script>
 </body>
