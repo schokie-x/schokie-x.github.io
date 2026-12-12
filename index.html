@@ -517,16 +517,15 @@ function fan(x,z,dia,t){const G=new THREE.Group(),wm=new THREE.MeshLambertMateri
  G.position.set(x,DUP,z);a(G);a(lab(t,x,CH-42,z,0.6))}
 function ac(x,z,w,d,t){a(box(x,z,w,d,3,0xF6F5F1,CH-3));a(box(x+w*0.12,z+d*0.2,w*0.62,d*0.6,0.4,0xC9CCCF,CH-3.4,0,1));a(box(x+w*0.78,z+d*0.2,w*0.14,d*0.6,0.4,0xE2E1DC,CH-3.4,0,1));a(lab(t,x+w/2,CH-20,z+d/2,0.55))}
 function rlight(x,z,w,d,t,pr,py){const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),RMM);m.position.set(x,CH-1.5,z);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));a(m);glowP(x,z,pr,(py||0)+0.9,0.5,'rm');if(t)a(lab(t,x,CH+14,z,0.6))}
-[[404,655],[404,468],[-111.5,820],[-111.5,540]].forEach(p=>dlight(p[0],p[1]));
-DUP=12;[-23,281].forEach(x=>[468,488,742,762].forEach(z=>dlight(x,z)));DUP=0;
-for(let i=0;i<5;i++)dlight(-(CW+CWT)/2,95-i*188,0,62);
+[[404,655],[404,475],[-111.5,800],[-111.5,540]].forEach(p=>dlight(p[0],p[1]));
+DUP=12;[-16,274].forEach(x=>[475,495,735,755].forEach(z=>dlight(x,z)));DUP=0;
+for(let i=0;i<5;i++)dlight(-(CW+CWT)/2,90-i*183,0,62);
 [138,220,302].forEach(x=>dcyl(x,207,90.5,58));
 [452,429,307.5,186,163].forEach(x=>dlight(x,67,90.5,38));
-[21.25,99].forEach(x=>dlight(x,95,0,60));
+[26.25,94].forEach(x=>dlight(x,90,0,60));
 [131.5,151.5].forEach(z=>dlight(545,z,90.5,34));
 DUP=12;[-436,-216].forEach(x=>[466,636].forEach(z=>dlight(x,z,0,70)));DUP=0;
-[307.5,202.5,97.5].forEach(z=>dlight(-434,z,0,64));[211.5,191.5].forEach(z=>dlight(-340,z,76,40));
-a(box(-365,156.5,50,90,75,0xF1ECE2,0));a(lab('화장대 90×50 (조명계획서 기준 · 임시)',-340,100,201.5,0.6));
+[307.5,202.5,97.5].forEach(z=>dlight(-434,z,0,64));[211.5,191.5].forEach(z=>dlight(-340,z,0,50));
 [338,264,180].forEach(z=>dlight(-184.5,z,0,60));
 [-223,-263].forEach(x=>dlight(x,-93,0,56));
 [-338,-415].forEach(z=>dlight(-268.5,z,0,60));[-190,-262].forEach(x=>dlight(x,-500,0,50));
