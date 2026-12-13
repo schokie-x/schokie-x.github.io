@@ -273,12 +273,13 @@ KB2.add(box(330,RZ2,110,200,25,0xF2EEE6,0));KB2.add(box(330,RZ2,110,200,16,0xE6E
 KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽',385,75,RZ2+100,0.85));
 {const pc=new THREE.Group();PG.children.forEach(o=>{if(!o.isSprite)pc.add(o.clone())});pc.rotation.y=Math.PI/2;pc.position.set(146-PZ,0,RZ2+LVX);KB2.add(pc);
  KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
-function setKR(v){Kg.position.z=v==1?RZ0-RZ2:0;KB1.visible=v==3;KB2.visible=v!=3;PG.visible=v==3;SG.position.x=v!=3?70:0;for(let i=1;i<4;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
+const KE=new THREE.Group();Kg.children.slice().forEach(o=>KE.add(o));k(KE);const KM=new THREE.Group();k(KM);
+function setKR(v){KE.position.z=v==1?RZ0-RZ2:0;KM.position.z=v==1?RZ2-RZ0:0;KB1.visible=v==3;KB2.visible=v!=3;PG.visible=v==3;SG.position.x=v!=3?70:0;for(let i=1;i<4;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
- k(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>k(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
- k(box(338,MZ-130,45,45,45,0xBDB6AA,0));
- [180,230].forEach(bx=>{k(box(bx,MZ-30,50,30,180,0xF4F1EA));for(let i=1;i<5;i++)k(box(bx+2,MZ-30.5,46,0.6,0.6,0xB9B5AE,i*34))});
- k(lab('책상 160×70',360,110,MZ-35,0.85));k(lab('책장 50×30 ×2',230,195,MZ-15,0.8))}
+ KM.add(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>KM.add(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
+ KM.add(box(338,MZ-130,45,45,45,0xBDB6AA,0));
+ [180,230].forEach(bx=>{KM.add(box(bx,MZ-30,50,30,180,0xF4F1EA));for(let i=1;i<5;i++)KM.add(box(bx+2,MZ-30.5,46,0.6,0.6,0xB9B5AE,i*34))});
+ KM.add(lab('책상 160×70',360,110,MZ-35,0.85));KM.add(lab('책장 50×30 ×2',230,195,MZ-15,0.8))}
 function fridge(){const g=new THREE.Group(),f=o=>g.add(o);
 f(box(0,0,2,CD,CH,C.wh));f(box(138,0,2,CD,CH,C.wh));f(box(2,0,136,CD,8,C.wh,0));
 f(box(2,0,136,CD-8.5,CH-200,C.wh,200));f(box(2,CD-8.5,136,8,1,C.wh,199));f(box(2,CD-0.5,136,0.4,0.8,C.ws,199));
