@@ -275,15 +275,16 @@ KB2.add(lab('슈퍼싱글 110×200 · 헤드 벽 쪽',385,75,RZ2+100,0.85));
  KB2.add(lab('디지털피아노(화이트) 143×49×87 (거실에서 이동)',217,128,RZ2+25,0.85))}
 const KE=new THREE.Group();Kg.children.slice().forEach(o=>KE.add(o));k(KE);const KM=new THREE.Group();k(KM);
 const WRG=new THREE.Group();k(WRG);
-{const z0=DZ0+102+1.5,WL=150,WD=60,WH=220,WC=0xF4F2EE,DK=0x4A4D50,w=o=>WRG.add(o);
+{const WL=130,z0=-WT-50-WL,WD=60,WH=220,WC=0xF4F2EE,DK=0x4A4D50,w=o=>WRG.add(o);
  w(box(0,z0,WD,WL,WH,WC,0));
- w(box(WD,z0+1,0.6,43,22,0xFBFAF7,8,0,1));w(box(WD,z0+1,0.6,43,22,0xFBFAF7,31,0,1));w(box(WD,z0+1,0.6,43,22,0xFBFAF7,54,0,1));
- [29,52,75].forEach(y=>w(box(WD,z0+2,0.8,41,1.2,0x9A968E,y,0,1)));
- w(box(WD,z0+1,0.6,43,8,DK,77,0,1));w(box(WD,z0+1,0.7,43,128,DK,85,0,1));w(box(WD+0.2,z0+4,0.6,37,122,0xC9D6DC,88,0,1));
- w(box(WD,z0+45,0.6,52,210,0xFBFAF7,8,0,1));w(box(WD,z0+97.5,0.6,51.5,210,0xFBFAF7,8,0,1));
- w(box(WD,z0+44.2,0.7,0.8,212,0x9A968E,8,0,1));w(box(WD,z0+97,0.7,0.6,212,0x9A968E,8,0,1));
+ [8,31,54].forEach(y=>w(box(WD,z0+1,0.6,38,22,0xFBFAF7,y,0,1)));
+ [29,52,75].forEach(y=>w(box(WD,z0+2,0.8,36,1.2,0x9A968E,y,0,1)));
+ w(box(WD,z0+1,0.6,38,8,DK,77,0,1));w(box(WD,z0+1,0.7,38,128,DK,85,0,1));w(box(WD+0.2,z0+4,0.6,32,122,0xC9D6DC,88,0,1));
+ w(box(WD,z0+40,0.6,44.5,210,0xFBFAF7,8,0,1));w(box(WD,z0+85,0.6,44,210,0xFBFAF7,8,0,1));
+ w(box(WD,z0+39.2,0.7,0.8,212,0x9A968E,8,0,1));w(box(WD,z0+84.5,0.7,0.5,212,0x9A968E,8,0,1));
  w(box(28,z0-0.5,30,0.5,140,DK,76,0,1));[110,145,180].forEach(y=>w(box(28,z0-0.8,30,0.4,1.5,0xD9D4CA,y,0,1)));
- w(lab('붙박이장 150×60×220 (거울·서랍 + 미닫이 2짝 · 옆면 오픈 선반)',45,235,z0+75,0.75))}
+ w(lab('붙박이장 130×60×220 (거울·서랍 + 미닫이 2짝 · 옆면 오픈 선반)',45,235,z0+65,0.75));
+ w(lab('문까지 '+(z0-(DZ0+102)).toFixed(1).replace('.0',''),30,20,(z0+DZ0+102)/2,0.6))}
 function setKR(v){WRG.visible=v==1;KE.position.z=v==1?RZ0-RZ2:0;KM.position.z=v==1?RZ2-RZ0:0;KB1.visible=v==3;KB2.visible=v!=3;PG.visible=v==3;SG.position.x=v!=3?70:0;for(let i=1;i<4;i++)document.getElementById('kr'+i).classList.toggle('on',i==v);draw()}
 {const MZ=-WT;
  KM.add(box(280,MZ-70,160,70,3,0xF4F1EA,70));[[283,MZ-67],[435,MZ-67],[283,MZ-5],[435,MZ-5]].forEach(([lx,lz])=>KM.add(box(lx,lz,2.5,2.5,70,0xD9D4CA,0)));
