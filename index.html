@@ -245,6 +245,14 @@ a(box(-CWT,RZ0-RWT,CWT,1+RWT,CH,C.wall,0,0.9));a(box(-CWT,-RWT-50,66+CWT,50,CH,C
 const DZ0=RZ0+1;
 a(box(-CWT,DZ0+102,CWT,-RWT-(DZ0+102),CH,C.wall,0,0.9));
 a(box(-CWT,DZ0,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ0,false,'중간방 문 102 (안으로 · 손잡이 왼쪽)');
+{const cv=document.createElement('canvas');cv.width=792;cv.height=283;const g=cv.getContext('2d');
+ g.fillStyle='#ffffff';g.fillRect(0,0,792,283);g.strokeStyle='#d9d9d9';g.lineWidth=4;g.strokeRect(2,2,788,279);
+ g.fillStyle='#1c1c1c';g.beginPath();g.arc(158,92,15,0,Math.PI*2);g.fill();g.fillRect(132,112,52,74);g.fillRect(138,186,18,46);g.fillRect(160,186,18,46);
+ g.strokeStyle='#e8232a';g.lineWidth=14;g.beginPath();g.arc(158,152,86,0,Math.PI*2);g.stroke();g.beginPath();g.moveTo(98,91);g.lineTo(218,213);g.stroke();
+ g.textBaseline='middle';g.font='bold 62px sans-serif';g.fillStyle='#1c1c1c';g.fillText('관계자 외',268,118);const tw=g.measureText('관계자 외 ').width;g.fillStyle='#e8232a';g.fillText('출입금지',268+tw,118);
+ g.font='bold 36px sans-serif';g.fillStyle='#33383d';g.fillText('Authorized Personnel Only',268,196);
+ const tx=new THREE.CanvasTexture(cv);tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1;
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(20,20*283/792),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));sg.rotation.y=-Math.PI/2;sg.position.set(-CWT/2-2.15,150,DZ0+51);a(sg)}
 a(lab('중간방 450×300',225,120,RZ0+150,0.95));a(lab('기둥 폭 50 · 돌출 66 (주방 쪽 모서리)',25,200,-RWT-25,0.7));a(lab('벽 147',-30,120,DZ0+102+73,0.75));
 const R2T=RZ2+RW;
 a(box(-CWT,R2T-50,66+CWT,50+RWT,CH,C.wall,0,0.95));
