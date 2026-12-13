@@ -314,7 +314,7 @@ const FW=CWT/2;
 function endFill(g){g.add(box(-CWT,0,FW,CD,CH,C.wall));g.add(box(140-FW,0,FW,CD,CH,C.wh));
  g.add(box(-CWT-0.3,-WT,0.6,CD+WT,0.5,0xC0583A,0.3,0,1));
  g.add(lab('마감 목공 '+FW,-CWT+FW/2,170,CD+6,0.6));g.add(lab('마감 목공 '+FW,140-FW/2,170,CD+6,0.6))}
-a(box(DUCT,0,EW-DUCT,CD,CH,C.wall));a(lab('덕트 기둥',DUCT+50,200,75,0.8));
+a(box(DUCT,0,EW-DUCT,66,CH,C.wall));a(lab('덕트 기둥 (하부장 앞선과 일치 · 깊이 66)',DUCT+50,200,68,0.8));
 a(box(EW,-OW,OW,CD+OW,CH,C.wall,0,0.9));a(box(EW,CD,OW,137,110,C.wall,0,0.9));a(box(EW,CD,OW,137,35,C.wall,205,0.9));a(box(EW,CD,OW,21,95,C.wall,110,0.9));a(box(EW,CD+116,OW,21,95,C.wall,110,0.9));a(box(EW,210,OW,0.5,CH,C.wall,0,0.9));
 a(box(EW+2,CD+21,5,95,95,0x8fc3dc,110,0.45));a(lab('창 95×95 (턱 110 · 사진 추정)',EW+5,225,140,0.8));
 function tileTex(w,d,c1,c2,s){s=s||30;const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle=c1;g.fillRect(0,0,64,64);g.strokeStyle=c2;g.lineWidth=s>40?2:3;g.strokeRect(0,0,64,64);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/s,d/s);return t}
@@ -652,10 +652,10 @@ function tallQ(g,z,w){
 function tallS(g,z,w){g.add(box(X0,z,D,w,CH,K));[86,175].forEach(y=>g.add(box(X0-0.4,z+1,0.4,w-2,0.8,C.ws,y)));
  g.add(lab('키큰장 '+w+'×55',X0-10,215,z+w/2,0.8))}
 const CDP=45;
-function winCab(g,withNes,dep,coffeeOnly){dep=CDP;const WX=EW-dep;cab(g,WX,CD,dep,137);for(let i=0;i<3;i++){const dz=137/3;if(i>0)g.add(box(WX-0.4,CD+dz*i-0.4,0.4,0.8,78,C.seam,6));g.add(box(WX-0.9,CD+dz*i+(i==1?4:(i==0?dz-6:4)),0.9,1.4,14,0x8c8883,64,0,1))}
- if(!coffeeOnly){cooker(g,WX-3,CD+75,60,90)}
- if(withNes){nes(g,WX,CD+45,90);nes(g,WX,CD+70,90)}
- g.add(lab('커피 코너 137×'+dep+' · 개폐장 3짝',WX+24,118,CD+40,0.8))}
+function winCab(g,withNes,dep,coffeeOnly){dep=CDP;const WX=EW-dep,DD=66,WL=137+CD-DD;cab(g,WX,DD,dep,WL);for(let i=0;i<3;i++){const dz=WL/3;if(i>0)g.add(box(WX-0.4,DD+dz*i-0.4,0.4,0.8,78,C.seam,6));g.add(box(WX-0.9,DD+dz*i+(i==1?4:(i==0?dz-6:4)),0.9,1.4,14,0x8c8883,64,0,1))}
+ if(!coffeeOnly){cooker(g,WX-3,DD+75,60,90)}
+ if(withNes){nes(g,WX,DD+45,90);nes(g,WX,DD+70,90)}
+ g.add(lab('커피 코너 '+WL+'×'+dep+' · 개폐장 3짝',WX+24,118,DD+40,0.8))}
 const TW=160,TD=75,NI=0xE4E0D8,TBL='세라믹 식탁 160×75';
 function isl(g,IW,ID,cols,gap,noBack,tmode,TZ,special){IW=IW||240;ID=ID||90;gap=gap||50;TZ=TZ||320.5;special=special||{};const IX=LW-gap-IW;
  g.add(box(IX,IZ,IW,ID,4,C.top,86));
