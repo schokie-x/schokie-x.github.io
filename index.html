@@ -241,17 +241,17 @@ function rdoor(z0,hi,t){const w=102,xm=-CWT/2,hz=hi?z0+8:z0+w-10,hgz=hi?z0+w:z0;
  a(box(xm-2,z0+2.5,4,w-5,209,C.film));a(box(xm-3.4,hz,1.4,1.5,30,C.h,95,0,1));a(box(xm+2,hz,1.4,1.5,30,C.h,95,0,1));
  a(arcF(0,hgz,w,hi?0:Math.PI*1.5));a(box(0,hi?hgz-4:hgz,w,4,209,C.film,0,0.3,1));
  a(lab(t,-30,225,z0+51,0.72))}
-a(box(-CWT,RZ0-WT,CWT,5+WT,CH,C.wall,0,0.9));a(box(-CWT,-WT-50,60+CWT,50,CH,C.wall,0,0.95));
+a(box(-CWT,RZ0-WT,CWT,5+WT,CH,C.wall,0,0.9));a(box(-CWT,-WT-50,66+CWT,50,CH,C.wall,0,0.95));
 const DZ0=RZ0+5;
 a(box(-CWT,DZ0+102,CWT,-WT-(DZ0+102),CH,C.wall,0,0.9));
 a(box(-CWT,DZ0,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ0,false,'중간방 문 102 (안으로 · 손잡이 왼쪽)');
-a(lab('중간방 450×309.5',225,120,RZ0+150,0.95));a(lab('기둥 폭 50 · 돌출 60 (주방 쪽 모서리)',25,200,-WT-25,0.7));a(lab('벽 152',-30,120,DZ0+102+76,0.75));
+a(lab('중간방 450×309.5',225,120,RZ0+150,0.95));a(lab('기둥 폭 50 · 돌출 66 (주방 쪽 모서리)',25,200,-WT-25,0.7));a(lab('벽 152',-30,120,DZ0+102+76,0.75));
 const R2T=RZ2+309.5;
-a(box(-CWT,R2T-50,60+CWT,50+WT,CH,C.wall,0,0.95));
+a(box(-CWT,R2T-50,66+CWT,50+WT,CH,C.wall,0,0.95));
 const DZ2=R2T-50-102;
 a(box(-CWT,RZ2,CWT,DZ2-RZ2,CH,C.wall,0,0.9));
 a(box(-CWT,DZ2,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ2,true,'끝방 문 102 (안으로 · 손잡이 오른쪽)');
-a(lab('끝방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 폭 50 · 돌출 60',25,200,R2T-25,0.7));a(lab('벽 157',-30,120,RZ2+78,0.75));
+a(lab('끝방 450×309.5',225,150,RZ2+150,0.95));a(lab('기둥 폭 50 · 돌출 66',25,200,R2T-25,0.7));a(lab('벽 157',-30,120,RZ2+78,0.75));
 const Kg=new THREE.Group();ROOT.add(Kg);const k=o=>Kg.add(o);
 const WDZ=RZ2,DW=130/3;
 
