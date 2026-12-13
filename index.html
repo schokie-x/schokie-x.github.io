@@ -252,7 +252,7 @@ a(box(-CWT,DZ0,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ0,false,'중간방 문 10
  g.textBaseline='middle';g.font='bold 62px sans-serif';g.fillStyle='#1c1c1c';g.fillText('관계자 외',268,118);const tw=g.measureText('관계자 외 ').width;g.fillStyle='#e8232a';g.fillText('출입금지',268+tw,118);
  g.font='bold 36px sans-serif';g.fillStyle='#33383d';g.fillText('Authorized Personnel Only',268,196);
  const tx=new THREE.CanvasTexture(cv);tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1;
- const sg=new THREE.Mesh(new THREE.PlaneGeometry(20,20*283/792),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));sg.rotation.y=-Math.PI/2;sg.position.set(-CWT/2-2.15,150,DZ0+51);a(sg)}
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(25,25*283/792),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));sg.rotation.y=-Math.PI/2;sg.position.set(-CWT/2-2.15,140,DZ0+51);a(sg)}
 a(lab('중간방 450×300',225,120,RZ0+150,0.95));a(lab('기둥 폭 50 · 돌출 66 (주방 쪽 모서리)',25,200,-RWT-25,0.7));a(lab('벽 147',-30,120,DZ0+102+73,0.75));
 const R2T=RZ2+RW;
 a(box(-CWT,R2T-50,66+CWT,50+RWT,CH,C.wall,0,0.95));
