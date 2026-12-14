@@ -372,7 +372,13 @@ a(box(LI,WFZ-0.3,WG,0.6,0.5,0xC0583A,UP+0.3,0,1));a(lab('앞면 = 벽에서 '+FR
 a(box(SHX,LOUT-SHD,EW-SHX,SHD,CH-UP,0xD2CEC6,UP,0.9));a(lab('선홈통 (배관)',SHX+24,130,LB-38,0.6));
 const PILM=new THREE.MeshBasicMaterial({color:0xFFE9A8,transparent:true,opacity:0.5});PILM.userData.k=1;
 a(box(-16.5,313.5,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 · 라운드 없음)',18.5,205,348.5,0.85));
-{const GD=0xC9A26A;a(box(56.5,347.7,1.6,1.6,112,GD,124,0,1));a(box(53.5,347.9,4.6,1.2,1.2,GD,127,0,1));const dm=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,1.2,28),new THREE.MeshPhongMaterial({color:GD,shininess:60}));dm.rotation.z=Math.PI/2;dm.position.set(54.1,127.6,348.5);a(dm);{const pg=new THREE.Mesh(new THREE.BoxGeometry(0.3,108,10),PILM);pg.position.set(53.75,182,348.5);a(pg)}a(lab('기둥 벽조명 (세탁실 방향)',71.5,150,348.5,0.6))}
+{const PY=175,PZ=348.5,cx=(r,l,x,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,36),m);o.rotation.z=Math.PI/2;o.position.set(x,PY,PZ);a(o);return o};
+ cx(5,3.5,55.25,new THREE.MeshPhongMaterial({color:0x2B2B2D,shininess:40}));cx(2.2,3,58.5,new THREE.MeshPhongMaterial({color:0x2B2B2D,shininess:40}));
+ cx(10,0.9,59.5,new THREE.MeshPhongMaterial({color:0xEAF2F4,transparent:true,opacity:0.42,shininess:120,specular:0xffffff}));
+ [3.4,5,6.6,8.2,9.7].forEach(r=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,0.22,6,40),new THREE.MeshPhongMaterial({color:0xF6FAFB,transparent:true,opacity:0.75,shininess:140,specular:0xffffff}));t.rotation.y=Math.PI/2;t.position.set(60.1,PY,PZ);a(t)});
+ {const bl=new THREE.Mesh(new THREE.SphereGeometry(2.6,20,14),new THREE.MeshBasicMaterial({color:0xFFE2B0}));bl.position.set(62.6,PY,PZ);a(bl);const tp=new THREE.Mesh(new THREE.SphereGeometry(2.3,20,14),new THREE.MeshPhongMaterial({color:0xC9CDD1,shininess:160,specular:0xffffff}));tp.position.set(64.2,PY,PZ);a(tp)}
+ {const pg=new THREE.Mesh(new THREE.CircleGeometry(24,40),PILM);pg.rotation.y=Math.PI/2;pg.position.set(53.75,PY,PZ);a(pg)}
+ a(lab('기둥 벽조명 · Wave Bracket 유리 벽등 Clear (Ø20 · 중심 높이 175)',74,205,348.5,0.6))}
 const XR=-146.5,XB=-306.5,XF=-536.5,XH=-331,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xA9A49A,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
 const w2=(x,z,w,d,h,y0)=>a(box(x,z,w,d,h||CH,C.wall,y0||0,WO));
 const WJ=[60,120,180],XL=[XB+60,XB+120],ZA=[307.5,247.5,187.5],ZG=[-365.5,-425.5,-485.5,-545.5];
