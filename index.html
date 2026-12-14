@@ -378,7 +378,7 @@ a(box(-16.5,313.5,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 �
  [3.4,5,6.6,8.2,9.7].forEach(r=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,0.22,6,40),new THREE.MeshPhongMaterial({color:0xF6FAFB,transparent:true,opacity:0.75,shininess:140,specular:0xffffff}));t.rotation.y=Math.PI/2;t.position.set(60.1,PY,PZ);a(t)});
  {const bl=new THREE.Mesh(new THREE.SphereGeometry(2.6,20,14),new THREE.MeshBasicMaterial({color:0xFFE2B0}));bl.position.set(62.6,PY,PZ);a(bl);const tp=new THREE.Mesh(new THREE.SphereGeometry(2.3,20,14),new THREE.MeshPhongMaterial({color:0xC9CDD1,shininess:160,specular:0xffffff}));tp.position.set(64.2,PY,PZ);a(tp)}
  {const pg=new THREE.Mesh(new THREE.CircleGeometry(24,40),PILM);pg.rotation.y=Math.PI/2;pg.position.set(53.75,PY,PZ);a(pg)}
- a(lab('기둥 벽조명 · Wave Bracket 유리 벽등 Clear (Ø20 · 중심 높이 175)',74,205,348.5,0.6))}
+ a(lab('기둥 벽조명 · 베르몬드 Wave Bracket 유리 벽등 Clear (Ø20 · 중심 높이 175)',74,205,348.5,0.6))}
 const XR=-146.5,XB=-306.5,XF=-536.5,XH=-331,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xA9A49A,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
 const w2=(x,z,w,d,h,y0)=>a(box(x,z,w,d,h||CH,C.wall,y0||0,WO));
 const WJ=[60,120,180],XL=[XB+60,XB+120],ZA=[307.5,247.5,187.5],ZG=[-365.5,-425.5,-485.5,-545.5];
