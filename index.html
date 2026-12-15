@@ -400,7 +400,7 @@ function vanity(xw,zc,dir,xwall,zt,mz,mw,kd){const hp=kd=='half',Dp=hp?45.5:35.5
  if(hp){const P=(x,z,w,d,h,r,c,y)=>{const m=rprism(x,z,w,d,h,r,c);m.position.y=y;a(m)};
   P(x0,zc-Wd/2,Dp,Wd,22,15,FX,62);P(dir>0?xw:xw-42,zc-24,42,48,19,14,FX,43);
   P(dir>0?xw+8:xw-Dp+5,zc-Wd/2+5,Dp-13,Wd-10,0.5,9,0xDCE6EA,84);a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*26,84.6,zc))}
- else{a(box(x0,zc-Wd/2,Dp,Wd,82-yb,FX,yb));a(box(dir>0?xw:xw-Dp-1,zc-Wd/2-1,Dp+1,Wd+2,1.2,WHT,82));a(cyl(1.5,yb-56,CHR,xw+dir*19,(yb+56)/2,zc));a(cyl(2.9,13,CHR,xw+dir*19,50.5,zc));a(box(dir>0?xw:xw-19,zc-1.5,19,3,3,CHR,51,0,1));a(box(dir>0?xw:xw-0.8,zc-3.2,0.8,6.4,6.4,CHR,49.3,0,1));
+ else{a(box(x0,zc-Wd/2,Dp,Wd,82-yb,FX,yb));a(box(dir>0?xw:xw-Dp-1,zc-Wd/2-1,Dp+1,Wd+2,1.2,WHT,82));a(cyl(1.5,yb-56,0xB9B4A8,xw+dir*19,(yb+56)/2,zc));a(cyl(2.9,13,0xB9B4A8,xw+dir*19,50.5,zc));a(box(dir>0?xw:xw-19,zc-1.5,19,3,3,0xB9B4A8,51,0,1));a(box(dir>0?xw:xw-0.8,zc-3.2,0.8,6.4,6.4,0xB9B4A8,49.3,0,1));
   a(box(dir>0?xw+7:xw-Dp+4,zc-Wd/2+4,Dp-11,Wd-8,0.5,0xD5E0E5,83.2,0,1));a(ell(1.8,1.8,0.5,0x8E9093,xw+dir*19,83.8,zc))}
  a(cyl(1.5,14,CHR,xw+dir*4,90,zc));a(box(dir>0?xw+3:xw-15,zc-1.1,12,2.2,1.8,CHR,95.5,0,1));a(box(dir>0?xw+2:xw-4.5,zc+3,2.5,5,1.2,CHR,96.5,0,1));
  const zd=Math.abs(xw-xwall),md=18,mf=dir>0?xwall+md:xwall-md-0.6,fw=Math.round(mw*2/3),sw=mw-fw;
