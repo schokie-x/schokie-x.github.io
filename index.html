@@ -342,7 +342,7 @@ a(box(EW+2,233.5,5,60,90,0x8fc3dc,120,0.45));a(lab('창 60 (도면 추정)',EW+8
 a(box(HG,LA,EW+10-HG,10,CH,C.lau,0,0.45));a(box(LI,LA,86,10,CH-210,C.lau,210,0.45));
 const CR=0xEFE7D6,CR2=0xE2D9C6,GLS=0xCFE4EC,DZ=206.5;
 const TDA=LI+6,TDB=HG-6,TDW=TDB-TDA;
-a(box(LI,DZ-0.5,6,5,210,CR2));a(box(TDB,DZ-0.5,6,5,210,CR2));a(box(LI,DZ-0.5,86,5,4,CR2,210));
+a(box(LI,DZ-0.5,6,5,210,CR2));a(box(TDB,DZ-0.5,6,5,210,CR2));a(box(LI,DZ-0.5,86,5,4,CR2,206));
 a(box(TDA,DZ,9,3,210,CR));a(box(TDB-9,DZ,9,3,210,CR));a(box(TDA+9,DZ,TDW-18,3,10,CR,200));a(box(TDA+9,DZ,TDW-18,3,10,CR,0));
 a(box(TDA+9,DZ+1,TDW-18,1,190,GLS,10,0.5,1));for(let x=TDA+10.5;x<TDB-9.5;x+=1.6)a(box(x,DZ+0.7,0.5,1.6,190,0xEEF6F9,10,0.55,1));
 a(box(TDA+9,DZ-0.2,TDW-18,0.4,0.8,CR2,10,0,1));a(box(TDA+9,DZ-0.2,TDW-18,0.4,0.8,CR2,199.2,0,1));a(box(TDA+8.6,DZ-0.2,0.8,0.4,190,CR2,10,0,1));a(box(TDB-9.4,DZ-0.2,0.8,0.4,190,CR2,10,0,1));
@@ -351,7 +351,7 @@ a(box(TDA+3,DZ-2.2,3,2.2,22,0x8c8883,92,0,1));a(box(TDA+3,DZ-3.4,12,1.4,2.2,0x8c
 const arc=new THREE.Mesh(new THREE.CircleGeometry(TDW,40,Math.PI/2,Math.PI/2),new THREE.MeshBasicMaterial({color:0x6b8fa3,transparent:true,opacity:0.18,side:THREE.DoubleSide}));arc.rotation.x=-Math.PI/2;arc.position.set(TDB,0.4,207.5);a(arc);
 a(box(TDB-3,207.5-TDW,3,9,210,CR,0,0.35,1));a(box(TDB-3,198.5,3,9,210,CR,0,0.35,1));a(box(TDB-3,216.5-TDW,3,TDW-18,10,CR,200,0.35,1));a(box(TDB-3,216.5-TDW,3,TDW-18,10,CR,0,0.35,1));
 a(box(TDB-2,216.5-TDW,1,TDW-18,190,GLS,10,0.18,1));for(let z=218-TDW;z<198;z+=3.2)a(box(TDB-2.2,z,1.4,0.5,190,0xEEF6F9,10,0.22,1));
-a(lab('세탁실 문 · 개구부 86 / 터닝도어 74×210 (크림 필름 + 모루유리) · 상부 인방',LI+43,228,DZ-6,0.7));a(lab('다 연 위치',TDB-10,150,207.5-TDW/2,0.6));
+a(lab('세탁실 문 · LX 터닝도어 모루유리 · 틀 포함 86×210 (문짝 약 74) · 상부 인방',LI+43,228,DZ-6,0.7));a(lab('다 연 위치',TDB-10,150,207.5-TDW/2,0.6));
 const GR=0xCBC5BB,PH=38.1,WY=UP+PH;
 a(box(WWX,WFZ,68.6,PD,PH,GR,UP));
 a(box(WWX+0.6,WFZ-0.6,67.4,0.6,PH-1.5,0xD5D0C7,UP+0.8,0,1));
