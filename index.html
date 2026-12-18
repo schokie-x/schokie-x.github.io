@@ -93,7 +93,7 @@ function catOf(t){
  if(/통로|까지 |의자 공간|앞면 =|윗면 높이|뒤 배관 공간|간격/.test(t+' '))return 'gp';
  if(/실링팬|에어컨|다운라이트|직부등|매입등|우물천장|커튼박스|바닥|단 \+3|배수구|선홈통|덕트|PS|변기|세면대|욕조|샤워|루버|선반|에이프런|타일 800|젠다이|거울/.test(t))return 'ut';
  if(/세탁건조기|68\.6×78\.6|받침대|큐커|쿠쿠|밥솥|냉장고|후드|식세기|에어드레서/.test(t))return 'ap';
- if(/책상|책장|슈퍼싱글|5단 서랍|붙박이장|식탁|피아노|소파|침대|헤드보드|협탁/.test(t))return 'fu';
+ if(/책상|책장|슈퍼싱글|5단 서랍|붙박이장|식탁|피아노|소파|침대|헤드보드|협탁|트리/.test(t))return 'fu';
  if(/문|창|벽|기둥|방 |거실|복도|현관|욕실|발코니|드레스룸|다용도실|실외기실|레일/.test(t))return 'st';
  return 'kc'}
 const MC=document.createElement('canvas').getContext('2d');MC.font='500 34px sans-serif';
@@ -593,6 +593,26 @@ curtain(442,WZ0,180,true,-1,'커튼 쪽 간접 (T5)');curtain(442,WZ1,180,true,-
 curtain(-351.5,748,180,false,-1,'안방 커튼박스 간접 (T5)');
 glowP(71.5,348.5,46,0.9,0.4,'pil');glowP(-178,822.25,42,0.9,0.4,'rm');
 [[497,290,'세탁실 직부등'],[-470,822,'실외기실 직부등'],[-226,-624,'다용도실 직부등']].forEach(([x,z,t])=>{a(cyl(9,5,0xF4F3EF,x,CH-2.5,z));glowP(x,z,60,0.9,0.4,'rm');a(lab(t+' (기존)',x,CH-22,z,0.5))});
+{LG.xm=[];LON.xm=true;const TX=380,TZ=678,T=new THREE.Group();T.position.set(TX,0,TZ);a(T);
+ const L=(c)=>new THREE.MeshLambertMaterial({color:c}),K=(c)=>{const m=new THREE.MeshBasicMaterial({color:c});m.userData.k=1;return m};
+ const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);T.add(o);return o};
+ add(new THREE.CylinderGeometry(17,14,20,24),L(0xC9B48F),0,10,0);add(new THREE.CylinderGeometry(17.6,17.6,2,24),L(0xB39A72),0,19,0);
+ add(new THREE.CylinderGeometry(3.5,4,22,12),L(0x6B4A2E),0,30,0);
+ const TY0=30,TY1=172,RB=50,rAt=y=>RB*(1-(y-TY0)/(TY1-TY0))*0.94+2;
+ [[50,62,30,0x2F6B3E],[42,56,62,0x2A6238],[33,50,92,0x2F6B3E],[24,44,120,0x347544],[15,36,144,0x3A7F4A]].forEach(([r,h,y0,c])=>add(new THREE.ConeGeometry(r,h,28),L(c),0,y0+h/2,0));
+ const OC=[0xC8362F,0xE0B64A,0xF4F1EA,0xC8362F,0xD9A441,0x2E5E9E],SG8=new THREE.SphereGeometry(3.2,14,10),SGs=new THREE.SphereGeometry(2.3,12,8);
+ for(let i=0;i<46;i++){const t=(i+0.5)/46,y=TY0+10+t*128,r=rAt(y)+0.5,an=i*2.39996;const big=i%3!=1;const m=new THREE.MeshPhongMaterial({color:OC[i%OC.length],shininess:90,specular:0x888888});add(big?SG8:SGs,m,Math.cos(an)*r,y-2,Math.sin(an)*r)}
+ const LC=[0xFFE2A0,0xFFE2A0,0xFFF4D6,0xFFC978],SGL=new THREE.SphereGeometry(1.1,8,6);
+ for(let i=0;i<150;i++){const t=i/149,y=TY0+6+t*136,r=rAt(y)+1.2,an=t*Math.PI*2*9;add(SGL,K(LC[i%4]),Math.cos(an)*r,y,Math.sin(an)*r)}
+ const GM=new THREE.MeshPhongMaterial({color:0xD9A441,shininess:80,specular:0x777777});
+ for(let k=0;k<2;k++)for(let i=0;i<70;i++){const t=i/69,y=TY0+14+k*8+t*118,r=rAt(y)+0.8,an=t*Math.PI*2*4+k*Math.PI;add(new THREE.SphereGeometry(1.5,8,6),GM,Math.cos(an)*r,y+Math.sin(t*40)*1.5,Math.sin(an)*r)}
+ const st=add(new THREE.OctahedronGeometry(7,0),K(0xFFD95A),0,TY1+5,0);st.scale.set(1,1.25,0.45);const st2=add(new THREE.OctahedronGeometry(7,0),K(0xFFE680),0,TY1+5,0);st2.scale.set(1.25,0.55,0.45);st2.rotation.z=Math.PI/4;
+ const gift=(x,z,w,d,h,c,rc,ry)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;T.add(g);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),L(c));b.position.y=h/2;g.add(b);const r1=new THREE.Mesh(new THREE.BoxGeometry(w+0.6,h+0.6,d*0.16),L(rc));r1.position.y=h/2;g.add(r1);const r2=new THREE.Mesh(new THREE.BoxGeometry(w*0.16,h+0.6,d+0.6),L(rc));r2.position.y=h/2;g.add(r2);const bw=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.9,6,14),L(rc));bw.position.set(-2.6,h+1.6,0);g.add(bw);const bw2=bw.clone();bw2.position.x=2.6;g.add(bw2)};
+ gift(-34,-26,24,20,16,0xC8362F,0xF1E3B0,0.35);gift(-46,2,18,18,22,0xF4F1EA,0xC8362F,-0.2);gift(-24,-46,16,14,10,0x2C4A7A,0xE0B64A,0.8);gift(-50,-22,13,13,13,0x2F6B3E,0xF4F1EA,0.1);
+ glowP(TX,TZ,95,1.0,0.55,'xm');glowP(TX,TZ,55,1.1,0.4,'xm');
+ const hm=new THREE.MeshBasicMaterial({map:GT,color:0xFFD9A0,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});hm.userData.k=1;
+ [0,Math.PI/2].forEach(ry=>{const h=new THREE.Mesh(new THREE.PlaneGeometry(170,230),hm);h.position.set(TX,105,TZ);h.rotation.y=ry;h.visible=false;LG.xm.push(h);a(h)});
+ a(lab('크리스마스 트리 180 (조명 · 오너먼트)',TX,200,TZ,0.7))}
 let OTHM=null,EDGM=null;
 function applyLight(){const n=NIGHT;
  if(!OTHM){OTHM=[];EDGM=[];ROOT.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&!o.material.userData.k&&OTHM.indexOf(o.material)<0){o.material.userData.o=o.material.opacity;OTHM.push(o.material)}if(o.isLineSegments&&EDGM.indexOf(o.material)<0)EDGM.push(o.material)})}
