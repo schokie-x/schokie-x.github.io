@@ -320,16 +320,16 @@ a(box(EW+2,CD+21,5,95,95,0x8fc3dc,110,0.45));a(lab('창 95×95 (턱 110 · 사�
 function tileTex(w,d,c1,c2,s){s=s||30;const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle=c1;g.fillRect(0,0,64,64);g.strokeStyle=c2;g.lineWidth=s>40?2:3;g.strokeRect(0,0,64,64);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/s,d/s);return t}
 function tile(x0,z0,w,d,y,c1,c2,s){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map:tileTex(w,d,c1,c2,s),side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x0+w/2,y,z0+d/2);a(m);return m}
 const LIN=LA+10,LOUT=LB-10,WG=92,SHX=LI+WG,SHD=55;
-const WWX=LI+(WG-68.6)/2,PD=78.6,FRONT=90,WFZ=LOUT-FRONT,WBZ=WFZ+PD;
+const WWX=LI+(WG-68.6)/2,PD=78.6,FRONT=90,WFZ=LOUT-FRONT,WBZ=WFZ+PD,STEP=95,SFZ=LOUT-STEP;
 const LOW=-5,UP=-2,TC='#EEEDE9',TL2='#B5B2AB',TC2='#F2F1ED',TL3='#B9B6AF';
 a(box(LI,LIN,EW-LI,LOUT-LIN,3,0xBDB8AF,LOW-3,0,1));
-tile(LI,LIN,WG,WFZ-LIN,LOW+0.05,TC,TL2,60);
-a(box(LI,WFZ,WG,LOUT-WFZ,3,0xD4D0C7,LOW));tile(LI,WFZ,WG,LOUT-WFZ,UP+0.05,TC2,TL3,60);
+tile(LI,LIN,WG,SFZ-LIN,LOW+0.05,TC,TL2,60);
+a(box(LI,SFZ,WG,LOUT-SFZ,3,0xD4D0C7,LOW));tile(LI,SFZ,WG,LOUT-SFZ,UP+0.05,TC2,TL3,60);
 a(box(SHX,LIN,EW-SHX,LOUT-SHD-LIN,3,0xD4D0C7,LOW));tile(SHX,LIN,EW-SHX,LOUT-SHD-LIN,UP+0.05,TC2,TL3,60);
 a(box(LW,LA,15,160,5,0xCFCAC2,LOW,0,1));a(box(LI,LA,EW-LI,10,5,0xCFCAC2,LOW,0,1));a(box(LI,LB-10,EW+10-LI,10,5,0xCFCAC2,LOW,0,1));a(box(EW,LA,10,160,5,0xCFCAC2,LOW,0,1));
 a(box(LI,LA,90,10,5,0xE0DCD4,LOW));
 a(lab('세탁실 바닥 −5 (주방보다 낮음)',LI+46,14,LIN+20,0.62));
-a(lab('세탁기 단 +3 (타일) 92×90',LI+46,10,WFZ+12,0.6));
+a(lab('세탁기 단 +3 (타일) 92×95 (정면 벽에서 950까지 연장)',LI+46,10,SFZ-8,0.6));
 a(lab('창 쪽 단 +3 (타일)',SHX+24,10,(LIN+LOUT-SHD)/2,0.6));
 const DRX=LI+86.2,DRZ=WFZ+5.5;
 {const h=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,0.6,28),new THREE.MeshLambertMaterial({color:0x1f1f1f}));h.position.set(DRX,UP+0.25,DRZ);a(h);
