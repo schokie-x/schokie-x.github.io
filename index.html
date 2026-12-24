@@ -153,7 +153,7 @@ const B=new THREE.Group();ROOT.add(B);const a=o=>B.add(o);
 function cover(x0,z0,w,d){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({color:0xf7f6f3}));m.material.userData.k=1;COV.push(m.material);m.rotation.x=-Math.PI/2;m.position.set(x0+w/2,0.3,z0+d/2);B.add(m)}
 cover(BAYX+10,LZ,EW+12-(BAYX+10),LVZ+2-LZ);cover(LVX+16,BAYZ+16,BAYX+10-(LVX+16),LVZ+2-(BAYZ+16));
 a(box(BAYX,LZ,OW,434.5-LZ,CH,C.wall,0,0.9));a(box(BAYX,704.5,OW,BAYZ+16-704.5,CH,C.wall,0,0.9));a(box(BAYX,434.5,OW,270,CH-225,C.wall,225,0.9));a(box(BAYX,434.5,OW,270,20,C.wall,0,0.9));
-a(box(BAYX+2,434.5,5,270,205,0x8fc3dc,20,0.35));[434.5,514.5,704.5].forEach(z=>a(box(BAYX+1,z-0.5,7,1,205,0xB8BEC4,20)));a(box(BAYX+1,434.5,7,270,1,0xB8BEC4,122,0,1));
+a(box(BAYX+2,434.5,5,270,205,0x8fc3dc,20,0.35));[434.5,514.5,704.5].forEach(z=>a(box(BAYX+1,z-0.5,7,1,205,0xF4F3EF,20)));a(box(BAYX+1,434.5,7,270,1,0xF4F3EF,122,0,1));
 a(lab('거실 창 270 (넓은 창 + 좁은 창 · 턱 20)',BAYX+5,235,569.5,0.9));
 a(box(LVX,BAYZ,BAYX+10-LVX,16,CH,C.wall,0,0.45));
 a(box(LVX,BAYZ+16,16,LVZ+16-(BAYZ+16),CH,C.wall,0,0.45));
@@ -193,7 +193,7 @@ const PG=new THREE.Group();B.children.slice(PN0).forEach(o=>PG.add(o));a(PG);con
  a(lab('끝 창까지 간격 51',XE+120,10,854,0.65))}
 const SG=new THREE.Group();B.children.slice(SN0).forEach(o=>SG.add(o));a(SG);
 a(box(-146.5,LVZ,74.5,16,CH,C.wall,0,0.3));a(box(288,LVZ,LVX+16-288,16,CH,C.wall,0,0.3));a(box(-72,LVZ,360,16,CH-225,C.wall,225,0.3));a(box(-72,LVZ,360,16,20,C.wall,0,0.3));
-a(box(-72,LVZ+5,360,5,205,0x8fc3dc,20,0.3));[-72,18,198,288].forEach(x=>a(box(x-0.5,LVZ+4,1,7,205,0xB8BEC4,20)));a(box(-72,LVZ+4,360,7,1,0xB8BEC4,122,0,1));
+a(box(-72,LVZ+5,360,5,205,0x8fc3dc,20,0.3));[-72,18,198,288].forEach(x=>a(box(x-0.5,LVZ+4,1,7,205,0xF4F3EF,20)));a(box(-72,LVZ+4,360,7,1,0xF4F3EF,122,0,1));
 a(lab('거실 창 360 (3분할 · 턱 20)',108,235,LVZ+8,0.9));
 a(lab('거실 약 490×480 (발코니 확장 포함)',150,165,470,1.0));
 a(box(0,-RWT,450+OW,RWT,CH,C.wall));a(box(450+OW,-OW,EW-450,OW,CH,C.wall));a(box(-CWT,-RWT,CWT,RWT,CH,C.wall,0,0.9));
@@ -222,13 +222,13 @@ a(box(-146.5,-170,10,27,CH,C.wall,0,0.9));a(lab('중문 가벽 약 27 (공용 �
  a(lab('열면 이쪽 벽으로 겹침 →',-128,120,60,0.6))}
 a(box(-146.5,CEND-OW,22.5,OW,CH,C.wall,0,0.9));a(box(-24,CEND-OW,24,OW,CH,C.wall,0,0.9));
 a(box(-124,CEND-OW,100,OW,100,C.wall,0,0.9));a(box(-124,CEND-OW,100,OW,CH-210,C.wall,210,0.9));
-a(box(-124,CEND-8,100,5,110,0x8fc3dc,100,0.45));a(box(-74.5,CEND-9,1,7,110,0xB8BEC4,100));a(box(-124,CEND-9,100,7,1.5,0xB8BEC4,100));a(box(-124,CEND-9,100,7,1.5,0xB8BEC4,208.5));
+a(box(-124,CEND-8,100,5,110,0x8fc3dc,100,0.45));a(box(-74.5,CEND-9,1,7,110,0xF4F3EF,100));a(box(-124,CEND-9,100,7,1.5,0xF4F3EF,100));a(box(-124,CEND-9,100,7,1.5,0xF4F3EF,208.5));
 a(lab('복도 끝 반창 100',-74,222,CEND-5,0.8));
 a(box(-CWT,CEND-OW,CWT,RZ2-(CEND-OW),CH,C.wall,0,0.9));
 a(lab('복도 120 = 39.3 × 3줄',-76,12,-250,0.95));a(lab('← 복도 끝',-76,30,CEND+60,0.8));
 function longWin(z0){a(box(450,z0,OW,180,CH-225,C.wall,225,0.9));a(box(450,z0,OW,180,20,C.wall,0,0.9));
  a(box(449,z0,6,90,205,0x8fc3dc,20,0.4));a(box(448,z0+90,6,90,205,0x6fb3d6,20,0.5));
- a(box(449,z0+89.5,8,1,205,0xB8BEC4,20));a(box(449,z0-0.5,8,1,205,0xB8BEC4,20));a(box(449,z0+179.5,8,1,205,0xB8BEC4,20));a(box(448.5,z0,9,180,1,0xB8BEC4,122,0,1));a(lab('턱 20',462,12,z0+90,0.55));
+ a(box(449,z0+89.5,8,1,205,0xF4F3EF,20));a(box(449,z0-0.5,8,1,205,0xF4F3EF,20));a(box(449,z0+179.5,8,1,205,0xF4F3EF,20));a(box(448.5,z0,9,180,1,0xF4F3EF,122,0,1));a(lab('턱 20',462,12,z0+90,0.55));
  a(lab('고정 창 90',462,230,z0+45,0.75));a(lab('열리는 창 90 (왼쪽)',462,230,z0+135,0.75))}
 const WZ0=RZ2+58,WZ1=RZ0+(RW-180)/2;
 a(box(450,RZ2-16,OW,WZ0-(RZ2-16),CH,C.wall,0,0.9));
@@ -423,13 +423,13 @@ FL.push(tile(-398,764.5,XR+398,115.5,0.05,'#EEEDE9','#B5B2AB',60),tile(XF,764.5,
  tile(XB,142,160,225.5,0.05,'#E9E5DD','#A9A49A',60),tile(XH,-210,XR-XH,230,0.05,'#D8D2C6','#A39C8F',60),
  tile(XB,-551,160,245.5,0.05,'#E9E5DD','#A9A49A',60),tile(XB,-676,160,104,0.05,'#D9D6CF','#A9A59D'));
 w2(XF-OW,880,-335-(XF-OW),16);w2(-155,880,XR+155,16);w2(-335,880,180,16,30);w2(-335,880,180,16,CH-225,225);
-a(box(-335,886,180,5,195,GL2,30,0.4));a(box(-227.5,885,1,7,195,SF,30));a(box(-335,885,180,7,1.2,SF,118,0,1));a(box(-335.5,885,1,7,195,SF,30));a(box(-155.5,885,1,7,195,SF,30));
+a(box(-335,886,180,5,195,GL2,30,0.4));a(box(-227.5,885,1,7,195,0xF4F3EF,30));a(box(-335,885,180,7,1.2,0xF4F3EF,118,0,1));a(box(-335.5,885,1,7,195,0xF4F3EF,30));a(box(-155.5,885,1,7,195,0xF4F3EF,30));
 a(box(XF+15,878.5,100,1.5,150,SF,40,0,1));a(lab('실외기실 루버',XF+65,205,878,0.6));
 a(lab('발코니 창 180 (턱 30 · 위 2짝 미닫이 + 아래 2짝 고정)',-245,236,888,0.7));
 a(box(-152,815.25,5.5,14,18,0xF4F3EF,152));a(box(-151.5,817.25,0.6,10,1.2,0xC9CCCF,151,0,1));a(lab('발코니 벽등 (기존)',-160,180,822.25,0.5));
 w2(XF-OW,27,OW,853);
 w2(XF,756,-351.5-XF,8.5);w2(-171.5,756,XR+171.5,8.5);w2(-351.5,756,180,8.5,CH-210,210);
-a(box(-351.5,758,180,4,210,GL2,0,0.35));a(box(-262,757,1,6,210,SF,0));a(box(-352,757,1,6,210,SF,0));a(box(-172,757,1,6,210,SF,0));
+a(box(-351.5,758,180,4,210,GL2,0,0.35));a(box(-262,757,1,6,210,0xF4F3EF,0));a(box(-352,757,1,6,210,0xF4F3EF,0));a(box(-172,757,1,6,210,0xF4F3EF,0));
 a(lab('발코니 문 180 (오른쪽 벽 25)',-262,225,760,0.75));
 w2(-406.5,764.5,8.5,25.5);w2(-406.5,860,8.5,20);w2(-406.5,790,8.5,70,CH-200,200);
 a(box(-404,790,3,70,200,0xD8D5CE,0));a(box(-401,850,1.5,1.5,14,C.h,95,0,1));a(arcF(-406.5,790,70,Math.PI));a(box(-476.5,790,70,3,200,0xD8D5CE,0,0.3,1));a(lab('실외기실 문 70 (방화문 · 안으로 열림 · 손잡이 오른쪽)',-402,215,825,0.6));
@@ -495,6 +495,7 @@ function setDR(v){DRV=v;DRG[0].visible=v==1;DRG[1].visible=v!=1;DRG[2].visible=v
   for(let i=0;i<m;i++)g3.add(box(x0-1,43+w*i+(i%2?4:w-6),0.8,1.5,16,HD,100,0,1));
   g3.add(lab('맞은편 붙박이장 200×45',x0+22,250,143,0.75));g3.add(lab('통로 99',(CX+CP+x0)/2,20,143,0.6))}}
 w2(-347,-218,16,58);w2(-347,-25,16,52);w2(-347,-160,16,135,CH-210,210);
+{const HP=0xEFECE3;a(box(XH,-209.5,0.4,49.5,CH,HP,0,0,1));a(box(XH,-25,0.4,52,CH,HP,0,0,1));a(box(XH,-160,0.4,135,CH-210,HP,210,0,1));a(lab('현관 벽체 필름 HP540 뻬레 회벽크렘 (현관문 옆·위)',XH+6,232,-92,0.55))}
 {const DK=0x4A4A4D,IN=0xD6C9B2;a(box(-338.5,-125,3,100,210,DK,0));a(box(-335.5,-125,3,100,210,IN,0));a(box(-338.5,-160,3,35,210,DK,0));a(box(-335.5,-160,3,35,210,IN,0));[15,55,95,139,187].forEach(y=>a(box(-338.8,-100,0.3,56,1.2,0xC9CCCF,y,0,1)));a(lab('보조 문짝 35 (평소 고정 · 이사 때 개방)',-346,120,-142,0.55))}a(box(-332.5,-121,3.9,8.4,37,0xF4F3EF,85));a(box(-328.6,-119.3,2.5,5,22,0xE4E2DC,92));a(box(-342.5,-121.2,4,8.8,40,0x1E1F21,84));a(box(-345,-119.6,2.5,5.6,24,0x2A2B2E,90));a(box(-342.7,-120.2,0.2,6.8,9,0x3D4147,113,0,1));a(lab('현관문 100 + 보조문 35 (밖 차콜 · 내측 PS035 오트베이지)',-336,226,-92,0.75));a(lab('현관문 도어락 밀레 ME-P73F (밖 블랙 · 안 화이트)',-326,150,-117,0.55));
 w2(-339.5,-218,XR+339.5,8.5);
 {const HW=XR-XH,c4=HW/4,WDN=C.film;
@@ -767,7 +768,7 @@ function draw(){piv.position.set(ctr.x,ctr.y,ctr.z);const k=Math.max(0.25,rad/90
 const HID={};
 {const row=document.getElementById('lgr');CATS.forEach(([id,name,col])=>{const b=document.createElement('span');b.className='lg';b.textContent=name;b.style.color=col;b.style.borderColor=col;
  b.onclick=()=>{HID[id]=!HID[id];b.classList.toggle('off',HID[id]);LABS.forEach(s=>{if(s.userData.cat==id)s.visible=!HID[id]});draw()};row.appendChild(b)})}
-function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 44개 + 아일랜드 3인치 매입실린더 3개 · T5 3500K, 그 외 4000K · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
+function cap(){document.getElementById('cap').textContent=caps[cur]+' · 벽지 디아망 PR002-12 회벽 크림화이트 · 방문 영림 216(PW974) 오크 · 필름: 문선·문틀·걸레받이·샷시 PS170 회벽백색 / 현관문 내측 PS035 / 현관 벽체 HP540 / 방화문 216 · 상부장·냉장고장 한솔 콘크리트화이트 · 현관장 한솔 포그그레이 · 상판 LX 하이막스 오로라 리넨플로라 · 조명: 다운라이트 2인치 44개 + 아일랜드 3인치 매입실린더 3개 · T5 3500K, 그 외 4000K · 마루 구정 마블러스 리브 모로칸 크림 393×797 · 좌우 반전 · 단위 cm · 회전축 높이 '+Math.round(ctr.y)+' ('+Math.round(ctr.y/2.4)+'%) · 줌 '+Math.round(rad0/rad*100)+'%'}
 function show(i){cur=i;O.forEach((g,j)=>g.visible=j==i);for(let j=0;j<N;j++)document.getElementById('b'+j).classList.toggle('on',j==i);cap();draw()}
 for(let j=0;j<N;j++)document.getElementById('b'+j).onclick=()=>show(j);
 const VW={va:[MX-20,PY,110,2350,0.55,0.95],vl:[MX-120,PY,640,900,0.25,0.85],vm:[MX-240,PY,180,900,0.5,0.7],vs:[MX-505,PY,300,440,Math.PI-0.45,0.85],vr:[MX-225,PY,RZ0+150,720,2.4,0.9],vk:[MX-225,PY,RZ2+150,720,2.4,0.9],vc:[MX+136,PY,-93,290,-0.37,0.3],
