@@ -10,6 +10,7 @@
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;padding:8px 12px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#2B2620;background:#fbfaf8}
 h1{font-size:15px;font-weight:600;margin:0 0 4px}
+#upd{font-size:12px;font-weight:400;opacity:.7;white-space:nowrap;font-variant-numeric:tabular-nums}
 button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;border-radius:8px;background:#fff;color:#2B2620;cursor:pointer}
 .ob{background:#ffffff !important;color:#2B2620 !important;border:1.5px solid #5F5A52 !important;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.28);font-weight:500;cursor:pointer}
 .ob.on{background:#2B2620 !important;color:#ffffff !important;border-color:#2B2620 !important}
@@ -30,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1>38D 인테리어 3D 모델 (좌우 반전 세대)</h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-24 17:01:21</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
