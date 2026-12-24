@@ -197,15 +197,15 @@ a(box(-72,LVZ+5,360,5,205,0x8fc3dc,20,0.3));[-72,18,198,288].forEach(x=>a(box(x-
 a(lab('거실 창 360 (3분할 · 턱 20)',108,235,LVZ+8,0.9));
 a(lab('거실 약 490×480 (발코니 확장 포함)',150,165,470,1.0));
 a(box(0,-RWT,450+OW,RWT,CH,C.wall));a(box(450+OW,-OW,EW-450,OW,CH,C.wall));a(box(-CWT,-RWT,CWT,RWT,CH,C.wall,0,0.9));
-[[CEND-OW,-666],[-584,-398],[-313,-168],[-18,380],[480,LVZ+16]].forEach(([z0,z1])=>a(box(-146.5,z0,10,z1-z0,CH,C.wall,0,0.9)));[[-666,82],[-398,85],[380,100]].forEach(([z0,w])=>a(box(-146.5,z0,10,w,CH-210,C.wall,210,0.9)));
-function fdoor(z0,w,t,left,fire,inw){a(box(-148,z0-4,13,4,214,0xF4F3EF,0,0,1));a(box(-148,z0+w,13,4,214,0xF4F3EF,0,0,1));a(box(-148,z0,13,w,4,0xF4F3EF,210,0,1));
+[[CEND-OW,-666],[-584,-398],[-313,-168],[-18,380],[480,LVZ+16]].forEach(([z0,z1])=>a(box(-146.5,z0,10,z1-z0,CH,C.wall,0,0.9)));[[-666,82,210],[-398,85,220],[380,100,232.4]].forEach(([z0,w,h])=>a(box(-146.5,z0,10,w,CH-h,C.wall,h,0.9)));
+function fdoor(z0,w,t,left,fire,inw,H){H=H||210;a(box(-148,z0-4,13,4,H+4,0xF4F3EF,0,0,1));a(box(-148,z0+w,13,4,H+4,0xF4F3EF,0,0,1));a(box(-148,z0,13,w,4,0xF4F3EF,H,0,1));
  const hz=left?z0+8:z0+w-10,ux=x=>x>=-136.5?x:(x<=-153?x+6.5:-136.5+(x+136.5)/1.65),bx=(x0,x1,z,d,h,c,y0,ne)=>a(box(ux(x0),z,ux(x1)-ux(x0),d,h,c,y0,0,ne));
- bx(-146.75,-142.75,z0,w,210,C.film,0);bx(-142.75,-141.35,hz,1.5,30,C.h,95,1);bx(-148.15,-146.75,hz,1.5,30,C.h,95,1);
+ bx(-146.75,-142.75,z0,w,H,C.film,0);bx(-142.75,-141.35,hz,1.5,30,C.h,95,1);bx(-148.15,-146.75,hz,1.5,30,C.h,95,1);
  if(fire){bx(-147.45,-146.75,z0,w,210,0x8A8F96,0,1);bx(-142.75,-139.75,z0+w-26,22,4,0x6F7073,200,1)}
- if(inw){const hi=left;const hgz=hi?z0+w:z0;a(arcF(-146.5,hgz,w,hi?Math.PI/2:Math.PI));a(box(-146.5-w,hi?hgz-4:hgz,w,4,210,C.film,0,0.3,1))}
- a(lab(t,-142,228,z0+w/2,0.8))}
-fdoor(380,100,'안방 문 100 (방 안으로 열림)',false,false,true);
-fdoor(-398,85,'공용욕실 문 85 (안으로 열림 · 손잡이 왼쪽)',true,false,true);
+ if(inw){const hi=left;const hgz=hi?z0+w:z0;a(arcF(-146.5,hgz,w,hi?Math.PI/2:Math.PI));a(box(-146.5-w,hi?hgz-4:hgz,w,4,H,C.film,0,0.3,1))}
+ a(lab(t,-142,H>225?238:228,z0+w/2,0.8))}
+fdoor(380,100,'안방 문 100 (방 안으로 열림 · 문짝 93.2×232.4)',false,false,true,232.4);
+fdoor(-398,85,'공용욕실 문 85 (안으로 열림 · 손잡이 왼쪽 · 문짝 약 78×220)',true,false,true,220);
 fdoor(-666,82,'다용도실 방화문 82 (안으로 열림 · 손잡이 왼쪽)',true,true,true);
 a(box(-146.5,-170,10,27,CH,C.wall,0,0.9));a(lab('중문 가벽 약 27 (공용 욕실 쪽)',-150,120,-156,0.55));
 {const WD=C.film,WD2=C.film,MXD=-136,Z0=-143,L=127,HD=CH;
@@ -237,14 +237,14 @@ a(box(450,WZ1+180,OW,-(WZ1+180),CH,C.wall,0,0.9));
 longWin(WZ0);longWin(WZ1);
 a(box(0,RZ0-RWT,450,RWT,CH,C.wall,0,0.9));a(box(0,RZ2-16,450+OW,16,CH,C.wall,0,0.9));
 function rdoor(z0,hi,t){const w=102,xm=-CWT/2,hz=hi?z0+8:z0+w-10,hgz=hi?z0+w:z0;
- a(box(-CWT-0.6,z0,CWT+1.2,2.5,212,0xF4F3EF,0,0,1));a(box(-CWT-0.6,z0+w-2.5,CWT+1.2,2.5,212,0xF4F3EF,0,0,1));
- a(box(xm-2,z0+2.5,4,w-5,209,C.film));a(box(xm-3.4,hz,1.4,1.5,30,C.h,95,0,1));a(box(xm+2,hz,1.4,1.5,30,C.h,95,0,1));
- a(arcF(0,hgz,w,hi?0:Math.PI*1.5));a(box(0,hi?hgz-4:hgz,w,4,209,C.film,0,0.3,1));
- a(lab(t,-30,225,z0+51,0.72))}
+ a(box(-CWT-0.6,z0,CWT+1.2,2.5,235.4,0xF4F3EF,0,0,1));a(box(-CWT-0.6,z0+w-2.5,CWT+1.2,2.5,235.4,0xF4F3EF,0,0,1));
+ a(box(xm-2,z0+2.5,4,w-5,232.4,C.film));a(box(xm-3.4,hz,1.4,1.5,30,C.h,95,0,1));a(box(xm+2,hz,1.4,1.5,30,C.h,95,0,1));
+ a(arcF(0,hgz,w,hi?0:Math.PI*1.5));a(box(0,hi?hgz-4:hgz,w,4,232.4,C.film,0,0.3,1));
+ a(lab(t,-30,238,z0+51,0.72))}
 a(box(-CWT,RZ0-RWT,CWT,1+RWT,CH,C.wall,0,0.9));a(box(-CWT,-RWT-50,66+CWT,50,CH,C.wall,0,0.95));
 const DZ0=RZ0+1;
 a(box(-CWT,DZ0+102,CWT,-RWT-(DZ0+102),CH,C.wall,0,0.9));
-a(box(-CWT,DZ0,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ0,false,'중간방 문 102 (안으로 · 손잡이 왼쪽)');
+a(box(-CWT,DZ0,CWT,102,CH-233.4,C.wall,233.4,0.9));rdoor(DZ0,false,'중간방 문 102 (안으로 · 손잡이 왼쪽 · 문짝 93.2×232.4)');
 {const cv=document.createElement('canvas');cv.width=792;cv.height=283;const g=cv.getContext('2d');
  g.fillStyle='#ffffff';g.fillRect(0,0,792,283);g.strokeStyle='#d9d9d9';g.lineWidth=4;g.strokeRect(2,2,788,279);
  g.fillStyle='#1c1c1c';g.beginPath();g.arc(158,92,15,0,Math.PI*2);g.fill();g.fillRect(132,112,52,74);g.fillRect(138,186,18,46);g.fillRect(160,186,18,46);
@@ -258,7 +258,7 @@ const R2T=RZ2+RW;
 a(box(-CWT,R2T-50,66+CWT,50+RWT,CH,C.wall,0,0.95));
 const DZ2=R2T-50-102;
 a(box(-CWT,RZ2,CWT,DZ2-RZ2,CH,C.wall,0,0.9));
-a(box(-CWT,DZ2,CWT,102,CH-210,C.wall,210,0.9));rdoor(DZ2,true,'끝방 문 102 (안으로 · 손잡이 오른쪽)');
+a(box(-CWT,DZ2,CWT,102,CH-233.4,C.wall,233.4,0.9));rdoor(DZ2,true,'끝방 문 102 (문짝 93.2×232.4 · 안으로 · 손잡이 오른쪽)');
 a(lab('끝방 450×300',225,150,RZ2+150,0.95));a(lab('기둥 폭 50 · 돌출 66',25,200,R2T-25,0.7));a(lab('벽 148',-30,120,RZ2+74,0.75));
 const Kg=new THREE.Group();ROOT.add(Kg);const k=o=>Kg.add(o);
 const WDZ=RZ2,DW=130/3;
@@ -447,12 +447,12 @@ a(lab('드레스룸 쪽 개구부 90',-360,215,372,0.7));
  a(box(XF+14,Z1+12,42,62,9,0xFBFAF7,64));a(box(XF+14,Z1+91,42,62,9,0xFBFAF7,64));
  a(lab('킹 침대 160×200 · 헤스티스 S',XF+115,110,Z1+82,0.9));a(lab('프레임 KS 1248A · K 165×211×120 · 화이트',XF+8,134,Z1+82,0.6));
  a(lab('패널협탁 43×34×120',XF+30,134,Z1-22,0.55));a(lab('패널협탁 43×34×120',XF+30,134,Z1+187,0.55))}
-w2(-315,43,8.5,242);w2(-315,365,8.5,2.5);w2(-315,285,8.5,80,CH-205,205);
-a(box(-313.5,285,4,80,205,C.film,0));a(box(-317,292,1.5,1.5,14,C.h,95,0,1));a(box(-309.5,292,1.5,1.5,14,C.h,95,0,1));
-a(arcF(XB,365,80,0));a(box(XB,361,80,4,205,C.film,0,0.3,1));
-a(lab('안방욕실 문 80 (안으로 열림)',-312,222,325,0.7));
+w2(-315,43,8.5,242);w2(-315,365,8.5,2.5);w2(-315,285,8.5,80,CH-220,220);
+a(box(-313.5,285,4,80,220,C.film,0));a(box(-317,292,1.5,1.5,14,C.h,95,0,1));a(box(-309.5,292,1.5,1.5,14,C.h,95,0,1));
+a(arcF(XB,365,80,0));a(box(XB,361,80,4,220,C.film,0,0.3,1));
+a(lab('안방욕실 문 80 (안으로 열림 · 문짝 약 78×220)',-312,230,325,0.7));
 w2(XB,133.5,160,8.5);
-wtx(367.5,XB,XR,-1);wtx(142,XB,XR,1);wtz(XB,142,285,1,ZA);wtz(XB,285,365,1,ZA,205);wtz(XR,142,367.5,-1,ZA);
+wtx(367.5,XB,XR,-1);wtx(142,XB,XR,1);wtz(XB,142,285,1,ZA);wtz(XB,285,365,1,ZA,220);wtz(XR,142,367.5,-1,ZA);
 tub(XB+5,144,1);a(lab('욕조 신규 아크릴 170×70 (그림은 150 · 욕실 폭 확인 필요)',XB+80,78,179,0.7));
 a(tri(XR-0.5,142.5,26,97,-1));a(tri(XR-0.5,142.5,26,127,-1));a(lab('코너선반 2단 (삼각)',XR-16,142,158,0.55));
 a(box(XB+5,214,150,0.8,55,TF,0));XL.forEach(x=>a(box(x-0.15,214.8,0.3,0.2,55,TJ,0,0,1)));a(lab('에이프런 타일 마감',XB+80,30,222,0.6));
@@ -510,7 +510,7 @@ w2(-339.5,-218,XR+339.5,8.5);
 a(lab('현관 152×184 · 600각',XH+92,70,-95,0.9));a(box(-189.5,-171,53.5,152,6,0xE8E3D8,0));a(lab('디딤석 폭 60 (중문 앞)',-166,22,-95,0.6));
 a(box(XB,-297,160,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
 w2(-322.5,-692,16,474);w2(XB,-305.5,160,8.5);w2(XB,-572,160,21);w2(XB,-692,160,16);
-wtx(-305.5,XB,XR,-1);wtx(-551,XB,XR,1);wtz(XB,-551,-305.5,1,ZG);wtz(XR,-551,-402,-1,ZG);wtz(XR,-402,-309,-1,ZG,214);
+wtx(-305.5,XB,XR,-1);wtx(-551,XB,XR,1);wtz(XB,-551,-305.5,1,ZG);wtz(XR,-551,-402,-1,ZG);wtz(XR,-402,-309,-1,ZG,224);
 a(box(XB,-457,10,151.5,100,TF,0,0,1));
 [-365.5,-425.5].forEach(z=>{a(box(XB+10,z-0.15,0.2,0.3,100,TJ,0,0,1));a(box(XB,z-0.15,10,0.3,0.2,TJ,100,0,1))});
 a(box(XB+10,-457,0.2,151.5,0.3,TJ,44.85,0,1));a(box(XB+10,-457,0.2,151.5,0.3,TJ,99.8,0,1));
