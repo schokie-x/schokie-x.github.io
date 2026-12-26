@@ -31,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-24 17:01:21</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-26 10:37:52</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -198,7 +198,7 @@ a(box(-72,LVZ+5,360,5,205,0x8fc3dc,20,0.3));[-72,18,198,288].forEach(x=>a(box(x-
 a(lab('거실 창 360 (3분할 · 턱 20)',108,235,LVZ+8,0.9));
 a(lab('거실 약 490×480 (발코니 확장 포함)',150,165,470,1.0));
 a(box(0,-RWT,450+OW,RWT,CH,C.wall));a(box(450+OW,-OW,EW-450,OW,CH,C.wall));a(box(-CWT,-RWT,CWT,RWT,CH,C.wall,0,0.9));
-[[CEND-OW,-666],[-584,-398],[-313,-168],[-18,380],[480,LVZ+16]].forEach(([z0,z1])=>a(box(-146.5,z0,10,z1-z0,CH,C.wall,0,0.9)));[[-666,82,210],[-398,85,220],[380,100,232.4]].forEach(([z0,w,h])=>a(box(-146.5,z0,10,w,CH-h,C.wall,h,0.9)));
+[[CEND-OW,-666],[-584,-398],[-313,-168],[-21,380],[480,LVZ+16]].forEach(([z0,z1])=>a(box(-146.5,z0,10,z1-z0,CH,C.wall,0,0.9)));[[-666,82,210],[-398,85,220],[380,100,232.4]].forEach(([z0,w,h])=>a(box(-146.5,z0,10,w,CH-h,C.wall,h,0.9)));
 function fdoor(z0,w,t,left,fire,inw,H){H=H||210;a(box(-148,z0-4,13,4.4,H+4,C.film,0,0,1));a(box(-148,z0+w-0.4,13,4.4,H+4,C.film,0,0,1));a(box(-148,z0,13,w,4.4,C.film,H-0.4,0,1));
  const hz=left?z0+8:z0+w-10,ux=x=>x>=-136.5?x:(x<=-153?x+6.5:-136.5+(x+136.5)/1.65),bx=(x0,x1,z,d,h,c,y0,ne)=>a(box(ux(x0),z,ux(x1)-ux(x0),d,h,c,y0,0,ne));
  bx(-146.75,-142.75,z0,w,H,C.film,0);bx(-142.75,-141.35,hz,1.5,30,C.h,95,1);bx(-148.15,-146.75,hz,1.5,30,C.h,95,1);
@@ -208,8 +208,8 @@ function fdoor(z0,w,t,left,fire,inw,H){H=H||210;a(box(-148,z0-4,13,4.4,H+4,C.fil
 fdoor(380,100,'안방 문 100 (방 안으로 열림 · 문짝 93.2×232.4)',false,false,true,232.4);
 fdoor(-398,85,'공용욕실 문 85 (안으로 열림 · 손잡이 왼쪽 · 문짝 약 78×220)',true,false,true,220);
 fdoor(-666,82,'다용도실 방화문 82 (안으로 열림 · 손잡이 왼쪽)',true,true,true);
-a(box(-146.5,-170,10,27,CH,C.wall,0,0.9));a(lab('중문 가벽 약 27 (공용 욕실 쪽)',-150,120,-156,0.55));
-{const WD=C.film,WD2=C.film,MXD=-136,Z0=-143,L=127,HD=CH;
+a(box(-146.5,-170,10,24,CH,C.wall,0,0.9));a(lab('중문 가벽 약 24 (공용 욕실 쪽 · 벽에서 가벽 끝까지 63.5 실측)',-150,120,-158,0.55));a(lab('반대편 벽 41.5 돌출 (실측)',-150,120,-2,0.55));
+{const WD=C.film,WD2=C.film,MXD=-136,Z0=-146,L=127,HD=CH;
  a(box(MXD,Z0,4,4,HD,WD));a(box(MXD,Z0+L-4,4,4,HD,WD));a(box(MXD,Z0+4,4,L-8,5,WD,HD-5));a(box(MXD,Z0+4,4,L-8,6,WD,0));
  a(box(MXD+0.5,Z0+4,3,L-8,2.5,WD,45));
  for(let i=0;i<5;i++)a(box(MXD+0.5,Z0+7.5+i*6,3,2.5,HD-11,WD,6));
@@ -218,7 +218,7 @@ a(box(-146.5,-170,10,27,CH,C.wall,0,0.9));a(lab('중문 가벽 약 27 (공용 �
  a(box(MXD-3,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));a(box(MXD+4.5,Z0+L-12.5,2.5,2.5,89,WD2,62,0,1));
  a(box(MXD+0.5,Z0-L+2,3,L*2-2,0.6,0x6F7073,CH-0.6,0,1));
  a(box(MXD-3,Z0-L+2,10,L*2-2,0.3,0xC0583A,CH,0.5,1));
- a(lab('현관 중문 · 원슬라이딩 127×240 (우드 간살 + 유리 · 공용 욕실 쪽으로 열림)',-128,205,-93,0.75));
+ a(lab('현관 중문 · 원슬라이딩 127×240 (개구부 125 실측 · 우드 간살 + 유리 · 공용 욕실 쪽으로 열림)',-128,205,-83,0.75));
  a(lab('천장 매립 레일 약 254 (문 폭 127 × 2 · 목공 때 천장 보강)',-128,252,-10,0.65));
  a(lab('열면 이쪽 벽으로 겹침 →',-128,120,60,0.6))}
 a(box(-146.5,CEND-OW,22.5,OW,CH,C.wall,0,0.9));a(box(-24,CEND-OW,24,OW,CH,C.wall,0,0.9));
