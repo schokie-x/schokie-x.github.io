@@ -31,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:43:02</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:44:35</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -81,7 +81,7 @@ const LEDS=new Set([0xFFE9A8,0xFFD66B,0xfff3c4,0xFFF1BE]),LEDM=[],WMATS=[],COV=[
 function ledMat(c,op){const m=new THREE.MeshBasicMaterial({color:c,transparent:!!op,opacity:op||1});m.userData.k=1;LEDM.push({m,c,op:op||0});return m}
 function wallMat(op){const k=new THREE.Color(C.wall);const m=new THREE.MeshLambertMaterial({color:k.clone().multiplyScalar(0.2),emissive:k.clone().multiplyScalar(0.8),transparent:!!op,opacity:op||1});m.userData.e=k.clone().multiplyScalar(0.8);WMATS.push(m);return m}
 function box(x,z,w,d,h,c,y0,op,noEdge){if(c===C.lau)c=C.wall;if(c===C.wall)op=0;
- const mat=c===C.wall?wallMat(op):LEDS.has(c)?ledMat(c,op):(c===C.film&&!op)?WM:(c===C.mar?MM:(c===C.sb?SBM:(c===C.hd?HDM:(c===C.ind?IDM:(c===C.tb?new THREE.MeshPhongMaterial({color:c,shininess:80,specular:0x444444}):new THREE.MeshLambertMaterial({color:c,transparent:!!op,opacity:op||1}))))));const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x+w/2,(y0||0)+h/2,z+d/2);if(c===C.wall&&!y0&&h>=200){const bb=new THREE.Mesh(new THREE.BoxGeometry(w+0.8,4,d+0.8),new THREE.MeshLambertMaterial({color:0xEDEBE6}));bb.position.y=-h/2+2;bb.add(new THREE.LineSegments(new THREE.EdgesGeometry(bb.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));m.add(bb)}if(!noEdge)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x8a7660})));return m}
+ const mat=c===C.wall?wallMat(op):LEDS.has(c)?ledMat(c,op):(c===C.film&&!op)?WM:(c===C.mar?MM:(c===C.sb?SBM:(c===C.hd?HDM:(c===C.ind?IDM:(c===C.tb?new THREE.MeshPhongMaterial({color:c,shininess:80,specular:0x444444}):new THREE.MeshLambertMaterial({color:c,transparent:!!op,opacity:op||1}))))));const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x+w/2,(y0||0)+h/2,z+d/2);if(c===C.wall&&!y0&&h>=200){const bb=new THREE.Mesh(new THREE.BoxGeometry(w+0.4,4,d+0.4),new THREE.MeshLambertMaterial({color:0xEDEBE6}));bb.position.y=-h/2+2;bb.add(new THREE.LineSegments(new THREE.EdgesGeometry(bb.geometry),new THREE.LineBasicMaterial({color:0xB5AFA4})));m.add(bb)}if(!noEdge)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x8a7660})));return m}
 function rbox(cx,cy,cz,w,h,d,c,rx,rz){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(cx,cy,cz);m.rotation.set(rx||0,0,rz||0);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xA89F90})));return m}
 function rprism(x0,z0,w,d,h,r,c){const s=new THREE.Shape(),y0=-(z0+d),y1=-z0,x1=x0+w;
  s.moveTo(x0+r,y0);s.lineTo(x1-r,y0);s.quadraticCurveTo(x1,y0,x1,y0+r);s.lineTo(x1,y1-r);s.quadraticCurveTo(x1,y1,x1-r,y1);s.lineTo(x0+r,y1);s.quadraticCurveTo(x0,y1,x0,y1-r);s.lineTo(x0,y0+r);s.quadraticCurveTo(x0,y0,x0+r,y0);
@@ -386,9 +386,9 @@ a(box(-16.5,313.5,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 �
 const XR=-146.5,XB=-306.5,XF=-536.5,XH=-331,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xA9A49A,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
 const w2=(x,z,w,d,h,y0)=>a(box(x,z,w,d,h||CH,C.wall,y0||0,WO));
 const WJ=[45,105,165],XL=[XB+60,XB+120],ZA=[307.5,247.5,187.5],ZG=[-365.5,-425.5,-485.5,-545.5];
-function wtx(zf,x0,x1,inw){const zp=inw>0?zf:zf-0.4,zl=inw>0?zf+0.4:zf-0.6;a(box(x0,zp,x1-x0,0.4,CH,TF,0,0,1));a(box(x0,inw>0?zf:zf-0.9,x1-x0,0.9,5,TF,0,0,1));
+function wtx(zf,x0,x1,inw){const zp=inw>0?zf:zf-0.4,zl=inw>0?zf+0.4:zf-0.6;a(box(x0,zp,x1-x0,0.4,CH,TF,0,0,1));
  XL.forEach(x=>{if(x>x0+1&&x<x1-1)a(box(x-0.15,zl,0.3,0.2,CH,TJ,0,0,1))});WJ.forEach(y=>a(box(x0,zl,x1-x0,0.2,0.3,TJ,y-0.15,0,1)))}
-function wtz(xf,z0,z1,inw,zl,y0){y0=y0||0;const xp=inw>0?xf:xf-0.4,xl=inw>0?xf+0.4:xf-0.6;a(box(xp,z0,0.4,z1-z0,CH-y0,TF,y0,0,1));if(!y0)a(box(inw>0?xf:xf-0.9,z0,0.9,z1-z0,5,TF,0,0,1));
+function wtz(xf,z0,z1,inw,zl,y0){y0=y0||0;const xp=inw>0?xf:xf-0.4,xl=inw>0?xf+0.4:xf-0.6;a(box(xp,z0,0.4,z1-z0,CH-y0,TF,y0,0,1));
  zl.forEach(z=>{if(z>z0+1&&z<z1-1)a(box(xl,z-0.15,0.2,0.3,CH-y0,TJ,y0,0,1))});WJ.forEach(y=>{if(y>y0)a(box(xl,z0,0.2,z1-z0,0.3,TJ,y-0.15,0,1))})}
 function tri(x,z,leg,y,sx){const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(leg*(sx||1),0);s.lineTo(0,leg);s.lineTo(0,0);
  const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:2,bevelEnabled:false}),new THREE.MeshLambertMaterial({color:0xF4F1EA,side:THREE.DoubleSide}));m.rotation.x=Math.PI/2;m.position.set(x,y,z);
