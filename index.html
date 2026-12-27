@@ -31,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 11:59:58</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:01:41</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -510,7 +510,7 @@ w2(-339.5,-218,XR+339.5,8.5);
  for(let i=1;i<4;i++)a(box(XH+c4*i-0.4,-19.4,0.8,0.4,198,C.ws,31,0,1));
  a(box(XH+2,-17,HW-4,35,0.6,LED,29.3,0,1));a(box(XH,-26,HW,46,0.3,LED,0.2,0.35,1));
  a(lab('행잉장 184×39 (바닥에서 30 띄움)',XH+92,245,0,0.7));a(lab('행잉장 아래 간접조명',XH+92,16,-10,0.55))}
-a(lab('현관 152×184 · 600각',XH+92,70,-95,0.9));a(box(-189.5,-171,53.5,150,6,0xE8E3D8,0));a(box(-189.5,-21,43,41,6,0xE8E3D8,0));a(lab('디딤석 폭 60 (중문 앞 · 행잉장 아래 벽 끝까지 연장)',-166,22,-95,0.6));
+a(lab('현관 152×184 · 600각',XH+92,70,-95,0.9));{const sp=new THREE.Shape();[[-189.5,-171],[-136,-171],[-136,-21],[-146.5,-21],[-146.5,20],[-189.5,20]].forEach(([x,z],i)=>i?sp.lineTo(x,-z):sp.moveTo(x,-z));const g=new THREE.ExtrudeGeometry(sp,{depth:6,bevelEnabled:false});const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xE8E3D8}));m.rotation.x=-Math.PI/2;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0x8a7660})));a(m)}a(lab('디딤석 폭 60 (중문 앞 · 행잉장 아래 벽 끝까지 연장)',-166,22,-95,0.6));
 a(box(XB,-297,160,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
 w2(-322.5,-692,16,474);w2(XB,-305.5,160,8.5);w2(XB,-572,160,21);w2(XB,-692,160,16);
 wtx(-305.5,XB,XR,-1);wtx(-551,XB,XR,1);wtz(XB,-551,-305.5,1,ZG);wtz(XR,-551,-402,-1,ZG);wtz(XR,-402,-309,-1,ZG,224);
