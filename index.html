@@ -31,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:05:15</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:09:13</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -317,6 +317,7 @@ function endFill(g){g.add(box(-CWT,0,FW,CD,CH,C.wall));g.add(box(140-FW,0,FW,CD,
  g.add(box(-CWT-0.3,-WT,0.6,CD+WT,0.5,0xC0583A,0.3,0,1));
  g.add(lab('마감 목공 '+FW,-CWT+FW/2,170,CD+6,0.6));g.add(lab('마감 목공 '+FW,140-FW/2,170,CD+6,0.6))}
 a(box(DUCT,0,EW-DUCT,66,CH,C.wall));a(lab('덕트 기둥 (하부장 앞선과 일치 · 깊이 66)',DUCT+50,200,68,0.8));
+{const KT=0xEDEAE4,KJ=0xA9A49A;a(box(DUCT,66,EW-DUCT,0.5,CH,KT,0,0,1));a(box(DUCT-0.5,0,0.5,66.5,CH,KT,0,0,1));[80,160].forEach(y=>{a(box(DUCT,66.5,EW-DUCT,0.2,0.4,KJ,y-0.2,0,1));a(box(DUCT-0.7,0,0.2,66.5,0.4,KJ,y-0.2,0,1))});a(box(DUCT+79.8,66.5,0.4,0.2,CH,KJ,0,0,1));a(lab('덕트 기둥 2면 주방 타일 800각 (바닥~천장 3줄 · 창 쪽 면 + 싱크대 쪽 면)',DUCT+40,150,72,0.6))}
 a(box(EW,-OW,OW,CD+OW,CH,C.wall,0,0.9));a(box(EW,CD,OW,137,110,C.wall,0,0.9));a(box(EW,CD,OW,137,35,C.wall,205,0.9));a(box(EW,CD,OW,21,95,C.wall,110,0.9));a(box(EW,CD+116,OW,21,95,C.wall,110,0.9));a(box(EW,210,OW,0.5,CH,C.wall,0,0.9));
 a(box(EW+2,CD+21,5,95,95,0x8fc3dc,110,0.45));a(lab('창 95×95 (턱 110 · 사진 추정)',EW+5,225,140,0.8));
 function tileTex(w,d,c1,c2,s){s=s||30;const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle=c1;g.fillRect(0,0,64,64);g.strokeStyle=c2;g.lineWidth=s>40?2:3;g.strokeRect(0,0,64,64);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/s,d/s);return t}
