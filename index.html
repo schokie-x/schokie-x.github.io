@@ -31,7 +31,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:09:13</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-27 12:10:36</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -648,8 +648,8 @@ function lowerLine(g,items,x0){let x=x0||140;const xs=x;items.forEach(([n,w],i)=
  if(dr){g.add(box(x-1,9,62,54.2,1.6,C.gry,90,0,1));g.add(box(x,10,60,52.2,0.8,C.ind,91.6,0,1))}
  g.add(lab(n+' '+w,x+w/2,i%2?120:105,CD+2,0.78));x+=w});
  const tot=x-xs;
- g.add(box(xs,0,tot,0.6,65,0xEDEAE4,90,0,1));for(let tx=xs+80;tx<xs+tot;tx+=80)g.add(box(tx-0.2,0.6,0.4,0.2,65,TJ,90,0,1));
- g.add(lab('주방 벽 타일 800각',xs+tot/2+70,130,3,0.6))}
+ g.add(box(xs,0,tot,0.6,80,0xEDEAE4,88,0,1));for(let tx=xs+tot-80;tx>xs;tx-=80)g.add(box(tx-0.2,0.6,0.4,0.2,80,TJ,88,0,1));
+ g.add(lab('주방 벽 타일 800각 (상·하부장 사이 1줄 · 기둥 쪽부터 온장 4장 + 끝 조각)',xs+tot/2+70,130,3,0.6))}
 const LOWER_G=[['1도어 여닫이장',40],['인덕션 서랍장',60],['양념망',30],['식세기',60],['싱크장 60+60 · 깜뽀르떼 860',120],['휠라',25]];
 const LOWER_8=[['서랍장',80],['인덕션 서랍장',60],['양념망',30],['1도어 여닫이장',65],['식세기',60],['싱크장 60+60 · 깜뽀르떼 860',120]];
 function uppersBOX(g){const hx=140,UB=155,UT=240,tot=LINE_END-hx;
