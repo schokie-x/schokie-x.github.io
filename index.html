@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:20:17</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:22:30</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -428,7 +428,7 @@ function tub(x0,z0,fx,TL){TL=TL||150;a(box(x0,z0,TL,5,55,FX,0));a(box(x0,z0+65,T
  const tx=fx>0?x0+TL-4:x0+4;a(cyl(1.7,12,CHR,tx,61,z0+35));a(box(fx>0?tx-14:tx,z0+33.8,14,2.4,2,CHR,65,0,1));a(box(tx-1.5,z0+26,3,5,1.4,CHR,57,0,1));a(box(tx-1.5,z0+39,3,5,1.4,CHR,57,0,1))}
 floor(XF,376,XR-XF,380);floor(XF,43,XB-8.5-XF,333);
 FL.push(tile(-398,764.5,XR+398,115.5,0.05,'#EEEDE9','#B5B2AB',60),tile(XF,764.5,130,115.5,0.05,'#CFCBC3','#9F9B93'),
- (m=>{m.material.map.offset.set(0,1-45.5/60);return m})(tile(XB,142,160,225.5,0.05,'#E9E5DD','#A9A49A',60)),tile(XH,-210,XR-XH,230,0.05,'#D8D2C6','#A39C8F',60),
+ (m=>{m.material.map.offset.set(0,1-45.5/60);return m})(tile(XB,142,160,225.5,0.05,'#E9E5DD','#A9A49A',60)),(m=>{m.material.map.offset.set(1-21.5/60,2-81/60);return m})(tile(XH,-210,XR-XH,230,0.05,'#D8D2C6','#A39C8F',60)),
  (m=>{m.material.map.offset.set(1/3,1-36.5/60);return m})(tile(XB,-551,160,245.5,0.05,'#E9E5DD','#A9A49A',60)),tile(XB,-676,160,104,0.05,'#D9D6CF','#A9A59D'));
 w2(XF-OW,880,-335-(XF-OW),16);w2(-155,880,XR+155,16);w2(-335,880,180,16,30);w2(-335,880,180,16,CH-225,225);
 a(box(-335,886,180,5,195,GL2,30,0.4));a(box(-227.5,885,1,7,195,0xF4F3EF,30));a(box(-335,885,180,7,1.2,0xF4F3EF,118,0,1));a(box(-335.5,885,1,7,195,0xF4F3EF,30));a(box(-155.5,885,1,7,195,0xF4F3EF,30));
@@ -512,13 +512,13 @@ w2(-339.5,-218,XR+339.5,8.5);
  a(box(XH,-210,HW,39,2,WDN,95));a(box(XH,-210,HW,39,2,WDN,127));a(box(XH,-210,HW,6,30,WDN,97));a(box(XH,-204,2,33,30,WDN,97));a(box(XH+HW-2,-204,2,33,30,WDN,97));
  a(box(XH+2,-176,HW-4,3,1,LED,126,0,1));
  for(let i=1;i<4;i++){a(box(XH+c4*i-0.4,-171,0.8,0.4,88,C.ws,6,0,1));a(box(XH+c4*i-0.4,-171,0.8,0.4,99,C.ws,130,0,1))}
- a(box(XH,-171,-189.5-XH,0.4,0.8,C.ws,5.6,0,1));a(lab('하부 문 4짝 아랫선 통일 (디딤석 높이 6 · 그 아래는 막음)',XH+60,12,-166,0.5));
+ a(box(XH,-171,-189.5-XH,0.4,0.8,C.ws,5.6,0,1));a(lab('하부 문 4짝 아랫선 통일 (디딤석 높이 6) · 신발장 아래는 타일 단 + 스텐 재료분리대',XH+60,12,-166,0.5));
  a(lab('신발장 4칸 + 가로 니치 184×39',XH+92,245,-190,0.7));a(lab('니치 박스 높이 30 (97~127) · 5면 우드',XH+92,112,-164,0.55));
  a(box(XH,-19,HW,39,200,C.gr,30));
  for(let i=1;i<4;i++)a(box(XH+c4*i-0.4,-19.4,0.8,0.4,198,C.ws,31,0,1));
  a(box(XH+2,-17,HW-4,35,0.6,LED,29.3,0,1));a(box(XH,-26,HW,46,0.3,LED,0.2,0.35,1));
  a(lab('행잉장 184×39 (바닥에서 30 띄움)',XH+92,245,0,0.7));a(lab('행잉장 아래 간접조명',XH+92,16,-10,0.55))}
-a(lab('현관 152×184 · 600각',XH+92,70,-95,0.9));{const sp=new THREE.Shape();[[-189.5,-171],[-136,-171],[-136,-21],[-146.5,-21],[-146.5,20],[-189.5,20]].forEach(([x,z],i)=>i?sp.lineTo(x,-z):sp.moveTo(x,-z));const g=new THREE.ExtrudeGeometry(sp,{depth:6,bevelEnabled:false});const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xE8E3D8}));m.rotation.x=-Math.PI/2;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0x8a7660})));a(m)}a(lab('디딤석 폭 60 (중문 앞 · 행잉장 아래 벽 끝까지 연장)',-166,22,-95,0.6));
+a(lab('현관 152×184 · 600각 (디딤석 쪽부터 온장 2줄 · 현관문 쪽 자른 줄 / 폭은 약 50 · 60 · 42)',XH+92,70,-95,0.8));{const sp=new THREE.Shape();[[-189.5,-171],[-136,-171],[-136,-21],[-146.5,-21],[-146.5,20],[-189.5,20]].forEach(([x,z],i)=>i?sp.lineTo(x,-z):sp.moveTo(x,-z));const g=new THREE.ExtrudeGeometry(sp,{depth:6,bevelEnabled:false});const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xE8E3D8}));m.rotation.x=-Math.PI/2;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0x8a7660})));a(m)}a(lab('디딤석 폭 60 (중문 앞 · 행잉장 아래 벽 끝까지 연장)',-166,22,-95,0.6));
 a(box(XB,-297,160,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
 w2(-322.5,-692,16,474);w2(XB,-305.5,160,8.5);w2(XB,-572,160,21);w2(XB,-692,160,16);
 wtx(-305.5,XB,XR,-1,[XR-60,XR-120]);wtx(-551,XB,XR,1,[XR-60,XR-120]);wtz(XB,-551,-305.5,1,[-342,-402,-462,-522]);wtz(XR,-551,-402,-1,[-462,-522]);wtz(XR,-402,-309,-1,[-342],224);
