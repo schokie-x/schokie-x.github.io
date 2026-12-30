@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:08:05</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:08:54</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -333,13 +333,13 @@ const tof=(m,ox)=>{m.material.map.offset.set(ox,LOY);return m};
 tof(tile(LI,LIN,EW-LI,LOUT-LIN,LOW+0.05,TC,TL2,60),1-32/60);
 a(box(LI,SFZ,NX-LI,LOUT-SFZ,3,0xD4D0C7,LOW,0,1));tof(tile(LI,SFZ,NX-LI,LOUT-SFZ,UP+0.05,TC2,TL3,60),1-32/60);
 a(box(NX,NZ,SHX-NX,LOUT-NZ,3,0xD4D0C7,LOW,0,1));tof(tile(NX,NZ,SHX-NX,LOUT-NZ,UP+0.05,TC2,TL3,60),0.75);
-a(box(SHX,LIN,EW-SHX,LOUT-SHD-LIN,3,0xD4D0C7,LOW,0,1));(m=>{m.material.map.offset.set(0,1-(LOUT-SHD-LIN-60)/60)})(tile(SHX,LIN,EW-SHX,LOUT-SHD-LIN,UP+0.05,TC2,TL3,60));
+a(box(SHX,LIN,EW-SHX,LOUT-SHD-LIN,3,0xD4D0C7,LOW,0,1));(m=>{m.material.map.offset.set(0,1-(STEP-SHD)/60)})(tile(SHX,LIN,EW-SHX,LOUT-SHD-LIN,UP+0.05,TC2,TL3,60));
 a(box(LI,SFZ-0.5,NX-LI+0.5,0.5,0.9,TRM,UP-0.8,0,1));a(box(NX,SFZ-0.5,0.5,NZ-SFZ,0.9,TRM,UP-0.8,0,1));a(box(NX,NZ-0.5,SHX-NX,0.5,0.9,TRM,UP-0.8,0,1));a(box(SHX-0.5,LIN,0.5,LOUT-SHD-LIN,0.9,TRM,UP-0.8,0,1));
 a(box(LW,LA,15,160,5,0xCFCAC2,LOW,0,1));a(box(LI,LA,EW-LI,10,5,0xCFCAC2,LOW,0,1));a(box(LI,LB-10,EW+10-LI,10,5,0xCFCAC2,LOW,0,1));a(box(EW,LA,10,160,5,0xCFCAC2,LOW,0,1));
 a(box(LI,LA,90,10,5,0xE0DCD4,LOW));
 a(lab('세탁실 바닥 −5 (주방보다 낮음)',LI+46,14,LIN+20,0.62));
 a(lab('세탁기 단 +3 (타일) 92×95 · 앞 모서리 15×15 따냄 (유가 자리) · 스텐 재료분리대',LI+40,10,SFZ-8,0.6));
-a(lab('창 쪽 단 +3 (타일 · 문 쪽 벽부터 온장 1장 + 자른 조각)',SHX+24,10,(LIN+LOUT-SHD)/2,0.55));
+a(lab('창 쪽 단 +3 (타일 · 줄눈은 세탁기 단 앞선과 일치 · 문 쪽은 조금 자른 온장)',SHX+24,10,(LIN+LOUT-SHD)/2,0.55));
 a(box(NX+0.5,SFZ+0.5,14,14,0.4,0xC9CCCF,LOW+0.1,0,1));for(let i=0;i<5;i++){a(box(NX+1.5,SFZ+2+i*2.7,12,0.5,0.15,0x6F7378,LOW+0.5,0,1));a(box(NX+2+i*2.7,SFZ+1.5,0.5,12,0.15,0x6F7378,LOW+0.5,0,1))}
 a(cyl(2.2,4,0xDADCDE,NX+7.5,LOW+2.5,SFZ+7.5));
 a(lab('세탁실 유가 (사각 약 15×15 · 낮은 바닥 높이 · 세탁기 배수 연결)',NX+7.5,UP+22,SFZ+7.5,0.58));
