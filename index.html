@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:04:48</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2026-12-30 16:06:33</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -332,14 +332,14 @@ const NX=LI+WG-15,NZ=SFZ+15,PT=8,LOY=2-STEP/60,TRM=0xBFC2C4;
 const tof=(m,ox)=>{m.material.map.offset.set(ox,LOY);return m};
 tof(tile(LI,LIN,EW-LI,LOUT-LIN,LOW+0.05,TC,TL2,60),1-32/60);
 a(box(LI,SFZ,NX-LI,LOUT-SFZ,3,0xD4D0C7,LOW,0,1));tof(tile(LI,SFZ,NX-LI,LOUT-SFZ,UP+0.05,TC2,TL3,60),1-32/60);
-a(box(NX,NZ,EW-NX,LOUT-NZ,3,0xD4D0C7,LOW,0,1));tof(tile(NX,NZ,EW-NX,LOUT-NZ,UP+0.05,TC2,TL3,60),0.75);
-a(box(LI,SFZ-0.5,NX-LI+0.5,0.5,0.9,TRM,UP-0.8,0,1));a(box(NX,SFZ-0.5,0.5,NZ-SFZ,0.9,TRM,UP-0.8,0,1));a(box(NX,NZ-0.5,EW-NX,0.5,0.9,TRM,UP-0.8,0,1));
-a(box(LI+WG,NZ,PT,LOUT-NZ,CH-UP,C.lau,UP,0.35));a(lab('칸막이 벽 (두께 약 8 · 사진 추정)',LI+WG+PT/2,150,NZ-4,0.5));
+a(box(NX,NZ,SHX-NX,LOUT-NZ,3,0xD4D0C7,LOW,0,1));tof(tile(NX,NZ,SHX-NX,LOUT-NZ,UP+0.05,TC2,TL3,60),0.75);
+a(box(SHX,LIN,EW-SHX,LOUT-SHD-LIN,3,0xD4D0C7,LOW,0,1));tile(SHX,LIN,EW-SHX,LOUT-SHD-LIN,UP+0.05,TC2,TL3,60);
+a(box(LI,SFZ-0.5,NX-LI+0.5,0.5,0.9,TRM,UP-0.8,0,1));a(box(NX,SFZ-0.5,0.5,NZ-SFZ,0.9,TRM,UP-0.8,0,1));a(box(NX,NZ-0.5,SHX-NX,0.5,0.9,TRM,UP-0.8,0,1));a(box(SHX-0.5,LIN,0.5,LOUT-SHD-LIN,0.9,TRM,UP-0.8,0,1));
 a(box(LW,LA,15,160,5,0xCFCAC2,LOW,0,1));a(box(LI,LA,EW-LI,10,5,0xCFCAC2,LOW,0,1));a(box(LI,LB-10,EW+10-LI,10,5,0xCFCAC2,LOW,0,1));a(box(EW,LA,10,160,5,0xCFCAC2,LOW,0,1));
 a(box(LI,LA,90,10,5,0xE0DCD4,LOW));
 a(lab('세탁실 바닥 −5 (주방보다 낮음)',LI+46,14,LIN+20,0.62));
 a(lab('세탁기 단 +3 (타일) 92×95 · 앞 모서리 15×15 따냄 (유가 자리) · 스텐 재료분리대',LI+40,10,SFZ-8,0.6));
-a(lab('배관 자리 단 +3 (세탁기 단과 이어짐 · 깊이 약 80 추정)',(LI+WG+PT+EW)/2,10,NZ+30,0.55));
+a(lab('창 쪽 단 +3 (타일)',SHX+24,10,(LIN+LOUT-SHD)/2,0.6));
 a(box(NX+0.5,SFZ+0.5,14,14,0.4,0xC9CCCF,LOW+0.1,0,1));for(let i=0;i<5;i++){a(box(NX+1.5,SFZ+2+i*2.7,12,0.5,0.15,0x6F7378,LOW+0.5,0,1));a(box(NX+2+i*2.7,SFZ+1.5,0.5,12,0.15,0x6F7378,LOW+0.5,0,1))}
 a(cyl(2.2,4,0xDADCDE,NX+7.5,LOW+2.5,SFZ+7.5));
 a(lab('세탁실 유가 (사각 약 15×15 · 낮은 바닥 높이 · 세탁기 배수 연결)',NX+7.5,UP+22,SFZ+7.5,0.58));
@@ -378,10 +378,7 @@ a(lab('세탁건조기 일체형 WD90H25AHY',WWX+34.3,WY+128,WFZ+40,0.75));a(lab
 a(lab('윗면 높이 '+(WY+111).toFixed(1)+' (주방 바닥 기준)',WWX+34.3,WY+104,WFZ+40,0.6));
 a(box(WWX,WBZ,68.6,LOUT-WBZ,0.6,0xC0583A,UP+0.2,0.35,1));a(lab('뒤 배관 공간 '+(LOUT-WBZ).toFixed(1),WWX+34.3,UP+8,WBZ+5,0.55));
 a(box(LI,WFZ-0.3,WG,0.6,0.5,0xC0583A,UP+0.3,0,1));a(lab('앞면 = 벽에서 '+FRONT,LI+40,UP+4,WFZ-5,0.55));
-{const PM=new THREE.MeshLambertMaterial({color:0xF2F1ED}),px=LI+WG+PT+4,pz=NZ+10,py=UP+110;
- const v=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,py-UP-4,16),PM);v.position.set(px,(py+UP+4)/2,pz);a(v);
- const hl=EW-3-px,hh=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,hl,16),PM);hh.rotation.z=Math.PI/2;hh.position.set(px+hl/2,py,pz);a(hh);
- a(lab('배관 노출 (막지 않은 열린 공간 · 위치·높이는 사진 추정)',(px+EW)/2,py+14,pz,0.52))}
+a(box(SHX,LOUT-SHD,EW-SHX,SHD,CH-UP,0xD2CEC6,UP,0.9));a(lab('선홈통 (배관)',SHX+24,130,LB-38,0.6));
 const PILM=new THREE.MeshBasicMaterial({color:0xFFE9A8,transparent:true,opacity:0.5});PILM.userData.k=1;
 a(box(-16.5,313.5,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 · 라운드 없음)',18.5,205,348.5,0.85));
 {const PY=175,PZ=348.5,cx=(r,l,x,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,36),m);o.rotation.z=Math.PI/2;o.position.set(x,PY,PZ);a(o);return o};
