@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 12:24:33</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 12:29:26</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -388,7 +388,7 @@ a(box(-16.5,313.5,70,70,CH,C.wall));a(lab('내력 기둥 70×70 (벽지 마감 �
  {const bl=new THREE.Mesh(new THREE.SphereGeometry(2.6,20,14),new THREE.MeshBasicMaterial({color:0xFFE2B0}));bl.position.set(62.6,PY,PZ);a(bl);const tp=new THREE.Mesh(new THREE.SphereGeometry(2.3,20,14),new THREE.MeshPhongMaterial({color:0xC9CDD1,shininess:160,specular:0xffffff}));tp.position.set(64.2,PY,PZ);a(tp)}
  {const pg=new THREE.Mesh(new THREE.CircleGeometry(24,40),PILM);pg.rotation.y=Math.PI/2;pg.position.set(53.75,PY,PZ);a(pg)}
  a(lab('기둥 벽조명 · 베르몬드 Wave Bracket 유리 벽등 Clear (Ø20 · 중심 높이 175)',74,205,348.5,0.6))}
-const XR=-146.5,XB=-306.5,XF=-536.5,XH=-314.5,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xBDB9B0,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
+const XR=-146.5,XB=-306.5,XC=XB-6,XF=-536.5,XH=-314.5,WO=0.9,FX=0xFBFBF9,PSC=0xD8D4CC,GL2=0x8fc3dc,SF=0xB8BEC4,TJ=0xBDB9B0,TF=0xE9E5DD,LED=0xFFE9A8,CHR=0xC4C8CC,WHT=0xFFFFFF;
 const w2=(x,z,w,d,h,y0)=>a(box(x,z,w,d,h||CH,C.wall,y0||0,WO));
 const WJ=[45,105,165],XL=[XB+60,XB+120],ZA=[307.5,247.5,187.5],ZG=[-365.5,-425.5,-485.5,-545.5];
 function wtx(zf,x0,x1,inw,xl){const zp=inw>0?zf:zf-0.4,zl=inw>0?zf+0.4:zf-0.6;a(box(x0,zp,x1-x0,0.4,CH,TF,0,0,1));
@@ -429,7 +429,7 @@ function tub(x0,z0,fx,TL){TL=TL||150;a(box(x0,z0,TL,5,55,FX,0));a(box(x0,z0+65,T
 floor(XF,376,XR-XF,380);floor(XF,43,XB-8.5-XF,333);
 a(box(-398,772,XR+398,0.3,0.12,0xB5B2AB,0,0,1));FL.push((m=>{m.material.map.offset.set(1-((XR+398-180)/2)/60,0);return m})(tile(-398,764.5,XR+398,115.5,0.05,'#EEEDE9','#B5B2AB',60)),tile(XF,764.5,130,115.5,0.05,'#CFCBC3','#9F9B93'),
  (m=>{m.material.map.offset.set(0,1-45.5/60);return m})(tile(XB,142,160,225.5,0.05,'#E9E5DD','#BDB9B0',60)),(m=>{m.material.map.offset.set(11/12,11/12);return m})(tile(XH,-210,XR-XH,230,0.05,'#D8D2C6','#BDB9B0',60)),
- (m=>{m.material.map.offset.set(1/3,1-36.5/60);return m})(tile(XB,-551,160,245.5,0.05,'#E9E5DD','#BDB9B0',60)),tile(XH,-676,XR-XH,104,0.05,'#D9D6CF','#A9A59D'));
+ (m=>{m.material.map.offset.set(1-46/60,1-36.5/60);return m})(tile(XC,-551,166,245.5,0.05,'#E9E5DD','#BDB9B0',60)),tile(XC,-676,166,104,0.05,'#D9D6CF','#A9A59D'));
 w2(XF-OW,880,XF+15-(XF-OW),16);w2(XF+115,880,-335-(XF+115),16);w2(XF+15,880,100,16,40);w2(XF+15,880,100,16,CH-190,190);w2(-155,880,XR+155,16);w2(-335,880,180,16,30);w2(-335,880,180,16,CH-225,225);
 a(box(-335,886,180,5,195,GL2,30,0.4));a(box(-227.5,885,1,7,195,0xF4F3EF,30));a(box(-335,885,180,7,1.2,0xF4F3EF,118,0,1));a(box(-335.5,885,1,7,195,0xF4F3EF,30));a(box(-155.5,885,1,7,195,0xF4F3EF,30));
 {const LM=new THREE.MeshLambertMaterial({color:0xC4C7CA});for(let y=45;y<190;y+=8){const m=new THREE.Mesh(new THREE.BoxGeometry(99,0.8,15),LM);m.rotation.x=0.6;m.position.set(XF+65,y,888);a(m)}
@@ -523,23 +523,23 @@ w2(-339.5,-218,XR+339.5,8.5);
 a(lab('현관 152×약 180 · 600각 (중문부터 디딤석 60 + 온장 60 + 온장 60 → 줄눈 → 현관문 앞 자른 타일 약 24 / 폭 60 · 60 · 60 + 자투리 · 줄눈 퍼플렉스)',XH+92,70,-95,0.75));{const sp=new THREE.Shape();[[XH,-210],[-146.5,-210],[-146.5,-171],[-136,-171],[-136,-21],[-146.5,-21],[-146.5,20],[-189.5,20],[-189.5,-165],[XH,-165]].forEach(([x,z],i)=>i?sp.lineTo(x,-z):sp.moveTo(x,-z));const g=new THREE.ExtrudeGeometry(sp,{depth:6,bevelEnabled:false});const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xD8D2C6}));m.rotation.x=-Math.PI/2;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0x9A9890})));a(m);
  (t=>t.material.map.offset.set(11/12,0))(tile(XH,-210,125,45,6.05,'#D8D2C6','#BDB9B0',60));(t=>{t.material.map.repeat.x=1})(tile(-189.5,-210,53.5,45,6.05,'#D8D2C6','#BDB9B0',60));(t=>{t.material.map.repeat.x=1;t.material.map.offset.set(0,11/12)})(tile(-189.5,-165,53.5,185,6.05,'#D8D2C6','#BDB9B0',60))}
 a(lab('디딤석 (타일 마감 · ㄴ자: 중문 앞 깊이 60 + 신발장 쪽 벽을 따라 현관문까지 · 높이 약 6 추정 · 모서리 재료분리대)',-166,22,-95,0.55));
-a(box(XB,-297,160,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
-w2(-339.5,-692,XH+339.5,120);w2(-339.5,-572,XB+339.5,354);w2(XB,-305.5,160,8.5);w2(XH,-572,XR-XH,21);w2(XH,-692,XR-XH,16);
-wtx(-305.5,XB,XR,-1,[XR-60,XR-120]);wtx(-551,XB,XR,1,[XR-60,XR-120]);wtz(XB,-551,-305.5,1,[-342,-402,-462,-522]);wtz(XR,-551,-402,-1,[-462,-522]);wtz(XR,-402,-309,-1,[-342],224);
-a(box(XB,-457,10,151.5,100,TF,0,0,1));
-[-342,-402].forEach(z=>{a(box(XB+10,z-0.15,0.2,0.3,100,TJ,0,0,1));a(box(XB,z-0.15,10,0.3,0.2,TJ,100,0,1))});
-a(box(XB+10,-457,0.2,151.5,0.3,TJ,44.85,0,1));a(box(XB+10,-457,0.2,151.5,0.3,TJ,99.8,0,1));
-a(lab('젠다이 폭 10 · 높이 100 (샤워실 앞까지)',XB+5,118,-375,0.6));
-a(box(XB,-465,22,8,CH,TF,0));WJ.forEach(y=>a(box(XB,-465.2,22.2,8.4,0.3,TJ,y-0.15,0,1)));a(lab('튀어나온 벽 22×8 (젠다이 끝 · 샤워부스 경계 · 타일 마감)',XB+11,228,-461,0.55));
-toilet(XB+10,-338,1,false);a(box(-146.5,-398,10,85,1.5,0xF2F1EC,0));a(lab('욕실 문지방 인조대리석 (YLM-008)',-142,12,-355,0.5));hook(XR,195,-412,true);a(lab('옷걸이 (비반트 니켈 · 높이 약 195 · 문틀에서 약 10)',XR-10,210,-412,0.5));{const M=new THREE.MeshPhongMaterial({color:0xC6C8CA,shininess:90,specular:0x999999}),mk=(g,x,y,z,ax)=>{const o=new THREE.Mesh(g,M);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;o.position.set(x,y,z);a(o)},TY=135,TZ=-429;[-20,20].forEach(d=>{mk(new THREE.CylinderGeometry(1.6,1.6,0.8,24),XR-0.8,TY,TZ+d,'x');mk(new THREE.CylinderGeometry(0.6,0.6,5,12),XR-3.3,TY,TZ+d,'x');mk(new THREE.SphereGeometry(0.6,12,8),XR-5.8,TY,TZ+d)});mk(new THREE.CylinderGeometry(0.6,0.6,40,12),XR-5.8,TY,TZ,'z');a(lab('수건걸이 TB40 SS-C400 (추가 · 옷걸이 아래 타일 가운데 · 높이 135)',XR-12,148,TZ,0.5))}a(box(XB+54.5,-306.6,19,0.6,20,0xB9B4A8,59.5,0,1));a(box(XB+57.1,-306.8,13.8,0.2,14.8,0x55524C,62.1,0,1));a(troll(XB+64,69.5,-306.6));a(box(XB+57.1,-307.4,13.8,0.4,4.5,0xB9B4A8,72.4,0,1));a(lab('매립 휴지걸이 BP-301WNI 19×20 (무광 니켈 · 트레이 없음)',XB+64,95,-314,0.5));a(lab('양변기',XB+45,92,-338,0.6));
-vanity(XB+10,-415,1,XB,100,-445,120,'wall');grate(XB+28,-415,[[XB+23,-422.5,XB+10,-442.5],[XB+23,-407.5,XB+10,-387.5],[XB+33,-422.5,XB+40,-436.5],[XB+33,-407.5,XB+40,-393.5]]);a(lab('유가 (세면대 정중앙 아래)',XB+28,14,-415,0.5));a(lab('세면대 라우체 코니 LL-811 유광 (벽걸이 51×35.5×13 · 망치트랩)',XB+40,108,-430,0.6));a(box(XB+41,-437,1.2,44,1.2,0xB9B4A8,61,0,1));a(box(XB+41,-437,1.2,1.2,8,0xB9B4A8,61,0,1));a(box(XB+41,-394.2,1.2,1.2,8,0xB9B4A8,61,0,1));a(lab('세면대 하부 수건걸이 (무광 니켈)',XB+48,56,-415,0.5));
-a(box(XB+22,-465,XR-XB-22,1.5,200,0x7F858A,0,0.4));a(box(XB+22,-465.5,XR-XB-22,2.5,2,SF,0,0,1));a(box(XB+22,-465.5,XR-XB-22,2.5,2,SF,198,0,1));
+a(box(XC,-297,166,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
+w2(XC-16,-692,16,474);w2(XC,-305.5,166,8.5);w2(XC,-572,166,21);w2(XC,-692,166,16);
+wtx(-305.5,XC,XR,-1,[XR-60,XR-120]);wtx(-551,XC,XR,1,[XR-60,XR-120]);wtz(XC,-551,-305.5,1,[-342,-402,-462,-522]);wtz(XR,-551,-402,-1,[-462,-522]);wtz(XR,-402,-309,-1,[-342],224);
+a(box(XC,-457,10,151.5,100,TF,0,0,1));
+[-342,-402].forEach(z=>{a(box(XC+10,z-0.15,0.2,0.3,100,TJ,0,0,1));a(box(XC,z-0.15,10,0.3,0.2,TJ,100,0,1))});
+a(box(XC+10,-457,0.2,151.5,0.3,TJ,44.85,0,1));a(box(XC+10,-457,0.2,151.5,0.3,TJ,99.8,0,1));
+a(lab('젠다이 폭 10 · 높이 100 (샤워실 앞까지)',XC+5,118,-375,0.6));
+a(box(XC,-465,22,8,CH,TF,0));WJ.forEach(y=>a(box(XC,-465.2,22.2,8.4,0.3,TJ,y-0.15,0,1)));a(lab('튀어나온 벽 22×8 (젠다이 끝 · 샤워부스 경계 · 타일 마감)',XC+11,228,-461,0.55));
+toilet(XC+10,-338,1,false);a(box(-146.5,-398,10,85,1.5,0xF2F1EC,0));a(lab('욕실 문지방 인조대리석 (YLM-008)',-142,12,-355,0.5));hook(XR,195,-412,true);a(lab('옷걸이 (비반트 니켈 · 높이 약 195 · 문틀에서 약 10)',XR-10,210,-412,0.5));{const M=new THREE.MeshPhongMaterial({color:0xC6C8CA,shininess:90,specular:0x999999}),mk=(g,x,y,z,ax)=>{const o=new THREE.Mesh(g,M);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;o.position.set(x,y,z);a(o)},TY=135,TZ=-429;[-20,20].forEach(d=>{mk(new THREE.CylinderGeometry(1.6,1.6,0.8,24),XR-0.8,TY,TZ+d,'x');mk(new THREE.CylinderGeometry(0.6,0.6,5,12),XR-3.3,TY,TZ+d,'x');mk(new THREE.SphereGeometry(0.6,12,8),XR-5.8,TY,TZ+d)});mk(new THREE.CylinderGeometry(0.6,0.6,40,12),XR-5.8,TY,TZ,'z');a(lab('수건걸이 TB40 SS-C400 (추가 · 옷걸이 아래 타일 가운데 · 높이 135)',XR-12,148,TZ,0.5))}a(box(XC+54.5,-306.6,19,0.6,20,0xB9B4A8,59.5,0,1));a(box(XC+57.1,-306.8,13.8,0.2,14.8,0x55524C,62.1,0,1));a(troll(XC+64,69.5,-306.6));a(box(XC+57.1,-307.4,13.8,0.4,4.5,0xB9B4A8,72.4,0,1));a(lab('매립 휴지걸이 BP-301WNI 19×20 (무광 니켈 · 트레이 없음)',XC+64,95,-314,0.5));a(lab('양변기',XC+45,92,-338,0.6));
+vanity(XC+10,-415,1,XC,100,-445,120,'wall');grate(XC+28,-415,[[XC+23,-422.5,XC+10,-442.5],[XC+23,-407.5,XC+10,-387.5],[XC+33,-422.5,XC+46,-436.5],[XC+33,-407.5,XC+46,-393.5]]);a(lab('유가 (세면대 정중앙 아래)',XC+28,14,-415,0.5));a(lab('세면대 라우체 코니 LL-811 유광 (벽걸이 51×35.5×13 · 망치트랩)',XC+46,108,-430,0.6));a(box(XC+41,-437,1.2,44,1.2,0xB9B4A8,61,0,1));a(box(XC+41,-437,1.2,1.2,8,0xB9B4A8,61,0,1));a(box(XC+41,-394.2,1.2,1.2,8,0xB9B4A8,61,0,1));a(lab('세면대 하부 수건걸이 (무광 니켈)',XC+48,56,-415,0.5));
+a(box(XC+22,-465,XR-XC-22,1.5,200,0x7F858A,0,0.4));a(box(XC+22,-465.5,XR-XC-22,2.5,2,SF,0,0,1));a(box(XC+22,-465.5,XR-XC-22,2.5,2,SF,198,0,1));
 
-a(box(XB+84,-466,1.2,3,196,SF,2,0,1));a(box(XB+90,-467.5,1.5,1.5,30,CHR,90,0,1));
-a(tri(XB+0.5,-550.5,26,108));a(tri(XB+0.5,-550.5,26,140));a(lab('코너선반 2단 (삼각)',XB+16,142,-536,0.55));
-a(lab('샤워부스 90×160',-226,60,-506,0.7));a(lab('일자 샤워부스 유리 1445×2000 (그레이 유리 · 실버 · 무힌지 · MJ바스 · 튀어나온 벽의 샤워실 쪽 끝에 맞춤 · 높이 200 · 그림 폭은 138)',-226,210,-463,0.55));shw(XB,-508,1);grate(XB+5,-484.5,[[XB+10,-492,XB+40,-522],[XB+10,-477,XB+40,-462]]);a(lab('유가 (샤워실 · 벽에 붙음 · 튀어나온 벽 옆 · 타일 재단선 2줄)',XB+14,14,-484.5,0.5));a(lab('샤워 수전 E7-1005NBM · 슬라이드바 CA307',XB+12,185,-508,0.5));
-a(lab('공용욕실 245×160 · 벽·바닥 600각 (벽 맨 아래 줄만 약 45로 재단)',-200,160,-385,0.9));
-a(lab('다용도실 (대피공간) 104×약 168 (안쪽 벽을 현관문 벽 선에 맞춤)',-226,130,-624,0.75));
+a(box(XC+84,-466,1.2,3,196,SF,2,0,1));a(box(XC+90,-467.5,1.5,1.5,30,CHR,90,0,1));
+a(tri(XC+0.5,-550.5,26,108));a(tri(XC+0.5,-550.5,26,140));a(lab('코너선반 2단 (삼각)',XC+16,142,-536,0.55));
+a(lab('샤워부스 90×166',-226,60,-506,0.7));a(lab('일자 샤워부스 유리 1445×2000 (그레이 유리 · 실버 · 무힌지 · MJ바스 · 튀어나온 벽의 샤워실 쪽 끝에 맞춤 · 높이 200 · 그림 폭은 144)',-226,210,-463,0.55));shw(XC,-508,1);grate(XC+5,-484.5,[[XC+10,-492,XC+46,-522],[XC+10,-477,XC+46,-462]]);a(lab('유가 (샤워실 · 벽에 붙음 · 튀어나온 벽 옆 · 타일 재단선 2줄)',XC+14,14,-484.5,0.5));a(lab('샤워 수전 E7-1005NBM · 슬라이드바 CA307',XC+12,185,-508,0.5));
+a(lab('공용욕실 245×약 166 · 벽·바닥 600각 (벽 맨 아래 줄만 약 45로 재단)',-200,160,-385,0.9));
+a(lab('다용도실 (대피공간) 104×약 166',-226,130,-624,0.8));
 
 // ===== 천장 조명 =====
 const WARM=0xFFD7A3,LG={dl:[],ind:[],rm:[],pil:[]},LON={dl:true,ind:true,rm:true,pil:true};let NIGHT=false;
