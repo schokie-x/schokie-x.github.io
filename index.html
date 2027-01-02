@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 11:16:18</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 11:18:36</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -505,9 +505,9 @@ function setDR(v){DRV=v;DRG[0].visible=v==1;DRG[1].visible=v!=1;DRG[2].visible=v
   for(let i=1;i<m;i++)g3.add(box(x0-0.4,43+w*i-0.4,0.4,0.8,226,C.ws,2,0,1));
   for(let i=0;i<m;i++)g3.add(box(x0-1,43+w*i+(i%2?4:w-6),0.8,1.5,16,HD,100,0,1));
   g3.add(lab('맞은편 붙박이장 200×45',x0+22,250,143,0.75));g3.add(lab('통로 99',(CX+CP+x0)/2,20,143,0.6))}}
-w2(-354,-218,38,76);w2(-354,-25,38,52);w2(-354,-142,38,117,CH-210,210);
-{const HP=0xEFECE3;a(box(XH,-209.5,0.4,67.5,CH,HP,0,0,1));a(box(XH,-25,0.4,52,CH,HP,0,0,1));a(box(XH,-142,0.4,117,CH-210,HP,210,0,1));a(box(XH-31.5,-142,31.5,0.4,210,HP,0,0,1));a(box(XH-31.5,-25.4,31.5,0.4,210,HP,0,0,1));a(box(XH-31.5,-142,31.5,117,0.4,HP,210,0,1));(t=>t.material.map.offset.set(0.475,1-25/60))(tile(XH-31.5,-142,31.5,117,0.05,'#D8D2C6','#BDB9B0',60));a(lab('현관 벽체 (목공 후 필름 HP540 뻬레 회벽크렘 · 현관문은 벽 두께 약 30만큼 바깥쪽)',XH+6,232,-92,0.55))}
-{const DK=0x4A4A4D,IN=0xD6C9B2;a(box(-353.5,-115,3,90,210,DK,0));a(box(-350.5,-115,3,90,210,IN,0));a(box(-353.5,-142,3,27,210,DK,0));a(box(-350.5,-142,3,27,210,IN,0));[15,55,95,139,187].forEach(y=>a(box(-353.8,-100,0.3,56,1.2,0xC9CCCF,y,0,1)));a(lab('보조 문짝 약 27 (평소 고정 · 이사 때 개방)',-361,120,-128,0.55))}a(box(-347.5,-111,3.9,8.4,37,0xF4F3EF,85));a(box(-343.6,-109.3,2.5,5,22,0xE4E2DC,92));a(box(-357.5,-111.2,4,8.8,40,0x1E1F21,84));a(box(-360,-109.6,2.5,5.6,24,0x2A2B2E,90));a(box(-357.7,-110.2,0.2,6.8,9,0x3D4147,113,0,1));a(lab('현관문 약 90 + 보조문 약 27 (사진 추정 · 밖 차콜 · 내측 PS035 오트베이지)',-331,226,-92,0.75));a(lab('현관문 도어락 밀레 ME-P73F (밖 블랙 · 안 화이트)',-337,150,-107,0.55));
+w2(-354,-218,38,76);w2(-354,-35,38,62);w2(-354,-142,38,107,CH-210,210);
+{const HP=0xEFECE3;a(box(XH,-209.5,0.4,67.5,CH,HP,0,0,1));a(box(XH,-35,0.4,62,CH,HP,0,0,1));a(box(XH,-142,0.4,107,CH-210,HP,210,0,1));a(box(XH-31.5,-142,31.5,0.4,210,HP,0,0,1));a(box(XH-31.5,-35.4,31.5,0.4,210,HP,0,0,1));a(box(XH-31.5,-142,31.5,107,0.4,HP,210,0,1));(t=>t.material.map.offset.set(0.475,0.75))(tile(XH-31.5,-142,31.5,107,0.05,'#D8D2C6','#BDB9B0',60));a(lab('현관 벽체 (목공 후 필름 HP540 뻬레 회벽크렘 · 현관문은 벽 두께 약 30만큼 바깥쪽)',XH+6,232,-92,0.55))}
+{const DK=0x4A4A4D,IN=0xD6C9B2;a(box(-353.5,-115,3,80,210,DK,0));a(box(-350.5,-115,3,80,210,IN,0));a(box(-353.5,-142,3,27,210,DK,0));a(box(-350.5,-142,3,27,210,IN,0));[15,55,95,139,187].forEach(y=>a(box(-353.8,-100,0.3,56,1.2,0xC9CCCF,y,0,1)));a(lab('보조 문짝 약 27 (평소 고정 · 이사 때 개방)',-361,120,-128,0.55))}a(box(-347.5,-111,3.9,8.4,37,0xF4F3EF,85));a(box(-343.6,-109.3,2.5,5,22,0xE4E2DC,92));a(box(-357.5,-111.2,4,8.8,40,0x1E1F21,84));a(box(-360,-109.6,2.5,5.6,24,0x2A2B2E,90));a(box(-357.7,-110.2,0.2,6.8,9,0x3D4147,113,0,1));a(lab('현관문 약 80 + 보조문 약 27 (사진 추정 · 밖 차콜 · 내측 PS035 오트베이지)',-331,226,-92,0.75));a(lab('현관문 도어락 밀레 ME-P73F (밖 블랙 · 안 화이트)',-337,150,-107,0.55));
 w2(-339.5,-218,XR+339.5,8.5);
 {const HW=XR-XH,c4=HW/4,WDN=C.film;
  a(box(XH,-210,HW,39,95,C.gr,0));a(box(XH,-210,HW,39,101,C.gr,129));
