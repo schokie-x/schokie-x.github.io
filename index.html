@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid #B9B5AE;bor
 </style>
 </head>
 <body>
-<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 15:59:35</span></h1>
+<h1 style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span>38D 인테리어 3D 모델 (좌우 반전 세대)</span><span id="upd">업데이트: 2027-01-02 16:18:10</span></h1>
 <div>
 <div class="row"><span class="rl">공간</span><button class="vw" id="va">전체</button><button class="vw" id="vl">거실</button><button class="vw" id="vm">주방</button><button class="vw" id="vn">안방</button><button class="vw" id="vr">중간방</button><button class="vw" id="vk">끝방</button><button class="vw" id="vd">드레스룸</button><button class="vw" id="vg">공용욕실</button><button class="vw" id="vy">안방욕실</button><button class="vw" id="vh">현관</button><button class="vw" id="vc">복도 (현관 부근)</button><button class="vw" id="vs">세탁실</button><button class="vw" id="vb">발코니</button><button class="vw" id="vu">다용도실</button></div>
 <div class="row" id="optrow" style="display:none"><span class="rl">배치안</span><button class="opt" id="b0">1안</button><button class="opt" id="b1">2안</button><button class="opt" id="b2">4-2안</button><button class="opt" id="b3">5안</button><button class="opt" id="b4">6안 (기본)</button><button class="opt" id="b5">7안 T자</button><button class="opt" id="b6">8안</button></div>
@@ -524,7 +524,12 @@ a(lab('현관 152×약 180 · 600각 (중문부터 디딤석 60 + 온장 60 + �
  (t=>t.material.map.offset.set(11/12,0))(tile(XH,-210,125,45,6.05,'#D8D2C6','#BDB9B0',60));(t=>{t.material.map.repeat.x=1})(tile(-189.5,-210,53.5,45,6.05,'#D8D2C6','#BDB9B0',60));(t=>{t.material.map.repeat.x=1;t.material.map.offset.set(0,11/12)})(tile(-189.5,-165,53.5,185,6.05,'#D8D2C6','#BDB9B0',60))}
 a(lab('디딤석 (타일 마감 · ㄴ자: 중문 앞 깊이 60 + 신발장 쪽 벽을 따라 현관문까지 · 높이 약 6 추정 · 모서리 재료분리대)',-166,22,-95,0.55));
 a(box(XC,-297,168,79,CH,PSC,0,0.9));a(lab('PS (배관 샤프트)',-226,130,-257,0.7));
-w2(XC-16,-692,16,474);w2(XC,-305.5,168,8.5);w2(XC,-572,168,21);w2(XC,-692,168,16);
+w2(XC-16,-692,16,474);w2(XC,-305.5,168,8.5);w2(XC,-572,168,21);w2(XC,-692,-236-XC,16);w2(-166,-692,XR+166,16);w2(-236,-692,70,16,115);w2(-236,-692,70,16,CH-205,205);
+{const WF=0xF4F3EF;a(box(-236,-692,4,16,90,WF,115,0,1));a(box(-170,-692,4,16,90,WF,115,0,1));a(box(-236,-692,70,16,4,WF,115,0,1));a(box(-236,-692,70,16,4,WF,201,0,1));
+ a(box(-232,-681,62,3,3.5,WF,119,0,1));a(box(-232,-681,62,3,3.5,WF,197.5,0,1));a(box(-232,-681,3.5,3,82,WF,119,0,1));a(box(-173.5,-681,3.5,3,82,WF,119,0,1));
+ a(box(-228.5,-680,55,1,75,0xBFD9E6,122.5,0.35,1));a(box(-172.8,-677.6,1.4,1.4,13,0xC9CCCF,150,0,1));
+ a(lab('대피실 창 (약 70×90 · 여닫이 1짝 · 크기·위치는 사진 추정)',-201,215,-678,0.55))}
+
 wtx(-305.5,XC,XR,-1,[XR-60,XR-120]);wtx(-551,XC,XR,1,[XR-60,XR-120]);wtz(XC,-551,-305.5,1,[-342,-402,-462,-522]);wtz(XR,-551,-402,-1,[-462,-522]);wtz(XR,-402,-309,-1,[-342],224);
 a(box(XC,-457,10,151.5,100,TF,0,0,1));
 [-342,-402].forEach(z=>{a(box(XC+10,z-0.15,0.2,0.3,100,TJ,0,0,1));a(box(XC,z-0.15,10,0.3,0.2,TJ,100,0,1))});
